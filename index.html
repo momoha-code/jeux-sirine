@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les mots de Sirine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lexend:wght@400;600&display=swap">
+<style>
+/* Même cahier que « Les défis de Sirine » : petits carreaux, marge rouge, encre bleue, or des étoiles.
+   Chaque question part d'une photo de la famille ; après chaque réponse, la définition du mot. */
+:root{color-scheme:light dark;
+  --bg:#fbfcff; --grid:#dfe7f7; --surface:#ffffff;
+  --ink:#1d2b6b; --muted:#56618f; --line:#cdd7ee;
+  --marge:#d93a3a; --or:#f2b01e; --sur-or:#3a2a00;
+  --ok:#1b7f4e; --non:#c92a4b;
+  --okf:#e7f6ee; --nonf:#fdecef; --pale:#f4f6fd;
+  --c1:#d9480f; --c2:#1864ab; --c3:#c2255c;
+  --c4:#8a5a00; --c5:#6741d9; --c6:#0b7285;
+  --ft:"Fredoka","Trebuchet MS",system-ui,sans-serif; --fx:"Lexend","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111726;--grid:#1c2538;--surface:#1a2234;--ink:#e7ecfb;--muted:#a9b3d6;--line:#2f3a55;--marge:#ff6b6b;--ok:#4fd197;--non:#ff7b93;--okf:#173a2b;--nonf:#3d1c25;--pale:#151c2c;--c1:#ff8a4c;--c2:#6cb0ff;--c3:#ff79a8;--c4:#e9b44c;--c5:#a993ff;--c6:#4cc9de}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--fx);overflow-x:clip;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.app{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px clamp(28px,6vw,64px);position:relative}
+.app::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,3vw,36px);width:2px;background:var(--marge);opacity:.7}
+h1,h2,h3,.btn,.score b,.num{font-family:var(--ft)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:26px;margin:30px 0 4px;font-weight:700}
+h2+p.aide{margin:0 0 12px;color:var(--muted);font-size:15px}
+.sous{margin:.4rem 0 0;color:var(--muted);max-width:60ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+a{color:var(--c2)}
+.tete{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.score{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:8px 16px;text-align:center;line-height:1.1;box-shadow:4px 4px 0 var(--line)}
+.score b{display:block;font-size:40px;color:var(--or);-webkit-text-stroke:1px var(--sur-or)}
+.score span{font-size:14px;color:var(--muted)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.carte-serie{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--surface);border:2px solid var(--line);border-top:7px solid var(--jc);border-radius:14px;padding:0;overflow:hidden;contain:content}
+.carte-serie img{width:100%;height:110px;object-fit:cover;display:block;background:var(--line)}
+.carte-serie .corps{padding:10px 12px 12px}
+.carte-serie .num{font-size:13px;color:var(--jc);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.carte-serie .t{display:block;font-family:var(--ft);font-weight:700;margin:2px 0 4px;font-size:19px;line-height:1.15}
+.carte-serie .num,.carte-serie small{display:block}
+.carte-serie small{color:var(--muted);font-size:13px}
+.carte-serie .etoile{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.85);color:#b9c1d9}
+.carte-serie.gagne .etoile{background:var(--or);color:var(--sur-or)}
+.carte-serie:hover{border-color:var(--jc)}
+.jeu-carte .emoji{font-size:34px;line-height:1;padding:14px 12px 0}
+.carnet{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.jauge{flex:1 1 220px;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.jauge i{display:block;height:100%;background:var(--ok);border-radius:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-size:17px;font-weight:500;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--surface)}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.btn.discret{border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.lien-defis{display:block;margin-top:26px;background:var(--surface);border:2px dashed var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.lien-defis b{font-family:var(--ft);color:var(--c5)}
+.parents{margin-top:16px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.parents summary{font-family:var(--ft);font-size:19px;font-weight:500;cursor:pointer}
+.parents p,.parents li{max-width:70ch}
+.parents ol{padding-left:1.3em}
+/* partie */
+.barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ou{font-family:var(--ft);font-size:20px;font-weight:700;color:var(--jc)}
+.pastilles{display:flex;gap:6px;margin:0 0 14px}
+.pastilles i{flex:1;height:10px;border-radius:6px;background:var(--line)}
+.pastilles i.ok{background:var(--ok)}.pastilles i.non{background:var(--non)}.pastilles i.ici{background:var(--jc)}
+.question{background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--line)}
+.question .photo{width:100%;max-height:min(46vh,380px);object-fit:cover;display:block;background:var(--line)}
+.question .texte{padding:16px 18px 18px}
+.enonce{font-size:20px;line-height:1.4;margin:0 0 14px;font-weight:600}
+.enonce em{font-style:normal;color:var(--jc);border-bottom:3px solid var(--jc)}
+.mot-vedette{font-family:var(--ft);font-size:34px;color:var(--jc);margin:0 0 6px;font-weight:700}
+.choix{display:grid;gap:10px}
+.choix button{text-align:left;padding:12px 14px;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:17px;line-height:1.35}
+.choix button:hover:not([disabled]){border-color:var(--jc)}
+.choix button.bon{border-color:var(--ok);background:var(--okf);font-weight:600}
+.choix button.faux{border-color:var(--non);background:var(--nonf);text-decoration:line-through}
+.choix button[disabled]{cursor:default}
+.saisie{display:flex;flex-wrap:wrap;gap:10px}
+.saisie input{flex:1 1 220px;font-size:22px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-family:var(--ft);letter-spacing:.04em}
+.indice{font-family:var(--ft);font-size:24px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px}
+.verdict{margin:14px 0 0;font-family:var(--ft);font-size:22px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.non{color:var(--non)}
+.definition{margin-top:10px;border-left:6px solid var(--jc);background:var(--pale);border-radius:0 12px 12px 0;padding:12px 14px}
+.definition .entree{font-family:var(--ft);font-size:24px;font-weight:700;color:var(--jc)}
+.definition .nature{font-size:14px;color:var(--muted);margin-left:6px;font-style:italic}
+.definition p{margin:6px 0 0}
+.definition .ex{font-style:italic}
+.definition .rq{font-size:15px;color:var(--muted)}
+.ecouter{margin-left:8px;border:none;background:none;font-size:20px;vertical-align:middle;padding:2px 6px}
+.suite{margin-top:14px;display:flex;justify-content:flex-end}
+.fin{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center}
+.fin .gros{font-family:var(--ft);font-size:54px;font-weight:700;color:var(--jc);line-height:1}
+.fin .etoile-fin{font-size:64px;color:var(--or);-webkit-text-stroke:2px var(--sur-or);line-height:1}
+.recap{list-style:none;padding:0;margin:16px auto 18px;text-align:left;max-width:560px;display:grid;gap:6px}
+.recap li{padding:8px 10px;border-radius:10px;background:var(--pale);font-size:15px}
+.recap li b{font-family:var(--ft)}
+.recap li.non{border-left:5px solid var(--non)}.recap li.ok{border-left:5px solid var(--ok)}
+/* dictionnaire */
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filtres input{flex:1 1 200px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface)}
+.dico{display:grid;gap:10px}
+.entree-dico{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px;contain:content}
+.entree-dico img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:var(--line)}
+.entree-dico b{font-family:var(--ft);font-size:20px;color:var(--c2)}
+.entree-dico p{margin:2px 0 0;font-size:15px}
+.entree-dico .etat{font-size:13px;margin-left:6px}
+.cache{display:none!important}
+@media (max-width:520px){.enonce{font-size:18px}.mot-vedette{font-size:28px}}
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<script>
+// Données du « Grand défi des 100 mots » et des autres jeux de vocabulaire.
+// Une question : [photo, question, [bonne réponse, faux, faux, faux], mot, nature, définition, exemple, remarque facultative]
+// Photos : V = voyages, A = animaux, P = paysages, F = portraits, B = bébés (clés de photos.json).
+const SERIES = [
+{titre: "Le désert et l'Égypte", c: "c1", q: [
+["V2", "Les pyramides de Gizeh sont les tombeaux des pharaons. Un pharaon, c'est…", ["un roi de l'Égypte ancienne", "un prêtre grec", "un soldat romain", "un marchand du désert"], "pharaon", "n", "Nom donné aux rois de l'Égypte ancienne, que l'on considérait comme des dieux vivants.", "Le pharaon Khéops a fait construire la plus grande pyramide de Gizeh."],
+["V0", "Adam fait semblant de tenir le haut de la pyramide entre ses doigts. Le point le plus haut s'appelle…", ["le sommet", "la base", "le pied", "le flanc"], "sommet", "n", "Le point le plus haut d'une montagne, d'un monument ou d'un objet.", "Le sommet de la pyramide semble posé sur les doigts d'Adam.", "Contraire : la base, le pied."],
+["V1", "Papa a l'air de pincer la pyramide : c'est une illusion. Une illusion, c'est…", ["une image trompeuse qui fait croire à quelque chose de faux", "un tour de cartes", "un rêve qu'on fait la nuit", "une erreur de calcul"], "illusion", "n", "Ce qui trompe les yeux ou l'esprit : on croit voir quelque chose qui n'est pas réel.", "Grâce à une illusion, Papa semble pincer la pyramide."],
+["P7", "Ce désert est couvert de collines de sable formées par le vent. On les appelle…", ["des dunes", "des falaises", "des vallées", "des récifs"], "dune", "n", "Colline de sable formée par le vent, dans le désert ou au bord de la mer.", "Le vent change la forme des dunes chaque jour."],
+["P6", "Dans le désert, il ne pleut presque jamais. Le climat est…", ["aride", "humide", "pluvieux", "tempéré"], "aride", "adj", "Très sec : il y pleut très peu et peu de plantes y poussent.", "Le désert est une région aride.", "Contraires : humide, fertile."],
+["A9", "Ces animaux n'ont qu'une seule bosse. Ce sont des…", ["dromadaires", "chameaux", "lamas", "bisons"], "dromadaire", "n", "Grand animal du désert qui n'a qu'une seule bosse sur le dos.", "En Égypte et en Jordanie, on monte des dromadaires.", "Le chameau, lui, a deux bosses. Astuce : la lettre D a une seule bosse, comme le dromadaire ; un B couché en a deux, comme le chameau."],
+["A8", "Les dromadaires portent des sacs et traversent le désert en groupe avec des voyageurs. Ce groupe s'appelle…", ["une caravane", "une meute", "une escadrille", "une chorale"], "caravane", "n", "Groupe de voyageurs et d'animaux qui traversent ensemble le désert.", "La caravane s'arrête à l'oasis pour boire.", "Une caravane, c'est aussi une remorque où l'on dort en vacances."],
+["P8", "Ces hautes parois de roche presque verticales s'appellent…", ["des falaises", "des dunes", "des plaines", "des collines"], "falaise", "n", "Paroi de roche très haute et presque verticale.", "Des tentes sont installées au pied de la falaise."],
+["B14", "Mariya pose devant le Sphinx, construit il y a environ 4 500 ans. Cette très ancienne période de l'histoire s'appelle…", ["l'Antiquité", "le Moyen Âge", "la Renaissance", "l'époque contemporaine"], "Antiquité", "n", "Période de l'histoire qui va de l'invention de l'écriture (vers 3300 av. J.-C.) à la fin de l'Empire romain d'Occident (476).", "Le Sphinx et les pyramides datent de l'Antiquité.", "Tu l'étudies en histoire en 6e : l'Égypte, la Grèce et Rome."],
+["V2", "On visite encore aujourd'hui ce qui reste des monuments égyptiens. Les vestiges, ce sont…", ["les restes d'un monument ou d'une ville du passé", "des vêtements anciens", "des souvenirs achetés en voyage", "des statues toutes neuves"], "vestiges", "n", "Ce qui reste d'un monument, d'une ville ou d'une civilisation disparue.", "On peut voir des vestiges de temples partout en Égypte.", "Ce mot s'emploie presque toujours au pluriel."]
+]},
+{titre: "Mosquées, palais et monuments", c: "c2", q: [
+["V4", "À côté de la mosquée se dresse une haute tour fine, d'où l'on appelle à la prière. C'est…", ["un minaret", "un donjon", "un clocher", "un phare"], "minaret", "n", "Tour d'une mosquée, du haut de laquelle le muezzin appelle à la prière.", "La Mosquée bleue d'Istanbul a six minarets."],
+["V4", "Le toit de la mosquée est fait de grandes voûtes arrondies. On les appelle…", ["des coupoles", "des terrasses", "des tuiles", "des créneaux"], "coupole", "n", "Toit arrondi en forme de demi-boule.", "Les coupoles de la mosquée se superposent comme des bulles.", "Synonyme : un dôme."],
+["V3", "La Mosquée bleue est immense et magnifique : elle impressionne. Elle est…", ["majestueuse", "minuscule", "banale", "délabrée"], "majestueux", "adj", "Qui impressionne par sa grandeur et sa beauté.", "La mosquée majestueuse domine la grande place.", "Délabré veut dire en très mauvais état, abîmé."],
+["V5", "Le mur derrière eux est décoré de petits carreaux de couleur qui forment des dessins. C'est…", ["une mosaïque", "une fresque", "une tapisserie", "une sculpture"], "mosaïque", "n", "Décoration faite de petits morceaux de pierre, de verre ou de céramique assemblés pour former un dessin.", "Au Maroc, la mosaïque de carreaux s'appelle le zellige.", "Une fresque, elle, est peinte directement sur le mur."],
+["V6", "Cette cour à ciel ouvert, au centre du bâtiment, avec son bassin, s'appelle…", ["un patio", "un grenier", "un sous-sol", "un balcon"], "patio", "n", "Cour intérieure à ciel ouvert, au centre d'une maison ou d'un bâtiment.", "Le patio de la médersa est frais grâce à son bassin."],
+["V7", "Ce monument de Pétra n'a pas été construit avec des pierres : il a été creusé directement dans la montagne. Il est…", ["taillé dans la roche", "bâti en briques", "fait de bois", "posé sur pilotis"], "tailler", "v", "Couper une matière (pierre, bois, tissu) pour lui donner une forme.", "Les Nabatéens ont taillé ce monument dans le grès rose.", "Pilotis : gros piquets qui portent une maison au-dessus de l'eau."],
+["V7", "Les grands piliers ronds qui soutiennent le haut du monument s'appellent…", ["des colonnes", "des poutres", "des échelles", "des cheminées"], "colonne", "n", "Pilier rond qui soutient un bâtiment ou le décore.", "Six colonnes se dressent devant l'entrée du monument.", "En maths, une colonne est aussi une ligne verticale d'un tableau."],
+["V7", "Le côté d'un bâtiment que l'on voit en arrivant, celui de l'entrée, s'appelle…", ["la façade", "la fondation", "la charpente", "la cave"], "façade", "n", "Côté principal d'un bâtiment, celui où se trouve l'entrée.", "La façade du Trésor de Pétra mesure environ 40 mètres de haut.", "Fondation : partie enterrée qui porte le bâtiment ; charpente : bois qui porte le toit."],
+["V8", "Pétra est inscrite au patrimoine mondial. Le patrimoine, c'est…", ["l'ensemble des richesses héritées du passé que l'on protège", "une somme d'argent gagnée au jeu", "un bâtiment tout neuf", "une fête de famille"], "patrimoine", "n", "Ensemble des richesses héritées du passé qu'on protège et qu'on transmet : monuments, paysages, traditions.", "Pétra fait partie du patrimoine mondial depuis 1985."],
+["P13", "Cette ville est très ancienne : ses maisons de pierre sont serrées les unes contre les autres. Quel est le contraire de « ancien » ?", ["récent", "vieux", "antique", "âgé"], "ancien", "adj", "Qui existe depuis longtemps.", "Les rues de cette ville ancienne sont étroites.", "Contraires : récent, moderne, neuf. Vieux, antique et âgé sont des synonymes."]
+]},
+{titre: "Les grandes villes", c: "c6", q: [
+["V10", "Ces tours très hautes, de plusieurs dizaines d'étages, s'appellent…", ["des gratte-ciel", "des cabanes", "des chaumières", "des pavillons"], "gratte-ciel", "n", "Immeuble très haut, de plusieurs dizaines d'étages.", "À Abou Dhabi, les gratte-ciel semblent toucher les nuages.", "Mot composé : il « gratte » le ciel tellement il est haut. Une chaumière est une petite maison au toit de paille."],
+["V10", "À droite, une grue travaille sur une tour pas encore finie. C'est…", ["un chantier", "un marché", "un musée", "un jardin"], "chantier", "n", "Lieu où l'on construit un bâtiment, une route ou un pont.", "Papa connaît bien les chantiers : c'est son métier."],
+["V9", "Cet hôtel de Dubaï a la forme d'une voile de bateau. Sa silhouette, c'est…", ["sa forme vue de loin, son contour", "son ombre sur l'eau", "sa couleur", "son nombre d'étages"], "silhouette", "n", "Forme générale d'une personne ou d'un objet, dont on voit surtout le contour.", "On reconnaît de loin la silhouette du Burj al Arab."],
+["P11", "Les bateaux sont attachés au quai avec des cordes. On dit qu'ils sont…", ["amarrés", "naufragés", "ancrés au sommet", "renversés"], "amarrer", "v", "Attacher un bateau au quai avec des cordages.", "Les bateaux amarrés attendent leurs propriétaires.", "Naufragé : qui a fait naufrage, dont le bateau a coulé."],
+["P12", "Une grande route à plusieurs voies traverse la ville et il y a beaucoup de voitures. La circulation est…", ["dense", "déserte", "interdite", "silencieuse"], "dense", "adj", "Épais, serré, où les éléments sont nombreux et proches les uns des autres.", "À l'heure de pointe, la circulation est dense.", "Contraires : clairsemé, fluide (pour la circulation)."],
+["V15", "La cabine téléphonique rouge est un symbole de Londres, la capitale du Royaume-Uni. Une capitale, c'est…", ["la ville où siège le gouvernement d'un pays", "la plus grande ville du monde", "une ville au bord de la mer", "une ville sans voitures"], "capitale", "n", "Ville où siège le gouvernement d'un pays.", "Paris est la capitale de la France.", "Une capitale, c'est aussi une lettre majuscule."],
+["V16", "Derrière, la grande roue tourne au bord de la Tamise, un fleuve. Un fleuve, c'est…", ["un grand cours d'eau qui se jette dans la mer", "un petit ruisseau de montagne", "un lac salé", "un canal creusé par l'homme"], "fleuve", "n", "Grand cours d'eau qui se jette dans la mer ou dans l'océan.", "La Tamise traverse Londres avant de se jeter dans la mer du Nord.", "Une rivière, elle, se jette dans un autre cours d'eau."],
+["V17", "Derrière la famille, on voit le palais de Westminster, où se réunit le Parlement. Le Parlement, c'est…", ["l'assemblée des élus qui votent les lois", "le palais où dort le roi", "un grand tribunal", "un musée d'horloges"], "Parlement", "n", "Assemblée de représentants élus qui votent les lois d'un pays.", "En France, le Parlement réunit l'Assemblée nationale et le Sénat."],
+["V18", "La nuit, la tour Eiffel brille de mille lumières. Elle est…", ["illuminée", "obscure", "éteinte", "terne"], "illuminé", "adj", "Éclairé par de nombreuses lumières.", "La tour Eiffel illuminée se voit de très loin.", "Terne : qui ne brille pas, sans éclat."],
+["V18", "Quand les lumières de la tour clignotent comme des étoiles, on dit qu'elles…", ["scintillent", "s'effondrent", "rouillent", "fondent"], "scintiller", "v", "Briller en lançant des éclats de lumière qui tremblent.", "Les étoiles scintillent dans le ciel d'été."]
+]},
+{titre: "En voyage en Europe", c: "c5", q: [
+["V11", "Au fond, la tour de Pise n'est pas droite. Elle est…", ["penchée", "carrée", "écroulée", "souterraine"], "penché", "adj", "Incliné, qui n'est pas droit, pas vertical.", "La tour de Pise est penchée depuis sa construction."],
+["V11", "Les gens assis sur la pelouse sont tout près de nous, devant le bâtiment rond. Sur une photo, la partie la plus proche s'appelle…", ["le premier plan", "l'arrière-plan", "l'horizon", "le cadre"], "premier plan", "n", "Partie d'une image la plus proche de celui qui regarde.", "Au premier plan, des gens pique-niquent sur la pelouse.", "Le fond de l'image s'appelle l'arrière-plan : ici, la tour penchée."],
+["V12", "Sur ce selfie, les enfants tirent la langue et déforment leur visage. Ils font…", ["des grimaces", "des révérences", "des reproches", "des caprices"], "grimace", "n", "Déformation volontaire du visage, pour faire rire ou montrer qu'on n'aime pas quelque chose.", "Les grimaces des enfants font rire Papa.", "Révérence : salut où l'on plie les genoux. Caprice : envie soudaine qu'on réclame en pleurant."],
+["V12", "Les enfants aiment faire des farces, sans méchanceté. Ils sont…", ["espiègles", "moroses", "polis", "peureux"], "espiègle", "adj", "Vif et malicieux, qui aime jouer des tours sans méchanceté.", "Mariya est espiègle : elle cache les chaussons de Papa.", "Morose : triste et sans entrain."],
+["V13", "La photo est prise à la tombée du jour, quand la lumière baisse. Ce moment s'appelle…", ["le crépuscule", "l'aube", "le zénith", "midi"], "crépuscule", "n", "Lumière faible qui suit le coucher du soleil, à la tombée de la nuit.", "Les lampadaires s'allument au crépuscule.", "Le matin, au lever du jour, c'est l'aube. Le zénith : quand le soleil est au plus haut."],
+["V13", "Derrière les arbres, on voit la Sagrada Familia, imaginée par Gaudí, l'architecte. Un architecte, c'est…", ["la personne qui conçoit les bâtiments et dessine leurs plans", "l'ouvrier qui pose les briques", "un peintre de tableaux", "un guide touristique"], "architecte", "n", "Personne dont le métier est de concevoir des bâtiments et d'en dessiner les plans.", "Gaudí, l'architecte de la Sagrada Familia, a travaillé plus de 40 ans sur cette église."],
+["V14", "Au parc Güell, les maisons ont des toits ondulés et des couleurs vives, comme dans un conte. Elles sont…", ["pittoresques", "monotones", "sinistres", "ordinaires"], "pittoresque", "adj", "Qui attire le regard par son charme original, digne d'être peint.", "Le parc Güell est l'un des lieux les plus pittoresques de Barcelone.", "Monotone : toujours pareil, ennuyeux. Sinistre : triste et inquiétant."],
+["V19", "Le Mont-Saint-Michel est un rocher entouré d'eau à marée haute. Une toute petite île s'appelle…", ["un îlot", "une vallée", "un volcan", "un désert"], "îlot", "n", "Très petite île.", "L'abbaye est construite sur un îlot rocheux.", "Mot de la famille de île : on garde l'accent circonflexe."],
+["V19", "Deux fois par jour, la mer monte puis descend autour du Mont. C'est…", ["la marée", "la vague", "la tempête", "la source"], "marée", "n", "Mouvement de la mer qui monte puis descend, deux fois par jour.", "À marée basse, on peut marcher dans la baie.", "Marée haute : la mer est montée. Marée basse : elle s'est retirée."],
+["V19", "Au sommet du Mont se trouve une abbaye. Une abbaye, c'est…", ["un monastère où vivent des moines", "un château fort", "une prison", "un phare"], "abbaye", "n", "Monastère où vivent des moines ou des religieuses, dirigé par un abbé ou une abbesse.", "Les moines ont construit l'abbaye au Moyen Âge."]
+]},
+{titre: "Les animaux de la savane", c: "c4", q: [
+["A0", "La girafe mange des feuilles et de l'herbe, jamais de viande. Elle est…", ["herbivore", "carnivore", "insectivore", "omnivore"], "herbivore", "adj", "Qui se nourrit uniquement de plantes.", "La girafe, le zèbre et la chèvre sont herbivores.", "Carnivore : mange de la viande. Omnivore : mange de tout, comme l'être humain."],
+["A1", "Le corps de la girafe est couvert de poils courts avec des taches. Les poils d'un animal forment son…", ["pelage", "plumage", "feuillage", "écaille"], "pelage", "n", "Ensemble des poils d'un animal.", "Le pelage de la girafe est taché de brun.", "Plumage : les plumes d'un oiseau. Feuillage : les feuilles d'un arbre."],
+["A2", "La girafe vit en Afrique, dans la savane. La savane, c'est…", ["une grande plaine d'herbes hautes avec quelques arbres", "une forêt très épaisse", "un désert de glace", "une montagne enneigée"], "savane", "n", "Grande plaine des régions chaudes, couverte d'herbes hautes et de quelques arbres.", "Les girafes et les zèbres vivent dans la savane africaine."],
+["A3", "Les femelles du zèbre et de la girafe nourrissent leurs petits avec leur lait. Ce sont des…", ["mammifères", "reptiles", "oiseaux", "insectes"], "mammifère", "n", "Animal dont la femelle nourrit ses petits avec son lait.", "L'être humain est aussi un mammifère.", "Le mot vient de mamelle."],
+["A4", "Le zèbre s'approche sans peur de la voiture : il n'est pas farouche. « Farouche » veut dire…", ["qui a peur et fuit quand on s'approche", "qui est très lent", "qui a des rayures", "qui mord"], "farouche", "adj", "Qui a peur et s'enfuit quand on s'approche (pour un animal) ; très timide (pour une personne).", "Ce zèbre n'est pas farouche : il passe la tête par la fenêtre."],
+["A5", "Le pelage du zèbre est couvert de bandes noires et blanches. Il est…", ["rayé", "tacheté", "uni", "à pois"], "rayé", "adj", "Couvert de rayures, de bandes.", "Chaque zèbre a des rayures différentes, comme une empreinte.", "Tacheté : couvert de taches, comme la girafe. Uni : d'une seule couleur."],
+["A3", "Dans ce parc, les animaux vivent en liberté. Quel est le contraire de « en liberté » ?", ["en captivité", "en vacances", "en sécurité", "en famille"], "captivité", "n", "État d'un être enfermé, privé de liberté.", "Au zoo, les animaux vivent en captivité.", "Un captif est un prisonnier."],
+["A6", "Ce singe saute de branche en branche avec facilité. Il est…", ["agile", "lourd", "maladroit", "paresseux"], "agile", "adj", "Qui se déplace avec souplesse et rapidité.", "Le singe agile attrape le paquet en une seconde.", "Contraires : maladroit, pataud."],
+["A0", "La girafe a un très long cou. Quel nom, de la même famille que « long », veut dire « la mesure d'un bout à l'autre » ?", ["la longueur", "la largeur", "la hauteur", "la lenteur"], "longueur", "n", "Mesure d'une chose d'une extrémité à l'autre.", "Le cou de la girafe peut atteindre deux mètres de longueur.", "Même famille : long, allonger, longer, longtemps."],
+["A3", "Les zèbres vivent en groupe. Comment appelle-t-on un groupe de zèbres ?", ["un troupeau", "une meute", "un essaim", "une nuée"], "troupeau", "n", "Groupe d'animaux de la même espèce qui vivent ensemble (zèbres, moutons, vaches).", "Un troupeau de zèbres traverse la rivière.", "Une meute : des loups ou des chiens. Un essaim : des abeilles. Une nuée : des oiseaux ou des insectes en vol."]
+]},
+{titre: "À la ferme et dans l'eau", c: "c3", q: [
+["A10", "Ce cheval reste petit même adulte. C'est…", ["un poney", "un poulain", "un âne", "un mulet"], "poney", "n", "Cheval de petite race, qui reste petit une fois adulte.", "Adam fait un tour à dos de poney.", "Le poulain, lui, est le petit du cheval : il grandira."],
+["A11", "Le cheval a de longs poils sur le cou. Ils forment sa…", ["crinière", "queue", "corne", "carapace"], "crinière", "n", "Longs poils qui poussent sur le cou du cheval ou sur la tête du lion.", "Le vent soulève la crinière du cheval."],
+["A12", "Le cheval vit avec l'homme, qui l'élève depuis des milliers d'années. C'est un animal…", ["domestique", "sauvage", "disparu", "imaginaire"], "domestique", "adj", "Se dit d'un animal qui vit auprès de l'homme et qu'il élève.", "Le chien, le chat et le cheval sont des animaux domestiques.", "Contraire : sauvage."],
+["A13", "Ces oiseaux ont les doigts des pattes reliés par une peau, pour nager. Ce sont des…", ["palmipèdes", "rapaces", "mammifères", "reptiles"], "palmipède", "n", "Oiseau dont les doigts des pattes sont reliés par une membrane pour nager.", "Le canard, l'oie et le cygne sont des palmipèdes.", "Rapace : oiseau chasseur au bec crochu, comme l'aigle."],
+["A15", "La chèvre a deux cornes. Comment s'appelle le mâle de la chèvre ?", ["le bouc", "le bélier", "le taureau", "le cerf"], "bouc", "n", "Mâle de la chèvre.", "Le bouc a une petite barbe sous le menton.", "Le petit de la chèvre est le chevreau. Le bélier est le mâle de la brebis."],
+["A17", "La chèvre avale l'herbe, puis la fait remonter pour la mâcher une seconde fois. Elle…", ["rumine", "hiberne", "migre", "pond"], "ruminer", "v", "Mâcher une seconde fois des aliments qui remontent de l'estomac.", "Couchée dans l'herbe, la chèvre rumine tranquillement.", "Au sens figuré, ruminer, c'est repenser sans cesse à quelque chose : « il rumine sa colère »."],
+["A20", "La tortue a sur le dos une enveloppe très dure. On l'appelle…", ["la carapace", "la coquille d'œuf", "la crinière", "la peau"], "carapace", "n", "Enveloppe dure qui protège le corps de certains animaux.", "La tortue rentre la tête dans sa carapace.", "Le crabe et le homard ont aussi une carapace."],
+["A21", "La tortue est un reptile. Un reptile, c'est…", ["un animal couvert d'écailles qui rampe ou a des pattes courtes", "un animal qui vole", "un animal qui vit seulement dans l'eau", "un animal qui allaite ses petits"], "reptile", "n", "Animal à sang froid, couvert d'écailles, qui rampe ou se déplace sur des pattes courtes.", "La tortue, le serpent, le lézard et le crocodile sont des reptiles."],
+["A21", "La tortue est connue pour sa lenteur. Quel est le contraire de « lenteur » ?", ["la rapidité", "la longueur", "la douceur", "la paresse"], "lenteur", "n", "Manque de rapidité.", "La tortue avance avec lenteur dans l'herbe.", "Contraires : rapidité, vitesse."],
+["A18", "Ce poisson rayé a de longues nageoires qui ressemblent à des plumes. Les nageoires servent à…", ["nager et se diriger dans l'eau", "respirer", "manger", "voir dans le noir"], "nageoire", "n", "Partie plate du corps du poisson qui lui permet de nager et de se diriger.", "Le poisson-lion déploie ses nageoires comme un éventail.", "Le poisson respire avec ses branchies."]
+]},
+{titre: "La mer et la plage", c: "c2", q: [
+["A19", "Dans l'aquarium, des centaines de poissons nagent ensemble. Un grand groupe de poissons s'appelle…", ["un banc", "un troupeau", "une meute", "une ruche"], "banc", "n", "Grand groupe de poissons qui nagent ensemble.", "Un banc de sardines passe devant la vitre.", "Le même mot veut aussi dire un siège long : c'est un mot à plusieurs sens."],
+["A19", "Dans ce bassin géant, on observe la vie sous la mer. On dit la vie…", ["sous-marine", "souterraine", "aérienne", "terrestre"], "sous-marin", "adj", "Qui est ou se passe sous la surface de la mer.", "L'aquarium montre la vie sous-marine.", "Souterrain : sous la terre. Aérien : dans l'air. Terrestre : sur la terre."],
+["P0", "Sur cette plage, il n'y a pas de sable, mais de petites pierres lisses et arrondies. Ce sont…", ["des galets", "des coquillages", "des algues", "des briques"], "galet", "n", "Caillou poli et arrondi par la mer ou une rivière.", "Les galets roulent sous les vagues."],
+["P0", "L'eau est si claire qu'on voit le fond. Elle est…", ["limpide", "trouble", "boueuse", "épaisse"], "limpide", "adj", "Très clair et transparent.", "L'eau limpide laisse voir les galets du fond.", "Contraires : trouble, boueux. Une explication limpide est facile à comprendre."],
+["P0", "Pour nager sans danger, l'enfant porte des brassards. Il est prudent. Quel est le contraire de « prudent » ?", ["imprudent", "sage", "attentif", "courageux"], "prudent", "adj", "Qui fait attention pour éviter un danger.", "Sois prudente en traversant la route.", "Le préfixe im- (ou in-) veut dire « pas » : imprudent, impossible, inconnu."],
+["P1", "La bande de terre qui longe la mer s'appelle…", ["le littoral", "le plateau", "le désert", "le sommet"], "littoral", "n", "Zone de terre qui borde la mer.", "Il y a beaucoup de plages sur le littoral méditerranéen.", "Synonymes : la côte, le bord de mer."],
+["P2", "Quelqu'un a écrit dans le sable. Les vagues vont l'effacer. « Effacer » veut dire…", ["faire disparaître", "dessiner", "agrandir", "colorier"], "effacer", "v", "Faire disparaître ce qui est écrit ou dessiné.", "La mer efface les traces de pas sur le sable."],
+["P1", "Le soleil tape fort sur la plage : il fait extrêmement chaud. La chaleur est…", ["torride", "glaciale", "fraîche", "polaire"], "torride", "adj", "Extrêmement chaud.", "En août, la chaleur est torride en Égypte.", "Contraires : glacial, polaire."],
+["P0", "L'eau de mer est salée. L'eau des rivières et des lacs, qui n'est pas salée, est…", ["douce", "sucrée", "amère", "piquante"], "eau douce", "n", "Eau qui n'est pas salée : celle des rivières, des lacs et du robinet.", "La truite vit en eau douce, la sardine en eau de mer.", "Ici, « doux » ne veut pas dire « sucré »."],
+["P1", "Les mots qui parlent d'un même thème forment un champ lexical. Lequel fait partie du champ lexical de la mer ?", ["le rivage", "la clairière", "le grenier", "le sapin"], "rivage", "n", "Bord de la mer, où les vagues arrivent.", "Les vagues viennent mourir sur le rivage.", "Champ lexical de la mer : vague, marée, rivage, littoral, galet, écume…"]
+]},
+{titre: "Montagne, neige, forêt et campagne", c: "c6", q: [
+["P3", "La ville est construite sur le côté de la montagne. Le côté d'une montagne s'appelle…", ["un versant", "un sommet", "un plateau", "un rivage"], "versant", "n", "Chacun des deux côtés d'une montagne ou d'une vallée.", "Les maisons grimpent sur le versant ensoleillé.", "Plateau : grande étendue plate en hauteur."],
+["P4", "La ville s'étend en bas, entre les montagnes. Ce creux entre des montagnes s'appelle…", ["une vallée", "une colline", "une falaise", "une île"], "vallée", "n", "Creux allongé entre des montagnes, souvent traversé par une rivière.", "Une rivière coule au fond de la vallée."],
+["P5", "Ce paysage de montagne est couvert de cailloux et de rochers. Il est…", ["rocailleux", "marécageux", "sablonneux", "enneigé"], "rocailleux", "adj", "Couvert de cailloux et de rochers.", "Le chemin rocailleux fait mal aux pieds.", "Marécageux : plein de marécages, de terre mouillée. Sablonneux : couvert de sable."],
+["P9", "En hiver, en haut de la montagne, tout est blanc. La montagne est…", ["enneigée", "ensoleillée", "inondée", "boisée"], "enneigé", "adj", "Couvert de neige.", "Les sommets enneigés brillent au soleil.", "Boisé : couvert de bois, d'arbres."],
+["P10", "Sur cette piste couverte, la neige est fabriquée par des machines. Elle est…", ["artificielle", "naturelle", "fondue", "éternelle"], "artificiel", "adj", "Fabriqué par l'homme, et non par la nature.", "À Dubaï, on skie sur de la neige artificielle.", "Contraire : naturel."],
+["P10", "Pour skier sans tomber, il faut garder l'équilibre. L'équilibre, c'est…", ["le fait de tenir sans tomber", "la vitesse", "le froid", "la fatigue"], "équilibre", "n", "Position stable d'un corps qui ne tombe pas.", "Les bâtons aident à garder l'équilibre.", "Celui qui tombe perd l'équilibre ; il est déséquilibré."],
+["P15", "On se promène sous les arbres de la forêt. L'ensemble des feuilles d'un arbre s'appelle…", ["le feuillage", "le plumage", "le pelage", "le carrelage"], "feuillage", "n", "Ensemble des feuilles d'un arbre ou d'une plante.", "Au printemps, le feuillage redevient vert.", "Le suffixe -age veut souvent dire « ensemble de » : feuillage, plumage, pelage."],
+["P15", "Dans une forêt, un endroit sans arbres où la lumière passe s'appelle…", ["une clairière", "une prairie", "une cabane", "un ravin"], "clairière", "n", "Endroit sans arbres dans une forêt.", "Les biches broutent dans la clairière.", "Le mot vient de « clair » : là, il fait plus clair."],
+["P17", "Ces fleurs en boule blanche s'envolent quand on souffle dessus. Ce sont des…", ["pissenlits", "tulipes", "roses", "coquelicots"], "pissenlit", "n", "Plante à fleurs jaunes qui deviennent des boules de graines blanches que le vent emporte.", "Mariya souffle sur les pissenlits pour faire voler les graines."],
+["P16", "À la campagne, on cultive les champs. La personne qui cultive la terre et élève des animaux est…", ["un agriculteur", "un architecte", "un pêcheur", "un boulanger"], "agriculteur", "n", "Personne qui cultive la terre ou élève des animaux.", "L'agriculteur sème le blé à l'automne.", "Même famille : agriculture, agricole."]
+]},
+{titre: "La famille", c: "c3", q: [
+["F5", "Adam est le premier enfant de la famille, le plus âgé. C'est…", ["l'aîné", "le cadet", "le benjamin", "le jumeau"], "aîné", "n", "Le plus âgé des enfants d'une famille.", "Adam, l'aîné, est né en 2012.", "Le cadet est celui qui vient juste après l'aîné."],
+["F10", "Mariya a deux frères et une sœur. L'ensemble des frères et sœurs d'une famille s'appelle…", ["la fratrie", "la colonie", "la chorale", "la classe"], "fratrie", "n", "Ensemble des frères et sœurs d'une même famille.", "La fratrie compte quatre enfants : Adam, Sirine, Mariya et Yassin.", "Même famille : fraternel, fraternité (du latin frater, le frère)."],
+["B0", "Sur cette photo, Adam vient de naître, comme Yassin aujourd'hui. Un bébé de quelques semaines s'appelle…", ["un nourrisson", "un adolescent", "un écolier", "un orphelin"], "nourrisson", "n", "Bébé qui se nourrit encore de lait.", "Yassin est un nourrisson : il boit du lait toutes les trois heures."],
+["B6", "Sirine bébé, et Sirine aujourd'hui : elle a beaucoup grandi. Le mot « croissance » veut dire…", ["le fait de grandir, de se développer", "le fait de vieillir", "le fait de maigrir", "le fait de dormir"], "croissance", "n", "Fait de grandir, de se développer.", "Les enfants ont besoin de sommeil pour leur croissance.", "Même famille : croître (grandir), croissant (qui grandit, comme la lune)."],
+["F8", "Sirine a 11 ans. Vers 12 ou 13 ans, elle entrera dans…", ["l'adolescence", "la petite enfance", "la vieillesse", "l'âge adulte"], "adolescence", "n", "Période de la vie entre l'enfance et l'âge adulte, environ de 12 à 18 ans.", "Adam est entré dans l'adolescence.", "Une personne dans cette période est un ou une adolescente."],
+["F3", "Les grands-parents, les parents et les enfants n'ont pas le même âge : ils forment trois…", ["générations", "fratries", "équipes", "classes"], "génération", "n", "Ensemble des personnes qui ont à peu près le même âge, dans une famille ou une société.", "Pour l'Aïd, trois générations se retrouvent autour de la table."],
+["F6", "Adam et Sirine ont des traits communs. « Se ressembler » veut dire…", ["avoir des points communs dans l'apparence ou le caractère", "être jaloux l'un de l'autre", "avoir le même âge", "habiter ensemble"], "ressembler", "v", "Avoir des points communs avec quelqu'un ou quelque chose.", "Mariya ressemble à Sirine quand elle était petite.", "Le nom de la même famille est la ressemblance."],
+["B11", "Avant Mariya, Sirine était la plus jeune. Depuis décembre 2026, c'est Yassin. Le benjamin, c'est…", ["le plus jeune enfant d'une famille", "le plus âgé", "un cousin", "le parrain"], "benjamin", "n", "Le plus jeune enfant d'une famille, ou d'un groupe.", "Yassin est le benjamin de la famille.", "Au féminin : la benjamine. Le contraire est l'aîné."],
+["B14", "On garde les photos de quand on était petit pour se rappeler ces moments. Ce qui revient à la mémoire d'un moment passé, c'est…", ["un souvenir", "un projet", "un secret", "un avenir"], "souvenir", "n", "Ce qui revient à la mémoire d'une chose passée ; aussi un objet qui rappelle un moment.", "Cette photo au Sphinx est un beau souvenir d'Égypte.", "Avenir : le temps qui viendra ; c'est le contraire du passé."],
+["F11", "Les ancêtres, ce sont…", ["les membres de la famille qui ont vécu bien avant nous", "nos enfants", "nos voisins", "nos amis d'enfance"], "ancêtre", "n", "Personne de la famille qui a vécu longtemps avant nous.", "Les arrière-grands-parents font partie de nos ancêtres.", "Le contraire : les descendants (les enfants, les petits-enfants…)."]
+]},
+{titre: "Les émotions et les souvenirs", c: "c1", q: [
+["V0", "Devant les pyramides, on reste bouche bée tellement c'est beau. On est…", ["émerveillé", "ennuyé", "indifférent", "furieux"], "émerveillé", "adj", "Rempli d'admiration devant quelque chose de très beau.", "Sirine est émerveillée par la tour Eiffel illuminée.", "Indifférent : qui ne ressent rien, que cela ne touche pas."],
+["V12", "Tout le monde rit aux éclats sur ce selfie. L'ambiance est…", ["joyeuse", "morose", "tendue", "lugubre"], "joyeux", "adj", "Plein de joie.", "La fête de l'Aïd est un moment joyeux.", "Contraires : triste, morose. Lugubre : très triste et sombre."],
+["P10", "Elle descend la piste de ski pour la première fois, sans avoir peur. Elle est…", ["intrépide", "peureuse", "paresseuse", "maladroite"], "intrépide", "adj", "Qui n'a pas peur du danger.", "L'alpiniste intrépide escalade la falaise.", "Synonymes : courageux, audacieux. Contraire : peureux, craintif."],
+["V8", "En revoyant les photos de Pétra, on aimerait revivre ce moment heureux. Ce sentiment doux s'appelle…", ["la nostalgie", "la colère", "la jalousie", "la honte"], "nostalgie", "n", "Regret doux d'un moment heureux du passé.", "Maman regarde les photos de mariage avec nostalgie.", "Adjectif : nostalgique."],
+["A8", "Adam caresse le dromadaire sans hésiter. Il est…", ["confiant", "méfiant", "terrifié", "jaloux"], "confiant", "adj", "Qui a confiance, qui n'a pas peur.", "Le dromadaire reste calme car Adam est confiant.", "Contraire : méfiant."],
+["V14", "Après une très longue journée de visite, on a mal aux jambes et on veut dormir. On est…", ["épuisé", "énergique", "reposé", "impatient"], "épuisé", "adj", "Extrêmement fatigué.", "Après le match, les joueurs sont épuisés.", "Synonymes : exténué, fourbu. Un livre épuisé, c'est un livre qu'on ne trouve plus en magasin."],
+["A6", "Le singe tourne le paquet dans tous les sens : il veut savoir ce qu'il y a dedans. Il est…", ["curieux", "timide", "triste", "distrait"], "curieux", "adj", "Qui a envie de savoir, de découvrir.", "Sirine est curieuse : elle pose plein de questions.", "Distrait : qui ne fait pas attention."],
+["F8", "Sirine a eu une très bonne note à son contrôle. Elle est contente d'elle. Elle est…", ["fière", "honteuse", "déçue", "inquiète"], "fier", "adj", "Content de soi, ou de quelqu'un, pour ce qu'il a réussi.", "Papa est fier de ses enfants.", "Le nom de la même famille est la fierté. Contraire : honteux."],
+["V3", "Dans la cour de la mosquée, tout est calme et paisible. On se sent…", ["serein", "agité", "nerveux", "furieux"], "serein", "adj", "Calme, tranquille, sans inquiétude.", "Après la prière, Sirine se sent sereine.", "Le nom de la même famille est la sérénité."],
+["V18", "Voir la tour Eiffel illuminée pour la première fois, c'est un moment qu'on n'oubliera jamais. Il est…", ["inoubliable", "oubliable", "invisible", "inutile"], "inoubliable", "adj", "Qu'on ne peut pas oublier.", "Ce voyage en Égypte restera inoubliable.", "Le mot est formé de in- (pas) + oubli + -able (qu'on peut) : qu'on ne peut pas oublier."]
+]}
+];
+
+// Synonymes et contraires : [photo, phrase avec le mot entre astérisques, "syn" ou "ant", bonne, [3 faux], explication]
+const SYNANT = [
+["V3", "La mosquée est *immense*.", "syn", "gigantesque", ["minuscule", "étroite", "fragile"], "Immense et gigantesque veulent dire très, très grand."],
+["P7", "Le désert est *aride*.", "syn", "sec", ["humide", "fertile", "verdoyant"], "Aride veut dire très sec. Verdoyant : couvert de verdure."],
+["V2", "La pyramide est *colossale*.", "syn", "énorme", ["fragile", "minuscule", "légère"], "Colossal veut dire énorme, comme un colosse, un géant."],
+["V14", "Les maisons du parc sont *pittoresques*.", "syn", "charmantes", ["banales", "laides", "tristes"], "Pittoresque : qui a un charme original, digne d'un tableau."],
+["P1", "Il fait une chaleur *torride*.", "syn", "brûlante", ["glaciale", "douce", "légère"], "Torride veut dire extrêmement chaud, brûlant."],
+["V0", "Devant la pyramide, Adam est *émerveillé*.", "syn", "ébloui", ["déçu", "ennuyé", "effrayé"], "Émerveillé et ébloui : rempli d'admiration."],
+["V9", "L'hôtel en forme de voile est *luxueux*.", "syn", "somptueux", ["modeste", "simple", "pauvre"], "Luxueux et somptueux : très riche, très beau, qui coûte cher."],
+["A4", "Le zèbre n'est pas *farouche*.", "syn", "craintif", ["courageux", "curieux", "calme"], "Farouche : qui a peur et s'enfuit, craintif."],
+["V17", "Le palais de Westminster est *majestueux*.", "syn", "imposant", ["modeste", "minuscule", "banal"], "Majestueux et imposant : qui impressionne par sa grandeur."],
+["B11", "Petite, Sirine était *espiègle*.", "syn", "malicieuse", ["sérieuse", "timide", "triste"], "Espiègle et malicieux : qui aime jouer des tours sans méchanceté."],
+["A2", "La girafe marche de façon *gracieuse*.", "syn", "élégante", ["maladroite", "lourde", "brutale"], "Gracieux : plein de grâce, d'élégance."],
+["V6", "L'eau du bassin est *calme*.", "syn", "paisible", ["agitée", "bruyante", "violente"], "Calme et paisible : sans agitation, tranquille."],
+["P5", "Le chemin de montagne est *escarpé*.", "syn", "abrupt", ["plat", "facile", "large"], "Escarpé et abrupt : en pente très raide, difficile à monter."],
+["V19", "Ce voyage est un souvenir *inoubliable*.", "syn", "mémorable", ["banal", "flou", "ordinaire"], "Inoubliable et mémorable : dont on se souviendra longtemps."],
+["V12", "Sur le selfie, les enfants sont *joyeux*.", "syn", "gais", ["tristes", "moroses", "fâchés"], "Joyeux et gai : plein de joie."],
+["V10", "Les tours d'Abou Dhabi sont *gigantesques*.", "ant", "minuscules", ["énormes", "immenses", "colossales"], "Le contraire de gigantesque est minuscule. Énorme, immense, colossal sont des synonymes."],
+["P0", "L'eau de la mer est *limpide*.", "ant", "trouble", ["claire", "transparente", "pure"], "Le contraire de limpide est trouble : on ne voit pas à travers."],
+["A6", "Le singe est *agile*.", "ant", "maladroit", ["souple", "rapide", "vif"], "Le contraire d'agile est maladroit."],
+["V18", "La tour Eiffel est *illuminée*.", "ant", "sombre", ["éclairée", "brillante", "lumineuse"], "Le contraire d'illuminé est sombre, obscur."],
+["A12", "Le cheval est un animal *domestique*.", "ant", "sauvage", ["apprivoisé", "familier", "docile"], "Le contraire de domestique est sauvage. Apprivoisé et docile vont dans le même sens que domestique."],
+["A21", "La tortue est *lente*.", "ant", "rapide", ["lourde", "calme", "paresseuse"], "Le contraire de lent est rapide."],
+["V7", "Le monument de Pétra est *ancien*.", "ant", "récent", ["vieux", "antique", "âgé"], "Le contraire d'ancien est récent, moderne."],
+["P10", "La neige de cette piste est *artificielle*.", "ant", "naturelle", ["fabriquée", "fausse", "glacée"], "Le contraire d'artificiel est naturel."],
+["A8", "Adam est *confiant*.", "ant", "méfiant", ["rassuré", "tranquille", "serein"], "Le contraire de confiant est méfiant : qui n'a pas confiance."],
+["P13", "Les rues de la vieille ville sont *étroites*.", "ant", "larges", ["serrées", "petites", "resserrées"], "Le contraire d'étroit est large."],
+["P15", "La forêt est *silencieuse*.", "ant", "bruyante", ["calme", "paisible", "tranquille"], "Le contraire de silencieux est bruyant."],
+["A19", "Dans l'aquarium, les poissons sont *nombreux*.", "ant", "rares", ["multiples", "innombrables", "abondants"], "Le contraire de nombreux est rare. Innombrable veut dire si nombreux qu'on ne peut pas compter."],
+["V16", "La Tamise est un fleuve *large*.", "ant", "étroit", ["vaste", "grand", "immense"], "Le contraire de large est étroit."],
+["P11", "Le port de plaisance est *animé*.", "ant", "désert", ["vivant", "bruyant", "actif"], "Le contraire d'animé est désert : où il n'y a personne. Désert est aussi un nom : le Sahara est un désert."],
+["F8", "Sirine est *fière* de sa note.", "ant", "honteuse", ["contente", "heureuse", "satisfaite"], "Le contraire de fier est honteux."],
+["V13", "Au *crépuscule*, la lumière baisse.", "ant", "aube", ["soir", "couchant", "nuit"], "Le contraire du crépuscule (le soir) est l'aube (le matin, quand le jour se lève)."],
+["P9", "Le haut de la montagne est *glacial*.", "ant", "brûlant", ["gelé", "polaire", "froid"], "Le contraire de glacial est brûlant, torride."]
+];
+
+// Familles de mots : [photo, consigne, bonne, [3 pièges], explication]
+const FAMILLES = [
+["P7", "Quel mot est de la même famille que « désert » ?", "désertique", ["dessert", "désordre", "décor"], "Désertique (qui ressemble à un désert) vient de désert. Attention : le dessert se mange à la fin du repas, il s'écrit avec deux s."],
+["P3", "Quel mot est de la même famille que « montagne » ?", "montagnard", ["monotone", "moutarde", "montrer"], "Un montagnard vit à la montagne. Même famille : montagneux."],
+["V18", "Quel mot est de la même famille que « lumière » ?", "lumineux", ["lunaire", "lugubre", "lutin"], "Lumineux, illuminer, allumer sont de la famille de lumière. Lunaire vient de lune."],
+["A0", "Quel mot est de la même famille que « herbe » ?", "herbivore", ["héros", "hiver", "hérisson"], "Herbivore : qui mange de l'herbe. Même famille : herbier, désherber."],
+["P0", "Quel mot est de la même famille que « mer » ?", "marin", ["mairie", "marron", "mardi"], "Marin, maritime, marée viennent du latin mare, la mer."],
+["V10", "Quel mot est de la même famille que « construire » ?", "construction", ["constellation", "consonne", "constat"], "Construction, constructeur, reconstruire : même famille que construire."],
+["P15", "Quel mot est de la même famille que « forêt » ?", "forestier", ["fort", "forage", "format"], "Forestier : qui concerne la forêt. L'accent circonflexe de forêt remplace un ancien s, qu'on retrouve dans forestier."],
+["V19", "Quel mot est de la même famille que « île » ?", "îlot", ["illustre", "ligne", "idole"], "Un îlot est une petite île. Même famille : insulaire (qui vit sur une île)."],
+["A11", "Quel mot est de la même famille que « cheval » ?", "chevalier", ["cheveu", "chevet", "chevelure"], "Le chevalier était un guerrier à cheval. Même famille : chevaucher, chevalin."],
+["A15", "Quel mot est de la même famille que « chèvre » ?", "chevreau", ["cheveu", "chevalier", "chevet"], "Le chevreau est le petit de la chèvre."],
+["P9", "Quel mot est de la même famille que « neige » ?", "enneigé", ["nerveux", "neuf", "négliger"], "Enneigé, neigeux, déneiger : même famille que neige."],
+["V12", "Quel mot est de la même famille que « rire » ?", "rieur", ["rien", "rivière", "rideau"], "Rieur : qui aime rire. Même famille : sourire, risible, ridicule."],
+["F10", "Quel mot est de la même famille que « frère » ?", "fraternel", ["fraise", "frein", "frisson"], "Fraternel, fraternité, fratrie : de la famille de frère (frater en latin)."],
+["V7", "Quel mot est de la même famille que « roche » ?", "rocailleux", ["rococo", "roquette", "rosée"], "Rocailleux, rocher, rocaille : de la famille de roche."],
+["P12", "Quel mot est de la même famille que « route » ?", "routier", ["rouge", "roue", "rousse"], "Un routier conduit un camion sur les routes. Même famille : autoroute."],
+["A6", "Quel mot est de la même famille que « agile » ?", "agilité", ["agneau", "aiguille", "agrafe"], "Agilité : qualité de celui qui est agile."],
+["P1", "Quel mot est de la même famille que « sable » ?", "sablonneux", ["sabot", "sabre", "salade"], "Sablonneux : couvert de sable. Même famille : ensabler, sablier."],
+["A19", "Quel mot est de la même famille que « poisson » ?", "poissonnerie", ["poison", "poussin", "poisseux"], "La poissonnerie vend du poisson. Attention : le poison (un seul s) est une substance dangereuse."],
+["V4", "Quel mot est de la même famille que « prier » ?", "prière", ["prix", "prison", "prise"], "Prière : de la famille de prier."],
+["P17", "Quel mot est de la même famille que « fleur » ?", "fleuriste", ["fleuve", "flûte", "flocon"], "Fleuriste, fleurir, floral : de la famille de fleur. Le fleuve n'a rien à voir."]
+];
+
+// L'intrus : [photo, thème, mots du thème, intrus possibles]
+const CHAMPS = [
+["P7", "le désert", ["dune", "aride", "caravane", "oasis", "dromadaire"], ["clairière", "galet", "sapin", "marée"]],
+["P0", "la mer", ["galet", "marée", "littoral", "rivage", "vague"], ["sommet", "clairière", "minaret", "crinière"]],
+["P5", "la montagne", ["sommet", "versant", "vallée", "rocailleux", "enneigé"], ["littoral", "oasis", "galet", "nageoire"]],
+["P15", "la forêt", ["feuillage", "clairière", "écorce", "bûcheron", "sous-bois"], ["dune", "marée", "minaret", "gratte-ciel"]],
+["P11", "la ville", ["gratte-ciel", "circulation", "immeuble", "trottoir", "quartier"], ["clairière", "troupeau", "dune", "crinière"]],
+["V4", "la mosquée", ["minaret", "coupole", "muezzin", "prière", "patio"], ["galet", "crinière", "dune", "nageoire"]],
+["A11", "le cheval", ["crinière", "sabot", "galop", "poney", "écurie"], ["nageoire", "carapace", "plumage", "bosse"]],
+["A20", "les reptiles", ["carapace", "écailles", "reptile", "lézard", "serpent"], ["crinière", "plumage", "pelage", "nageoire"]],
+["A0", "la savane", ["savane", "herbivore", "pelage", "troupeau", "girafe"], ["banquise", "nageoire", "carapace", "pingouin"]],
+["F3", "la famille", ["fratrie", "aîné", "génération", "ancêtre", "benjamin"], ["minaret", "galet", "crinière", "falaise"]],
+["V12", "les émotions", ["joyeux", "émerveillé", "fier", "nostalgie", "serein"], ["rocailleux", "littoral", "herbivore", "galet"]],
+["V7", "les monuments", ["façade", "colonne", "vestiges", "patrimoine", "coupole"], ["nageoire", "pissenlit", "galet", "crinière"]]
+];
+
+const PH = {"A0": "img/514456f860ca.jpg", "A1": "img/0462d53e4359.jpg", "A10": "img/8b0537fe69f3.jpg", "A11": "img/ed3f11e59e80.jpg", "A12": "img/97dc45cc01cc.jpg", "A13": "img/0f8d1f2f8b38.jpg", "A15": "img/eca73ca66bee.jpg", "A17": "img/e46cb18c8767.jpg", "A18": "img/2e90f52e9bf2.jpg", "A19": "img/aced6692e9e6.jpg", "A2": "img/bec082aecf6c.jpg", "A20": "img/31e5e7680a20.jpg", "A21": "img/40b8ed25d01e.jpg", "A3": "img/3930128a780f.jpg", "A4": "img/a5acef6b4454.jpg", "A5": "img/4a7f0d9ec018.jpg", "A6": "img/a080e048e491.jpg", "A8": "img/d5b973c0c11b.jpg", "A9": "img/673e76137882.jpg", "B0": "img/3ef7884ce8ba.jpg", "B11": "img/f07d8a2b189c.jpg", "B14": "img/584b449c078a.jpg", "B6": "img/5bdc9df73956.jpg", "F10": "img/b7d75a20f0de.jpg", "F11": "img/38469594c199.jpg", "F3": "img/a368aac0cc43.jpg", "F5": "img/162efa2c80f0.jpg", "F6": "img/79add62c6433.jpg", "F8": "img/2d21f2efd856.jpg", "P0": "img/c4962019f2a3.jpg", "P1": "img/8863a2f285b0.jpg", "P10": "img/0d3c225a4ad1.jpg", "P11": "img/86c467349ab6.jpg", "P12": "img/009240a526e6.jpg", "P13": "img/adb25b698e0e.jpg", "P15": "img/532238deb647.jpg", "P16": "img/84b5b490a295.jpg", "P17": "img/28b78130b0a9.jpg", "P2": "img/5e7aa5f7265b.jpg", "P3": "img/b0e7778c1e1b.jpg", "P4": "img/3315f1873292.jpg", "P5": "img/28c17b659113.jpg", "P6": "img/dce1acd3e72b.jpg", "P7": "img/aa7e11688b76.jpg", "P8": "img/4ab35858b1ce.jpg", "P9": "img/6d4edccf05e9.jpg", "V0": "img/77a93e75bcd8.jpg", "V1": "img/d6f7d87aacfa.jpg", "V10": "img/7854b725ee34.jpg", "V11": "img/e786a3652bd3.jpg", "V12": "img/b779d81586cd.jpg", "V13": "img/2b3717107955.jpg", "V14": "img/36b322f32f1d.jpg", "V15": "img/e9c84d0c34ea.jpg", "V16": "img/b246907c6e9d.jpg", "V17": "img/55c0090d3947.jpg", "V18": "img/8d6e51f5a4ed.jpg", "V19": "img/7c83ab9dc954.jpg", "V2": "img/a7d7d0a4b0fe.jpg", "V3": "img/c1c8fcb315e4.jpg", "V4": "img/2cc4ba9e04c8.jpg", "V5": "img/7e48766f61cb.jpg", "V6": "img/0146fd17efc9.jpg", "V7": "img/0d5fc6280be3.jpg", "V8": "img/825119b8eeed.jpg", "V9": "img/4a1da5f730fd.jpg"};
+const LIEN_DEFIS = "defis.html";
+const CLE = "mots-sirine";
+const NATURES = { n: "nom", adj: "adjectif", v: "verbe" };
+const app = document.getElementById("app");
+
+// Lexique : un mot par question du grand défi.
+const LEX = [];
+SERIES.forEach((s, si) => s.q.forEach((q, qi) => LEX.push({ img: q[0], mot: q[3], nat: q[4], def: q[5], ex: q[6], rq: q[7] || "", serie: si, c: s.c })));
+const PARMOT = Object.fromEntries(LEX.map(l => [l.mot, l]));
+
+let st;
+try { st = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { st = {}; }
+st.series = st.series || {}; st.jeux = st.jeux || {}; st.appris = st.appris || {}; st.revoir = st.revoir || {};
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} }
+
+const JEUX = [
+  { id: "juste", nom: "Le mot juste", emoji: "🎯", c: "c1", txt: "Je lis la définition, je trouve le mot." },
+  { id: "sens", nom: "Que veut dire… ?", emoji: "🔎", c: "c2", txt: "Je vois le mot, je choisis sa définition." },
+  { id: "ecris", nom: "Écris le mot", emoji: "✏️", c: "c5", txt: "Je lis la définition et j'écris le mot sans faute." },
+  { id: "synant", nom: "Synonymes et contraires", emoji: "↔️", c: "c6", txt: "Le mot de même sens, ou le mot de sens contraire." },
+  { id: "familles", nom: "Familles de mots", emoji: "🌳", c: "c4", txt: "Quel mot est de la même famille ? Attention aux pièges." },
+  { id: "intrus", nom: "L'intrus", emoji: "🕵️", c: "c3", txt: "Trois mots du même thème, un intrus à démasquer." }
+];
+
+function melange(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function tirer(a, n) { return melange(a).slice(0, n); }
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function img(k, cls, alt) { return `<img class="${cls || ""}" src="${PH[k]}" alt="${esc(alt || "")}" loading="lazy" decoding="async">`; }
+function etoiles() {
+  let n = 0;
+  SERIES.forEach((s, i) => { if ((st.series[i] || 0) >= 8) n++; });
+  JEUX.forEach(j => { if ((st.jeux[j.id] || 0) >= 8) n++; });
+  return n;
+}
+const MAXET = SERIES.length + JEUX.length;
+const voix = "speechSynthesis" in window;
+function lire(t) { if (!voix) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = .95; speechSynthesis.speak(u); }
+
+// ---------- Accueil ----------
+function accueil() {
+  const appris = Object.keys(st.appris).filter(m => PARMOT[m]).length;
+  const nrev = Object.keys(st.revoir).filter(m => PARMOT[m]).length;
+  app.innerHTML = `
+  <div class="tete"><div><h1>Les mots de Sirine</h1>
+  <p class="sous">Des jeux de vocabulaire avec nos photos de famille et de voyage. Après chaque réponse, la définition du mot pour l'apprendre.</p></div>
+  <div class="score"><b>${etoiles()}</b><span>étoiles sur ${MAXET}</span></div></div>
+
+  <h2>Le grand défi des 100 mots</h2>
+  <p class="aide">Dix séries de dix questions, chacune sur une photo. Étoile à 8 bonnes réponses sur 10.</p>
+  <div class="grille">${SERIES.map((s, i) => {
+    const b = st.series[i]; const g = (b || 0) >= 8;
+    return `<button class="carte-serie ${g ? "gagne" : ""}" style="--jc:var(--${s.c})" data-serie="${i}">
+      ${img(s.q[0][0], "", "")}<span class="etoile">★</span>
+      <span class="corps"><span class="num">Série ${i + 1}</span><span class="t">${esc(s.titre)}</span>
+      <small>${b === undefined ? "Pas encore jouée" : "Meilleur score : " + b + "/10"}</small></span></button>`;
+  }).join("")}</div>
+
+  <h2>Les jeux de mots</h2>
+  <p class="aide">Dix questions tirées au hasard à chaque partie, avec les mots du grand défi. Étoile à 8/10.</p>
+  <div class="grille">${JEUX.map(j => {
+    const b = st.jeux[j.id]; const g = (b || 0) >= 8;
+    return `<button class="carte-serie jeu-carte ${g ? "gagne" : ""}" style="--jc:var(--${j.c})" data-jeu="${j.id}">
+      <span class="emoji" aria-hidden="true">${j.emoji}</span><span class="etoile">★</span>
+      <span class="corps"><span class="t">${j.nom}</span><small>${j.txt}<br>${b === undefined ? "Pas encore joué" : "Meilleur score : " + b + "/10"}</small></span></button>`;
+  }).join("")}</div>
+
+  <h2>Mon carnet de mots</h2>
+  <div class="carnet">
+    <div style="flex:1 1 260px"><b>${appris}</b> mots trouvés sur ${LEX.length}${nrev ? ` · <b>${nrev}</b> à revoir` : ""}
+      <div class="jauge" style="margin-top:6px"><i style="width:${appris}%"></i></div></div>
+    <div class="btns">
+      <button class="btn plein" id="b-revoir" ${nrev ? "" : "disabled"}>Revoir mes mots difficiles</button>
+      <button class="btn" id="b-dico">Mon dictionnaire</button>
+    </div>
+  </div>
+
+  ${LIEN_DEFIS ? `<a class="lien-defis" href="${LIEN_DEFIS}"><b>Les défis de Sirine</b> : nombres, géométrie, français, histoire-géo, logique et anglais →</a>` : ""}
+
+  <details class="parents"><summary>Pour Papa et Maman</summary>
+  <ol>
+    <li>Le grand défi : 100 questions fixes, une par mot, rangées en dix séries (désert et Égypte, monuments, grandes villes, Europe, savane, ferme et eau, mer, montagne et campagne, famille, émotions). Chaque question part d'une de nos photos ; les réponses sont mélangées à chaque partie.</li>
+    <li>Après chaque réponse, juste ou fausse, la page affiche la définition du mot, sa nature, une phrase d'exemple et souvent une remarque (contraire, famille, piège d'orthographe). Le bouton 🔊 la lit à voix haute.</li>
+    <li>Les six jeux de mots reprennent ces 100 mots sous d'autres formes : retrouver le mot, retrouver la définition, l'écrire sans faute, synonymes et contraires (32 phrases), familles de mots (20, avec des pièges comme dessert et désert), l'intrus d'un champ lexical (12 thèmes).</li>
+    <li>Chaque mot raté va dans « Revoir mes mots difficiles » et en sort quand Sirine le retrouve. « Mon dictionnaire » liste les 100 mots avec leur photo et leur définition.</li>
+    <li>La progression est gardée sur l'appareil et le navigateur utilisés.</li>
+  </ol></details>`;
+  app.querySelectorAll("[data-serie]").forEach(b => b.onclick = () => partieSerie(+b.dataset.serie));
+  app.querySelectorAll("[data-jeu]").forEach(b => b.onclick = () => partieJeu(b.dataset.jeu));
+  document.getElementById("b-dico").onclick = () => dictionnaire("tous");
+  const br = document.getElementById("b-revoir"); if (br) br.onclick = () => partieJeu("revoir");
+  window.scrollTo(0, 0);
+}
+
+// ---------- Fabrique des questions ----------
+// Une question : {img, html (énoncé), choix[] (le premier est le bon) ou saisie, mot (clé du lexique ou null), expl (html de la définition)}
+function blocDef(l) {
+  const t = `${l.mot}. ${l.def} ${l.ex}`;
+  return `<div class="definition"><span class="entree">${esc(l.mot)}</span><span class="nature">${NATURES[l.nat] || ""}</span>
+    ${voix ? `<button class="ecouter" data-lire="${esc(t)}" aria-label="Écouter la définition">🔊</button>` : ""}
+    <p>${esc(l.def)}</p><p class="ex">« ${esc(l.ex)} »</p>${l.rq ? `<p class="rq">${esc(l.rq)}</p>` : ""}</div>`;
+}
+function blocExpl(txt) {
+  return `<div class="definition"><p>${esc(txt)}</p>${voix ? `<p><button class="ecouter" data-lire="${esc(txt)}" aria-label="Écouter">🔊 Écouter</button></p>` : ""}</div>`;
+}
+function qSerie(q, s) {
+  const l = PARMOT[q[3]];
+  return { img: q[0], html: `<p class="enonce">${esc(q[1])}</p>`, choix: q[2], mot: q[3], expl: blocDef(l) };
+}
+function distracteurs(l, n, champ) {
+  let pool = LEX.filter(x => x.mot !== l.mot && x.nat === l.nat);
+  if (pool.length < n) pool = LEX.filter(x => x.mot !== l.mot);
+  return tirer(pool, n).map(x => x[champ]);
+}
+function qJuste(l) {
+  return { img: l.img, html: `<p class="enonce">Quel mot correspond à cette définition ?</p><p class="enonce" style="font-weight:400">« ${esc(l.def)} »</p>`,
+    choix: [l.mot, ...distracteurs(l, 3, "mot")], mot: l.mot, expl: blocDef(l) };
+}
+function qSens(l) {
+  return { img: l.img, html: `<p class="mot-vedette">${esc(l.mot)}</p><p class="enonce">Que veut dire ce mot ?</p>`,
+    choix: [l.def, ...distracteurs(l, 3, "def")], mot: l.mot, expl: blocDef(l) };
+}
+const ECRIVABLES = LEX.filter(l => /^[a-zàâäçéèêëîïôöûùüÿœ-]{4,}$/.test(l.mot));
+function qEcris(l) {
+  const lettres = [...l.mot].map((c, i) => i === 0 ? c.toUpperCase() : (c === "-" ? "-" : "_")).join(" ");
+  return { img: l.img, html: `<p class="enonce">Écris le mot qui correspond à cette définition :</p><p class="enonce" style="font-weight:400">« ${esc(l.def)} »</p><p class="indice" aria-label="Le mot commence par ${esc(l.mot[0])} et a ${l.mot.length} lettres">${lettres}</p>`,
+    saisie: l.mot, mot: l.mot, expl: blocDef(l) };
+}
+function qSynant(x) {
+  const phrase = esc(x[1]).replace(/\*(.+?)\*/, "<em>$1</em>");
+  const m = x[1].match(/\*(.+?)\*/)[1];
+  const dem = x[2] === "syn" ? `Quel mot a le même sens que « ${esc(m)} » ? (un synonyme)` : `Quel mot a le sens contraire de « ${esc(m)} » ? (un antonyme)`;
+  return { img: x[0], html: `<p class="enonce">${phrase}</p><p class="enonce" style="font-weight:400">${dem}</p>`,
+    choix: [x[3], ...x[4]], mot: null, expl: blocExpl(x[5]) };
+}
+function qFamille(x) {
+  return { img: x[0], html: `<p class="enonce">${esc(x[1])}</p>`, choix: [x[2], ...x[3]], mot: null, expl: blocExpl(x[4]) };
+}
+function qIntrus(x) {
+  const bons = tirer(x[2], 3), intrus = tirer(x[3], 1)[0];
+  return { img: x[0], html: `<p class="enonce">Trois de ces mots appartiennent au champ lexical de <em>${esc(x[1])}</em>. Lequel est l'intrus ?</p>`,
+    choix: [intrus, ...bons], mot: null,
+    expl: blocExpl(`L'intrus est « ${intrus} ». Les mots ${bons.map(b => "« " + b + " »").join(", ")} parlent tous de ${x[1]} : ils forment un champ lexical, c'est-à-dire un ensemble de mots liés à un même thème.`) };
+}
+
+function partieSerie(i) {
+  const s = SERIES[i];
+  jouer({ titre: `Série ${i + 1} · ${s.titre}`, c: s.c, questions: s.q.map(q => qSerie(q, s)),
+    fin: score => { st.series[i] = Math.max(score, st.series[i] || 0); sauver(); },
+    rejouer: () => partieSerie(i) });
+}
+function partieJeu(id) {
+  let qs, j = JEUX.find(x => x.id === id), titre, c;
+  if (id === "juste") qs = tirer(LEX, 10).map(qJuste);
+  else if (id === "sens") qs = tirer(LEX, 10).map(qSens);
+  else if (id === "ecris") qs = tirer(ECRIVABLES, 10).map(qEcris);
+  else if (id === "synant") qs = tirer(SYNANT, 10).map(qSynant);
+  else if (id === "familles") qs = tirer(FAMILLES, 10).map(qFamille);
+  else if (id === "intrus") qs = tirer(CHAMPS, 10).map(qIntrus);
+  else if (id === "revoir") {
+    const mots = Object.keys(st.revoir).filter(m => PARMOT[m]);
+    qs = tirer(mots, 10).map(m => { const l = PARMOT[m]; return Math.random() < .5 ? qJuste(l) : qSens(l); });
+    titre = "Revoir mes mots difficiles"; c = "c3";
+  }
+  if (j) { titre = j.nom; c = j.c; }
+  jouer({ titre, c, questions: qs, compteEtoile: !!j,
+    fin: score => { if (j) { st.jeux[id] = Math.max(score, st.jeux[id] || 0); } sauver(); },
+    rejouer: () => partieJeu(id) });
+}
+
+// ---------- Moteur de partie ----------
+function norm(t) { return t.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " "); }
+function sansAccent(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe"); }
+
+function jouer(p) {
+  const n = p.questions.length; let k = 0, score = 0; const res = [];
+  function poser() {
+    const q = p.questions[k];
+    const ordre = q.choix ? melange(q.choix.map((t, i) => ({ t, bon: i === 0 }))) : null;
+    app.innerHTML = `<div class="barre" style="--jc:var(--${p.c})"><span class="ou">${esc(p.titre)}</span>
+      <button class="btn discret" id="b-quitter">Retour à l'accueil</button></div>
+      <div class="pastilles" style="--jc:var(--${p.c})">${p.questions.map((_, i) => `<i class="${i < k ? (res[i] ? "ok" : "non") : (i === k ? "ici" : "")}"></i>`).join("")}</div>
+      <article class="question" style="--jc:var(--${p.c})">${img(q.img, "photo", "Photo de la famille")}
+      <div class="texte"><p style="margin:0 0 6px;color:var(--muted);font-size:14px">Question ${k + 1} sur ${n}</p>
+      ${q.html}
+      ${ordre ? `<div class="choix">${ordre.map((o, i) => `<button data-i="${i}">${esc(o.t)}</button>`).join("")}</div>`
+              : `<form class="saisie" id="f-saisie" autocomplete="off"><input id="champ" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="btn plein">Valider</button></form>`}
+      <div id="retour"></div></div></article>`;
+    document.getElementById("b-quitter").onclick = accueil;
+    if (ordre) {
+      app.querySelectorAll(".choix button").forEach(b => b.onclick = () => {
+        const o = ordre[+b.dataset.i];
+        app.querySelectorAll(".choix button").forEach((x, i) => { x.disabled = true; if (ordre[i].bon) x.classList.add("bon"); });
+        if (!o.bon) b.classList.add("faux");
+        repondre(o.bon, o.bon ? "" : `La bonne réponse : <b>${esc(ordre.find(x => x.bon).t)}</b>`);
+      });
+    } else {
+      const ch = document.getElementById("champ"); ch.focus();
+      document.getElementById("f-saisie").onsubmit = e => {
+        e.preventDefault(); const v = norm(ch.value); if (!v) return;
+        const attendu = norm(q.saisie); ch.disabled = true; e.target.querySelector("button").disabled = true;
+        if (v === attendu) repondre(true, "");
+        else if (sansAccent(v) === sansAccent(attendu)) repondre(true, `Presque parfait : attention aux accents, on écrit <b>${esc(q.saisie)}</b>.`);
+        else repondre(false, `Tu as écrit « ${esc(ch.value.trim())} ». On écrit : <b>${esc(q.saisie)}</b>`);
+      };
+    }
+    function repondre(bon, msg) {
+      res[k] = bon; if (bon) score++;
+      if (q.mot) { if (bon) { st.appris[q.mot] = 1; delete st.revoir[q.mot]; } else st.revoir[q.mot] = 1; sauver(); }
+      document.getElementById("retour").innerHTML = `<p class="verdict ${bon ? "ok" : "non"}">${bon ? "Bravo !" : "Pas tout à fait."}</p>
+        ${msg ? `<p style="margin:4px 0 0">${msg}</p>` : ""}${q.expl}
+        <div class="suite"><button class="btn plein" id="b-suite">${k + 1 < n ? "Question suivante" : "Voir mon score"}</button></div>`;
+      app.querySelectorAll("[data-lire]").forEach(b => b.onclick = () => lire(b.dataset.lire));
+      const bs = document.getElementById("b-suite"); bs.onclick = () => { k++; if (k < n) poser(); else finir(); };
+      bs.scrollIntoView({ block: "nearest", behavior: "smooth" }); bs.focus({ preventScroll: true });
+    }
+    window.scrollTo(0, 0);
+  }
+  function finir() {
+    const avant = etoiles(); p.fin(score); const gagne = etoiles() > avant;
+    const etoileVisee = p.compteEtoile !== false && p.titre !== "Revoir mes mots difficiles";
+    app.innerHTML = `<div class="fin" style="--jc:var(--${p.c})">
+      ${score >= 8 && etoileVisee ? `<div class="etoile-fin">★</div>` : ""}
+      <div class="gros">${score}/${n}</div>
+      <p>${score >= 8 ? (gagne ? "Nouvelle étoile, bravo Sirine !" : "Excellent, Sirine !") : (score >= 5 ? "C'est bien. Encore un effort pour l'étoile : il faut 8/10." : "Relis les définitions ci-dessous et recommence : tu vas y arriver.")}</p>
+      <ul class="recap">${p.questions.map((q, i) => {
+        const l = q.mot ? PARMOT[q.mot] : null;
+        return `<li class="${res[i] ? "ok" : "non"}">${res[i] ? "✓" : "✗"} ${l ? `<b>${esc(l.mot)}</b> : ${esc(l.def)}` : esc(q.choix ? q.choix[0] : "")}</li>`;
+      }).join("")}</ul>
+      <div class="btns" style="justify-content:center"><button class="btn plein" id="b-rejouer">Rejouer</button><button class="btn" id="b-acc">Retour à l'accueil</button></div></div>`;
+    document.getElementById("b-rejouer").onclick = p.rejouer;
+    document.getElementById("b-acc").onclick = accueil;
+    window.scrollTo(0, 0);
+  }
+  poser();
+}
+
+// ---------- Dictionnaire ----------
+function dictionnaire(filtre) {
+  const tri = LEX.slice().sort((a, b) => a.mot.localeCompare(b.mot, "fr", { sensitivity: "base" }));
+  app.innerHTML = `<div class="barre" style="--jc:var(--c2)"><span class="ou">Mon dictionnaire</span><button class="btn discret" id="b-quitter">Retour à l'accueil</button></div>
+    <div class="filtres"><input id="cherche" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot">
+    <button class="btn ${filtre === "tous" ? "plein" : ""}" data-f="tous">Tous</button>
+    <button class="btn ${filtre === "appris" ? "plein" : ""}" data-f="appris">Trouvés</button>
+    <button class="btn ${filtre === "revoir" ? "plein" : ""}" data-f="revoir">À revoir</button></div>
+    <div class="dico">${tri.filter(l => filtre === "tous" || (filtre === "appris" ? st.appris[l.mot] : st.revoir[l.mot])).map(l => `
+      <div class="entree-dico" data-m="${esc(sansAccent(l.mot.toLowerCase()))}">${img(l.img, "", "")}
+      <div><b>${esc(l.mot)}</b> <i style="color:var(--muted);font-size:14px">${NATURES[l.nat]}</i>
+      <span class="etat">${st.revoir[l.mot] ? "🔁 à revoir" : (st.appris[l.mot] ? "✓ trouvé" : "")}</span>
+      <p>${esc(l.def)}</p><p style="font-style:italic;color:var(--muted)">« ${esc(l.ex)} »</p></div></div>`).join("") || "<p>Aucun mot pour l'instant.</p>"}</div>`;
+  document.getElementById("b-quitter").onclick = accueil;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => dictionnaire(b.dataset.f));
+  document.getElementById("cherche").oninput = e => {
+    const v = sansAccent(e.target.value.toLowerCase().trim());
+    app.querySelectorAll(".entree-dico").forEach(d => d.classList.toggle("cache", v && !d.dataset.m.includes(v)));
+  };
+  window.scrollTo(0, 0);
+}
+
+accueil();
+</script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les défis de Sirine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lexend:wght@400;600&display=swap">
+<style>
+/* VOICE : un cahier de collège qui lance des défis, sérieux mais gai, jamais enfantin.
+   IDEA : la page se comporte comme un cahier à petits carreaux, marge rouge, encre bleue.
+   PICTURE : le tableau des 24 étoiles (6 ateliers x 4 niveaux) est l'image de l'accueil ; en partie, la carte de question.
+   COLOUR and TYPE : papier blanc quadrillé, encre bleue, marge rouge, or des étoiles ; Fredoka pour les titres, Lexend pour le texte.
+   LAYOUT : une colonne de 860 px au plus, un atelier par rangée ; sous 600 px, les niveaux passent sous le titre. */
+:root{color-scheme:light dark;
+  --bg:#fbfcff; --grid:#dfe7f7; --surface:#ffffff;
+  --ink:#1d2b6b; --muted:#56618f; --line:#cdd7ee;
+  --marge:#d93a3a; --or:#f2b01e; --sur-or:#3a2a00;
+  --ok:#1b7f4e; --non:#c92a4b;
+  --c1:#d9480f; --c2:#1864ab; --c3:#c2255c;
+  --c4:#8a5a00; --c5:#6741d9; --c6:#0b7285;
+  --ft:"Fredoka","Trebuchet MS",system-ui,sans-serif; --fx:"Lexend","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111726;--grid:#1c2538;--surface:#1a2234;--ink:#e7ecfb;--muted:#a9b3d6;--line:#2f3a55;--marge:#ff6b6b;--ok:#4fd197;--non:#ff7b93;--c1:#ff8a4c;--c2:#6cb0ff;--c3:#ff79a8;--c4:#e9b44c;--c5:#a993ff;--c6:#4cc9de}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--fx);overflow-x:clip;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.app{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px clamp(28px,6vw,64px);position:relative}
+.app::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,3vw,36px);width:2px;background:var(--marge);opacity:.7}
+h1,h2,.btn,.niv,.score b{font-family:var(--ft)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.sous{margin:.4rem 0 0;color:var(--muted);max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.tete{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.score{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:8px 16px;text-align:center;line-height:1.1;box-shadow:4px 4px 0 var(--line)}
+.score b{display:block;font-size:40px;color:var(--or);-webkit-text-stroke:1px var(--sur-or)}
+.score span{font-size:14px;color:var(--muted)}
+.ateliers{display:grid;gap:12px}
+.at{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--jc);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.at h2{margin:0;font-size:24px;line-height:1.1;color:var(--jc);font-weight:700}
+.at p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.niveaux{display:flex;gap:8px;grid-row:span 2}
+.niv{position:relative;width:52px;height:52px;border-radius:50%;border:3px solid var(--jc);background:var(--surface);font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center}
+.niv small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:12px var(--fx);color:var(--muted);white-space:nowrap}
+.niv.gagne{background:var(--or);border-color:var(--or);color:var(--sur-or)}
+.niv.gagne::after{content:"★";position:absolute;top:-12px;right:-6px;font-size:20px;color:var(--or);-webkit-text-stroke:1.2px var(--sur-or)}
+.liste{grid-column:1;font-size:13px;color:var(--muted);margin:0}
+.parents{margin-top:26px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.parents summary{font-family:var(--ft);font-size:19px;font-weight:500;cursor:pointer}
+.parents p,.parents li{max-width:68ch}
+.parents ol{padding-left:1.3em}
+.btn{font-size:17px;font-weight:500;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--surface)}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.btn.discret{border-color:var(--line)}
+.barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ou{font-family:var(--ft);font-size:20px;font-weight:700;color:var(--jc)}
+.pastilles{display:flex;gap:6px;margin:0 0 14px}
+.pastilles i{flex:1;height:10px;border-radius:6px;background:var(--line)}
+.pastilles i.ok{background:var(--ok)}.pastilles i.non{background:var(--non)}.pastilles i.ici{background:var(--jc)}
+.carte{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:6px 6px 0 var(--line);display:grid;gap:16px}
+.num{font-size:14px;color:var(--muted);margin:0}
+.enonce{font-size:clamp(19px,3.4vw,24px);line-height:1.4;margin:0}
+.enonce b{color:var(--jc);text-decoration:underline;text-underline-offset:4px}
+.trou{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--jc);margin:0 .15em}
+.suite{display:block;font-family:var(--ft);font-size:1.15em;margin-top:6px;letter-spacing:.02em}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.choix button{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:17px}
+.choix button:hover:not(:disabled){border-color:var(--jc)}
+.choix button.bon{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.choix button.faux{border-color:var(--non);background:color-mix(in srgb,var(--non) 14%,var(--surface))}
+.saisie{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.saisie input{font:20px var(--fx);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:50px;width:min(100%,260px)}
+.saisie .unite{font-size:18px;color:var(--muted)}
+.accents{display:flex;flex-wrap:wrap;gap:6px}
+.accents button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-size:19px}
+.retour{border-radius:12px;padding:0;font-size:16px}
+.retour.ok,.retour.non{padding:12px 14px}
+.retour.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border:2px solid var(--ok)}
+.retour.non{background:color-mix(in srgb,var(--non) 10%,var(--surface));border:2px solid var(--non)}
+.retour strong{display:block;font-family:var(--ft);font-size:19px;font-weight:500;margin-bottom:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.fin{text-align:center;display:grid;gap:14px;justify-items:center}
+.fin .gros{font-family:var(--ft);font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:0;color:var(--jc)}
+.fin .etoile{font-size:64px;line-height:1;color:var(--or);-webkit-text-stroke:2px var(--sur-or)}
+@media(prefers-reduced-motion:no-preference){.fin .etoile{animation:pop .6s ease-out}@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}70%{transform:scale(1.2)}100%{transform:none}}}
+@media(max-width:600px){.at{grid-template-columns:minmax(0,1fr)}.niveaux{grid-row:auto;margin:6px 0 18px}.liste{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section id="accueil">
+    <header class="tete">
+      <div>
+        <h1>Les défis de Sirine</h1>
+        <p class="sous">Six ateliers du programme de 6e, quatre niveaux chacun, du solide au très costaud. Dix questions par partie, tirées au hasard : 8 bonnes réponses allument l'étoile.</p>
+      </div>
+      <div class="score" aria-live="polite"><b id="nbEt">0</b><span>étoiles sur 24</span></div>
+    </header>
+    <div id="ateliers" class="ateliers"></div>
+    <details class="parents">
+      <summary>Pour les parents</summary>
+      <p>Chaque partie tire dix questions au hasard dans le niveau choisi : on peut rejouer sans retomber sur la même série. Après chaque réponse, la correction s'affiche avec la règle ou le calcul ; c'est là que Sirine apprend, il vaut mieux la lire que cliquer tout de suite sur « Suivant ». L'étoile s'allume à 8 sur 10, et le meilleur score de chaque niveau reste affiché.</p>
+      <ol id="detail"></ol>
+      <p>La progression est gardée dans ce navigateur seulement : sur un autre appareil, Sirine repart de zéro. Un rythme de 15 à 20 minutes par jour, un atelier à la fois, vaut mieux qu'une longue séance.</p>
+      <p><button class="btn discret" id="raz" type="button">Effacer la progression</button> <span id="razOk" class="num"></span></p>
+    </details>
+  </section>
+  <section id="partie" hidden>
+    <div class="barre">
+      <button class="btn discret" id="quitter" type="button">← Ateliers</button>
+      <span class="ou" id="ou"></span>
+    </div>
+    <div class="pastilles" id="pastilles" aria-hidden="true"></div>
+    <article class="carte" id="carte"></article>
+  </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const r6=n=>Math.round(n*1e6)/1e6;
+const fmt=n=>r6(n).toLocaleString('fr-FR',{maximumFractionDigits:6});
+const pgcd=(a,b)=>b?pgcd(b,a%b):a;
+const ROM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const roman=n=>{let s='';for(const[v,l]of ROM)while(n>=v){s+=l;n-=v}return s};
+const decomp=n=>{const p=[];for(const[v,l]of ROM)while(n>=v){p.push([v,l]);n-=v}return p.map(e=>e[1]).join(' + ')+' = '+p.map(e=>e[0]).join(' + ')};
+const N=(q,a,x,unit)=>({t:'num',q,a:r6(a),x,unit});
+const Q=(q,a,c,x)=>({t:'qcm',q,a,c,x});
+const B=l=>l.map(([q,a,w,x])=>Q(q,a,[a,...w],x));
+const serie=(f,n=10)=>{const out=[],vu=new Set();let g=0;while(out.length<n&&g++<800){const q=f();if(!vu.has(q.q)){vu.add(q.q);out.push(q)}}return out};
+const tirage=(l,n=10)=>shuffle(l).slice(0,n);
+const siecle=(q,c,x)=>({t:'txt',norm:'siecle',q,a:[String(c),roman(c)],x,show:roman(c)+'e siècle',ph:'ex. XVI ou 16'});
+const hh=(h,m)=>`${h} h ${String(m).padStart(2,'0')}`;
+
+/* ---------- Nombres ---------- */
+function gN1(){const k=pick([10,100,1000]),z=String(k).length-1,r=z>1?'s':'';
+  switch(rnd(1,5)){
+  case 1:{const a=rnd(11,999)/pick([10,100]);return N(`${fmt(a)} × ${fmt(k)} = ?`,a*k,`Multiplier par ${fmt(k)}, c'est décaler la virgule de ${z} rang${r} vers la droite.`)}
+  case 2:{const a=rnd(2,9999)/pick([1,10]);return N(`${fmt(a)} ÷ ${fmt(k)} = ?`,a/k,`Diviser par ${fmt(k)}, c'est décaler la virgule de ${z} rang${r} vers la gauche.`)}
+  case 3:{const a=rnd(101,999)/100,b=rnd(11,99)/10;return N(`${fmt(a)} + ${fmt(b)} = ?`,a+b,'On aligne les virgules : unités sous unités, dixièmes sous dixièmes.')}
+  case 4:{const a=rnd(50,200)/10,b=rnd(101,499)/100;return N(`${fmt(a)} − ${fmt(b)} = ?`,a-b,`On peut écrire ${fmt(a)} avec deux chiffres après la virgule avant de soustraire, pour bien aligner.`)}
+  default:{const m=pick([0.5,0.1,0.25]);const a=m===0.25?rnd(2,30)*4:m===0.5?rnd(11,99)*2:rnd(12,999);
+    return N(`${fmt(a)} × ${fmt(m)} = ?`,a*m,m===0.5?'Multiplier par 0,5, c\'est prendre la moitié.':m===0.25?'Multiplier par 0,25, c\'est prendre le quart.':'Multiplier par 0,1, c\'est diviser par 10.')}}}
+function gN2(){const a=rnd(2,12),b=rnd(2,9),c=rnd(2,9),d=rnd(2,9);
+  switch(rnd(1,5)){
+  case 1:return N(`${a} + ${b} × ${c} = ?`,a+b*c,`La multiplication passe avant l'addition : ${b} × ${c} = ${b*c}, puis ${a} + ${b*c} = ${a+b*c}.`);
+  case 2:return N(`(${a} + ${b}) × ${c} = ?`,(a+b)*c,`Les parenthèses d'abord : ${a} + ${b} = ${a+b}, puis ${a+b} × ${c} = ${(a+b)*c}.`);
+  case 3:{const[x,y]=a*b>=c*d?[[a,b],[c,d]]:[[c,d],[a,b]];const P=x[0]*x[1],R=y[0]*y[1];return N(`${x[0]} × ${x[1]} − ${y[0]} × ${y[1]} = ?`,P-R,`Les deux multiplications d'abord : ${P} − ${R} = ${P-R}.`)}
+  case 4:{const A=b*c;return N(`${A} ÷ ${b} + ${a} × ${d} = ?`,c+a*d,`Division et multiplication d'abord : ${A} ÷ ${b} = ${c} et ${a} × ${d} = ${a*d}, puis ${c} + ${a*d} = ${c+a*d}.`)}
+  default:{const E=b+c+rnd(0,5);return N(`${a} × (${E} − ${c}) − ${b} = ?`,a*(E-c)-b,`Parenthèses : ${E} − ${c} = ${E-c} ; puis ${a} × ${E-c} = ${a*(E-c)} ; enfin ${a*(E-c)} − ${b} = ${a*(E-c)-b}.`)}}}
+function gN3(){
+  switch(rnd(1,5)){
+  case 1:{const d=pick([3,4,5,6,8,10]),n=rnd(1,d-1),q=d*rnd(2,12);return N(`Combien font ${n}/${d} de ${q} ?`,n*q/d,`On divise par ${d}, puis on multiplie par ${n} : ${q} ÷ ${d} = ${q/d}, et ${q/d} × ${n} = ${n*q/d}.`)}
+  case 2:{let p,q;do{q=rnd(2,9);p=rnd(1,q-1)}while(pgcd(p,q)!==1);const k=rnd(2,9);return{t:'frac',q:`Simplifie au maximum la fraction ${p*k}/${q*k}.`,a:[p,q],ph:'ex. 2/3',x:`On divise le numérateur et le dénominateur par ${k} : ${p*k} ÷ ${k} = ${p} et ${q*k} ÷ ${k} = ${q}. On ne peut plus simplifier ${p}/${q}.`}}
+  case 3:{const q=rnd(2,9),p=rnd(1,2*q),k=rnd(2,8);return N(`Complète l'égalité : ${p}/${q} = ?/${q*k}`,p*k,`Le dénominateur a été multiplié par ${k}, donc le numérateur aussi : ${p} × ${k} = ${p*k}.`)}
+  case 4:{const[s,v]=pick([['1/2',.5],['1/4',.25],['3/4',.75],['1/5',.2],['2/5',.4],['3/5',.6],['4/5',.8],['7/10',.7],['3/2',1.5],['5/4',1.25],['7/4',1.75],['1/8',.125],['3/8',.375],['9/5',1.8]]);const[u,w]=s.split('/');return N(`Écris ${s} sous forme décimale.`,v,`${s}, c'est ${u} ÷ ${w} = ${fmt(v)}.`)}
+  default:{const l=[];while(l.length<4){const q=rnd(2,12),p=rnd(1,q+3),v=p/q;if(!l.some(e=>Math.abs(e.v-v)<1e-9))l.push({s:`${p}/${q}`,v})}const m=l.reduce((a,e)=>e.v>a.v?e:a);
+    return Q(`Quelle est la plus grande de ces fractions : ${l.map(e=>e.s).join(' ; ')} ?`,m.s,l.map(e=>e.s),`En valeur décimale : ${l.map(e=>e.s+' ≈ '+fmt(Math.round(e.v*1000)/1000)).join(' ; ')}.`)}}}
+function gN4(){
+  switch(rnd(1,6)){
+  case 1:{const p=rnd(2,9)*0.5,n=rnd(2,5),m=rnd(6,12);return N(`${n} cahiers coûtent ${fmt(n*p)} €. Combien coûtent ${m} cahiers ?`,m*p,`Un cahier coûte ${fmt(n*p)} ÷ ${n} = ${fmt(p)} €, donc ${m} cahiers coûtent ${m} × ${fmt(p)} = ${fmt(m*p)} €.`,'€')}
+  case 2:{const P=pick([10,20,25,30,50,75]),b=rnd(2,20)*20;return N(`Combien font ${P} % de ${b} ?`,P*b/100,`${P} % de ${b}, c'est ${b} × ${P} ÷ 100 = ${fmt(P*b/100)}.`)}
+  case 3:{const g=rnd(2,8)*100;return N(`Une recette pour 4 personnes demande ${g} g de farine. Combien en faut-il pour 6 personnes ?`,g*1.5,`Pour 2 personnes il faut ${g/2} g, donc pour 6 personnes : ${g} + ${g/2} = ${g*1.5} g.`,'g')}
+  case 4:{const h1=rnd(9,15),m1=rnd(1,11)*5,du=rnd(55,150),t=h1*60+m1+du;return N(`Un film commence à ${hh(h1,m1)} et se termine à ${hh(Math.floor(t/60),t%60)}. Combien de minutes dure-t-il ?`,du,`Il s'écoule ${hh(Math.floor(du/60),du%60)}, soit ${Math.floor(du/60)} × 60 + ${du%60} = ${du} minutes.`,'min')}
+  case 5:{const cm=rnd(2,9),e=pick([100000,50000,25000]),km=cm*e/100000;return N(`Sur une carte à l'échelle 1/${fmt(e)}, deux villages sont à ${cm} cm l'un de l'autre. Quelle est la distance réelle ?`,km,`1 cm sur la carte représente ${fmt(e)} cm en vrai, soit ${fmt(e/100000)} km. Donc ${cm} × ${fmt(e/100000)} = ${fmt(km)} km.`,'km')}
+  default:{const x=rnd(5,30),t=4*x;return N(`On partage ${t} billes entre trois enfants. Le premier en reçoit deux fois plus que chacun des deux autres, qui en ont autant l'un que l'autre. Combien de billes reçoit le premier ?`,2*x,`Le premier a 2 parts, les deux autres 1 part chacun : 4 parts en tout. Une part vaut ${t} ÷ 4 = ${x}, donc le premier reçoit ${2*x} billes.`,'billes')}}}
+
+/* ---------- Géométrie et mesures ---------- */
+function gG1(){const F=pick([['km','hm','dam','m','dm','cm','mm'],['kg','hg','dag','g','dg','cg','mg'],['L','dL','cL','mL']]);
+  const rare=['hm','dam','hg','dag','dg','cg'];let i,j;
+  do{i=rnd(0,F.length-1);j=rnd(0,F.length-1)}while(i===j||Math.abs(i-j)>4||((rare.includes(F[i])||rare.includes(F[j]))&&Math.random()<.7));
+  const v=rnd(1,999)/pick([1,10,100]);return N(`${fmt(v)} ${F[i]} = ? ${F[j]}`,v*10**(j-i),`De ${F[i]} à ${F[j]}, on ${j>i?'multiplie':'divise'} par ${fmt(10**Math.abs(j-i))}.`,F[j])}
+function gG2(){
+  switch(rnd(1,6)){
+  case 1:{const L=rnd(5,25),l=rnd(2,L-1);return N(`Quel est le périmètre d'un rectangle de ${L} cm sur ${l} cm ?`,2*(L+l),`P = 2 × (longueur + largeur) = 2 × (${L} + ${l}) = ${2*(L+l)} cm.`,'cm')}
+  case 2:{const c=rnd(3,30)/pick([1,2]);return N(`Quel est le périmètre d'un carré de ${fmt(c)} m de côté ?`,4*c,`P = 4 × côté = 4 × ${fmt(c)} = ${fmt(4*c)} m.`,'m')}
+  case 3:{const d=rnd(2,20);return N(`Quel est le périmètre d'un cercle de ${d} cm de diamètre ? Prends π ≈ 3,14.`,3.14*d,`P = π × diamètre ≈ 3,14 × ${d} = ${fmt(3.14*d)} cm.`,'cm')}
+  case 4:{const r=rnd(2,15);return N(`Quel est le périmètre d'un cercle de ${r} cm de rayon ? Prends π ≈ 3,14.`,6.28*r,`Le diamètre vaut 2 × ${r} = ${2*r} cm, donc P ≈ 3,14 × ${2*r} = ${fmt(6.28*r)} cm.`,'cm')}
+  case 5:{const c=rnd(3,25);return N(`Un carré a un périmètre de ${4*c} cm. Combien mesure son côté ?`,c,`Les 4 côtés sont égaux : ${4*c} ÷ 4 = ${c} cm.`,'cm')}
+  default:{const L=rnd(8,30),l=rnd(2,L-1);return N(`Un rectangle a un périmètre de ${2*(L+l)} cm et une longueur de ${L} cm. Quelle est sa largeur ?`,l,`Longueur + largeur = ${2*(L+l)} ÷ 2 = ${L+l} cm, donc largeur = ${L+l} − ${L} = ${l} cm.`,'cm')}}}
+function gG3(){
+  switch(rnd(1,6)){
+  case 1:{const L=rnd(4,20),l=rnd(2,12);return N(`Quelle est l'aire d'un rectangle de ${L} cm sur ${l} cm ?`,L*l,`A = longueur × largeur = ${L} × ${l} = ${L*l} cm².`,'cm²')}
+  case 2:{const b=rnd(2,15)*2,h=rnd(2,15);return N(`Quelle est l'aire d'un triangle rectangle dont les côtés de l'angle droit mesurent ${b} cm et ${h} cm ?`,b*h/2,`C'est la moitié d'un rectangle : ${b} × ${h} ÷ 2 = ${b*h/2} cm².`,'cm²')}
+  case 3:{const L=rnd(4,12),l=rnd(2,9);return N(`Un rectangle a une aire de ${L*l} cm² et une longueur de ${L} cm. Quelle est sa largeur ?`,l,`Largeur = aire ÷ longueur = ${L*l} ÷ ${L} = ${l} cm.`,'cm')}
+  case 4:{const L=rnd(8,15),l=rnd(5,9),c=rnd(2,4);return N(`Dans un coin d'un rectangle de ${L} cm sur ${l} cm, on découpe un carré de ${c} cm de côté. Quelle est l'aire de la figure qui reste ?`,L*l-c*c,`${L} × ${l} = ${L*l} cm², moins ${c} × ${c} = ${c*c} cm² : il reste ${L*l-c*c} cm².`,'cm²')}
+  case 5:{const[u,w,f]=pick([['m²','dm²',100],['dm²','cm²',100],['m²','cm²',10000],['cm²','mm²',100]]),v=rnd(2,40);return N(`${v} ${u} = ? ${w}`,v*f,`Pour les aires, on multiplie par 100 à chaque unité : 1 ${u} = ${fmt(f)} ${w}.`,w)}
+  default:{const c=rnd(3,15);return N(`Un carré a un périmètre de ${4*c} cm. Quelle est son aire ?`,c*c,`Côté = ${4*c} ÷ 4 = ${c} cm, puis aire = ${c} × ${c} = ${c*c} cm².`,'cm²')}}}
+const G4=B([
+ ['Un angle qui mesure 135° est…','obtus',['aigu','droit','plat'],'Un angle obtus mesure entre 90° et 180°.'],
+ ['Un angle qui mesure 40° est…','aigu',['obtus','droit','plat'],'Un angle aigu mesure moins de 90°.'],
+ ['Un angle plat mesure…','180°',['90°','360°','100°'],'Ses deux côtés forment une ligne droite : 180°.'],
+ ['Deux droites perpendiculaires se coupent en formant…','un angle droit',['un angle aigu','un angle plat','aucun angle'],'Perpendiculaires veut dire : qui se coupent à angle droit.'],
+ ['Deux droites parallèles…','ne se coupent jamais',['se coupent à angle droit','se coupent une seule fois','forment un angle plat'],'Elles gardent toujours le même écart.'],
+ ['Combien d\'axes de symétrie a un carré ?','4',['2','1','8'],'Les deux droites qui passent par les milieux des côtés, et les deux diagonales.'],
+ ['Combien d\'axes de symétrie a un rectangle qui n\'est pas un carré ?','2',['4','1','0'],'Seulement les deux droites qui passent par les milieux des côtés : ses diagonales ne sont pas des axes.'],
+ ['Combien d\'axes de symétrie a un triangle équilatéral ?','3',['1','0','6'],'Un par sommet.'],
+ ['Combien d\'axes de symétrie a un cercle ?','une infinité',['1','2','4'],'Toute droite qui passe par le centre est un axe de symétrie.'],
+ ['La médiatrice d\'un segment est la droite…','perpendiculaire au segment en son milieu',['parallèle au segment','qui passe par une extrémité','qui coupe le segment au tiers'],'Chaque point de la médiatrice est à la même distance des deux extrémités.'],
+ ['Dans un cercle, le diamètre vaut…','2 fois le rayon',['la moitié du rayon','3,14 fois le rayon','le rayon plus 2'],'Le diamètre passe par le centre : ce sont deux rayons bout à bout.'],
+ ['Un triangle qui a deux côtés de même longueur est…','isocèle',['équilatéral','rectangle','quelconque'],'Isocèle : deux côtés égaux. Équilatéral : les trois.'],
+ ['Un quadrilatère qui a quatre côtés de même longueur est forcément…','un losange',['un carré','un rectangle','un trapèze'],'Quatre côtés égaux font un losange ; il n\'est un carré que s\'il a aussi des angles droits.'],
+ ['Quel instrument sert à mesurer un angle ?','le rapporteur',['le compas','l\'équerre','la règle graduée'],'L\'équerre ne fait que vérifier un angle droit ; le rapporteur mesure en degrés.'],
+ ['Le segment qui joint deux points d\'un cercle en passant par son centre s\'appelle…','un diamètre',['un rayon','un arc','une médiatrice'],'Le rayon, lui, va du centre jusqu\'au cercle.'],
+ ['Combien de sommets a un pavé droit, comme une boîte à chaussures ?','8',['6','12','4'],'4 en haut et 4 en bas. Il a 6 faces et 12 arêtes.']
+]);
+
+/* ---------- Français ---------- */
+const F1=B([
+ ['Il ___ oublié son cahier.','a',['à'],'On peut dire « il avait oublié » : c\'est le verbe avoir, sans accent.'],
+ ['Elle va ___ la piscine le mercredi.','à',['a'],'On ne peut pas dire « elle va avait la piscine » : c\'est le petit mot à, avec accent.'],
+ ['Le ciel ___ tout bleu ce matin.','est',['et'],'On peut dire « le ciel était » : c\'est le verbe être.'],
+ ['J\'ai acheté du pain ___ du lait.','et',['est'],'On peut dire « et puis » : c\'est le mot qui relie.'],
+ ['Mes cousins ___ arrivés hier soir.','sont',['son'],'On peut dire « étaient arrivés » : c\'est le verbe être.'],
+ ['Adam a perdu ___ stylo.','son',['sont'],'On peut dire « mon stylo » : c\'est un déterminant possessif.'],
+ ['Regarde ___ nuages, là-bas !','ces',['ses','c\'est','s\'est'],'On montre les nuages : on peut dire « ces nuages-là ».'],
+ ['Elle range ___ affaires dans son sac.','ses',['ces','c\'est','s\'est'],'Ce sont les siennes : on peut dire « ses affaires à elle ».'],
+ ['Ils ___ fini leurs devoirs.','ont',['on'],'On peut dire « ils avaient fini » : c\'est le verbe avoir.'],
+ ['Le soir, ___ regarde les étoiles.','on',['ont'],'On peut le remplacer par « il » : c\'est le pronom on.'],
+ ['Tu préfères le thé ___ le chocolat ?','ou',['où'],'On peut dire « ou bien » : pas d\'accent.'],
+ ['La ville ___ j\'habite est grande.','où',['ou'],'Il s\'agit d\'un lieu : où prend un accent.'],
+ ['Il ___ lavé les mains avant de manger.','s\'est',['c\'est','ses','ces'],'On peut dire « je me suis lavé » : c\'est le verbe se laver.'],
+ ['___ mon meilleur ami.','C\'est',['S\'est','Ses','Ces'],'On peut dire « cela est mon meilleur ami ».'],
+ ['Je ne sais pas ___ qu\'il veut.','ce',['se'],'« Ce » désigne une chose ; « se » va avec un verbe (il se lève).'],
+ ['___ belle journée !','Quelle',['Quel','Qu\'elle'],'Journée est féminin : quelle. « Qu\'elle », c\'est que + elle.'],
+ ['Je pense ___ viendra demain.','qu\'elle',['quelle','quel'],'On peut dire « qu\'il viendra » : c\'est que + elle.']
+]);
+const F2=B([
+ ['Le <b>petit</b> chat dort.','adjectif',['nom','adverbe','déterminant'],'« Petit » précise le nom chat et s\'accorde avec lui : adjectif.'],
+ ['Il court <b>vite</b>.','adverbe',['adjectif','verbe','préposition'],'« Vite » précise le verbe et ne s\'accorde jamais : adverbe.'],
+ ['<b>Nous</b> partons demain.','pronom',['nom','déterminant','adverbe'],'« Nous » remplace des personnes : pronom personnel.'],
+ ['Le livre est <b>sur</b> la table.','préposition',['adverbe','conjonction de coordination','déterminant'],'« Sur » introduit le complément « la table » : préposition.'],
+ ['Il pleut <b>mais</b> je sors.','conjonction de coordination',['préposition','adverbe','pronom'],'Mais, ou, et, donc, or, ni, car : les conjonctions de coordination.'],
+ ['<b>Ces</b> fleurs sentent bon.','déterminant',['pronom','adjectif','nom'],'« Ces » accompagne le nom fleurs : déterminant démonstratif.'],
+ ['La <b>liberté</b> est précieuse.','nom',['adjectif','verbe','adverbe'],'On peut mettre un déterminant devant : « la liberté ». C\'est un nom.'],
+ ['Les oiseaux <b>chantent</b>.','verbe',['nom','adjectif','adverbe'],'Il se conjugue : ils chantaient, ils chanteront.'],
+ ['Je <b>le</b> vois chaque jour.','pronom',['déterminant','nom','préposition'],'Ici « le » est devant un verbe et remplace quelqu\'un : pronom. Devant un nom, ce serait un déterminant.'],
+ ['Elle a <b>le</b> sourire.','déterminant',['pronom','nom','adverbe'],'Ici « le » accompagne le nom sourire : déterminant.'],
+ ['Il est <b>très</b> fatigué.','adverbe',['adjectif','déterminant','préposition'],'« Très » précise l\'adjectif fatigué et ne s\'accorde pas : adverbe.'],
+ ['<b>Mon</b> frère joue au foot.','déterminant',['pronom','adjectif','nom'],'« Mon » accompagne frère : déterminant possessif.'],
+ ['Il part <b>avec</b> sa sœur.','préposition',['conjonction de coordination','adverbe','pronom'],'« Avec » introduit le complément « sa sœur » : préposition.'],
+ ['Tu viens <b>ou</b> tu restes ?','conjonction de coordination',['préposition','adverbe','pronom'],'« Ou » relie deux propositions : conjonction de coordination.'],
+ ['Ils marchent <b>lentement</b>.','adverbe',['adjectif','nom','verbe'],'Beaucoup d\'adverbes se terminent en -ment : lentement, doucement.']
+]);
+const F3=[
+ ['Nous (finir), au présent','finissons','2e groupe : nous finissons, comme nous grandissons.'],
+ ['Ils (prendre), à l\'imparfait','prenaient','Imparfait : le radical de « nous prenons » + -aient.'],
+ ['Tu (aller), au futur','iras','Aller change de radical au futur : j\'irai, tu iras.'],
+ ['Il (venir), au passé simple','vint','Venir : il vint, ils vinrent.'],
+ ['Elles (être), au passé simple','furent','Être : il fut, ils furent.'],
+ ['Je (pouvoir), au futur','pourrai','Avec deux r : je pourrai.'],
+ ['Vous (dire), au présent','dites','Exception à retenir : vous dites.'],
+ ['Nous (manger), à l\'imparfait','mangions','Le e de « nous mangeons » ne sert que devant a et o : nous mangions.'],
+ ['Ils (faire), au présent','font','Faire : ils font.'],
+ ['Tu (voir), au futur','verras','Voir : je verrai, tu verras.'],
+ ['Il (chanter), au passé simple','chanta','1er groupe : il chanta, ils chantèrent.'],
+ ['Ils (avoir), au passé simple','eurent','Avoir : il eut, ils eurent.'],
+ ['Nous (commencer), à l\'imparfait','commencions','Devant i, pas de cédille : nous commencions.'],
+ ['Tu (envoyer), au futur','enverras','Envoyer : j\'enverrai, tu enverras.'],
+ ['Elle (prendre), au passé simple','prit','Prendre : il prit, ils prirent.'],
+ ['Vous (faire), au futur','ferez','Faire : je ferai, vous ferez.'],
+ ['Ils (finir), au passé simple','finirent','2e groupe : il finit, ils finirent.'],
+ ['Tu (appeler), au présent','appelles','Appeler double le l devant un e muet : tu appelles.'],
+ ['Nous (être), à l\'imparfait','étions','Être : j\'étais, nous étions.'],
+ ['Ils (aller), au présent','vont','Aller : ils vont.']
+].map(([q,a,x])=>({t:'txt',q:`Conjugue le verbe : <b>${q}</b>`,a:[a],x,kb:1,ph:'le verbe seul'}));
+const F4=B([
+ ['<b>Le chien de Sami</b> aboie.','sujet',['COD','COI','attribut du sujet'],'On peut dire « c\'est le chien de Sami qui aboie » : sujet.'],
+ ['Sirine lit <b>un roman</b>.','COD',['COI','sujet','attribut du sujet'],'Elle lit quoi ? Un roman, sans préposition : COD.'],
+ ['Il parle <b>à son professeur</b>.','COI',['COD','complément circonstanciel','sujet'],'Il parle à qui ? Le complément est introduit par « à » : COI.'],
+ ['Ma sœur est <b>très patiente</b>.','attribut du sujet',['COD','COI','sujet'],'Après le verbe être, il dit comment est le sujet : attribut du sujet.'],
+ ['<b>Chaque matin</b>, elle court.','complément circonstanciel',['COD','sujet','COI'],'Il dit quand, et on peut le déplacer ou le supprimer : complément circonstanciel de temps.'],
+ ['Nous mangeons <b>une pomme</b>.','COD',['COI','attribut du sujet','sujet'],'Nous mangeons quoi ? Une pomme : COD.'],
+ ['Elle pense <b>à ses vacances</b>.','COI',['COD','sujet','attribut du sujet'],'Penser à quelque chose : complément introduit par « à », COI.'],
+ ['Il range ses livres <b>dans le placard</b>.','complément circonstanciel',['COI','COD','attribut du sujet'],'Il dit où : complément circonstanciel de lieu.'],
+ ['Ce gâteau semble <b>délicieux</b>.','attribut du sujet',['COD','complément circonstanciel','COI'],'Sembler, comme être, paraître, devenir, rester : verbe d\'état, donc attribut.'],
+ ['<b>Les élèves de la classe</b> écoutent.','sujet',['COD','COI','complément circonstanciel'],'C\'est le groupe qui fait l\'action et commande l\'accord du verbe : sujet.'],
+ ['Mon oncle deviendra <b>médecin</b>.','attribut du sujet',['COD','COI','sujet'],'Devenir est un verbe d\'état : « médecin » dit ce que sera le sujet.'],
+ ['Je te prête <b>mon vélo</b>.','COD',['COI','sujet','attribut du sujet'],'Je prête quoi ? Mon vélo : COD.'],
+ ['Il se souvient <b>de ce voyage</b>.','COI',['COD','attribut du sujet','sujet'],'Se souvenir de quelque chose : complément introduit par « de », COI.'],
+ ['Ils ont travaillé <b>avec courage</b>.','complément circonstanciel',['COI','COD','attribut du sujet'],'Il dit comment : complément circonstanciel de manière.'],
+ ['Dans la cour, <b>les enfants</b> jouent.','sujet',['COD','complément circonstanciel','COI'],'« Dans la cour » est le complément de lieu ; ce sont les enfants qui jouent : sujet.']
+]);
+
+/* ---------- Histoire-géo ---------- */
+function gH1(){
+  switch(rnd(1,5)){
+  case 1:{const y=rnd(101,2026),c=Math.ceil(y/100);return siecle(`En quel siècle se situe l'année ${y} ?`,c,`Le ${roman(c)}<sup>e</sup> siècle va de ${(c-1)*100+1} à ${c*100}.`)}
+  case 2:{const y=rnd(30,3000),c=Math.ceil(y/100);return siecle(`En quel siècle se situe l'année ${y} av. J.-C. ?`,c,`Avant J.-C., on compte à rebours : le ${roman(c)}<sup>e</sup> siècle av. J.-C. va de ${c*100} à ${(c-1)*100+1} av. J.-C.`)}
+  case 3:{const n=Math.random()<.5?rnd(4,49):rnd(1000,2026);return N(`Quel nombre s'écrit <b>${roman(n)}</b> en chiffres romains ?`,n,decomp(n)+'.')}
+  case 4:{const n=Math.random()<.5?rnd(11,99):rnd(1400,2026);return{t:'txt',q:`Écris ${n} en chiffres romains.`,a:[roman(n)],x:decomp(n)+'.',ph:'ex. XIV'}}
+  default:{if(Math.random()<.5){const a=rnd(1000,1800),b=a+rnd(20,400);return N(`Combien d'années séparent ${a} et ${b} ?`,b-a,`${b} − ${a} = ${b-a} ans.`,'ans')}
+    const a=rnd(300,3000),b=rnd(10,a-10);return N(`Combien d'années séparent ${a} av. J.-C. et ${b} av. J.-C. ?`,a-b,`Avant J.-C., on compte à rebours : ${a} − ${b} = ${a-b} ans.`,'ans')}}}
+const H2=B([
+ ['Sur quel continent sont apparus les premiers Homo sapiens ?','en Afrique',['en Europe','en Asie','en Amérique'],'Les plus anciens fossiles connus d\'Homo sapiens, trouvés au Maroc, ont environ 300 000 ans.'],
+ ['Que change la révolution néolithique ?','les hommes cultivent et élèvent des animaux',['les hommes inventent l\'écriture','les hommes découvrent le feu','les hommes bâtissent des pyramides'],'Vers 10 000 av. J.-C., au Proche-Orient, les hommes deviennent agriculteurs et éleveurs, et se sédentarisent.'],
+ ['Où est née la première écriture connue, vers 3300 av. J.-C. ?','en Mésopotamie',['en Grèce','à Rome','en Gaule'],'L\'écriture cunéiforme, en forme de clous, tracée sur des tablettes d\'argile.'],
+ ['Entre quels fleuves se trouve la Mésopotamie ?','le Tigre et l\'Euphrate',['le Nil et le Jourdain','le Rhin et le Danube','le Gange et l\'Indus'],'Mésopotamie veut dire « entre les fleuves » en grec.'],
+ ['Comment s\'appelle l\'écriture des anciens Égyptiens ?','les hiéroglyphes',['le cunéiforme','l\'alphabet latin','les runes'],'Des signes-images, déchiffrés par Champollion en 1822.'],
+ ['Quel fleuve fait vivre l\'Égypte ancienne ?','le Nil',['l\'Euphrate','le Tigre','le Jourdain'],'Sa crue dépose chaque année un limon qui rend la terre fertile.'],
+ ['Comment appelle-t-on le roi de l\'Égypte ancienne ?','le pharaon',['l\'empereur','le consul','le tyran'],'Il est à la fois chef politique et religieux.'],
+ ['À quoi servaient les pyramides de Gizeh ?','de tombeaux pour les pharaons',['de temples','de palais','de greniers à blé'],'La plus grande, celle de Khéops, date d\'environ 2500 av. J.-C.'],
+ ['Quel roi de Babylone a fait graver un code de lois sur une stèle ?','Hammurabi',['Ramsès II','Gilgamesh','Alexandre'],'Le Code d\'Hammurabi, vers 1750 av. J.-C., est conservé au musée du Louvre.'],
+ ['De quelle période datent les peintures de la grotte de Lascaux ?','du Paléolithique',['du Néolithique','de l\'Antiquité','du Moyen Âge'],'Elles ont plus de 17 000 ans : les hommes sont alors chasseurs-cueilleurs.'],
+ ['Qu\'est-ce qu\'un nomade ?','quelqu\'un qui se déplace sans cesse',['quelqu\'un qui cultive la terre','un roi de Mésopotamie','un scribe égyptien'],'Les chasseurs-cueilleurs du Paléolithique étaient nomades ; les agriculteurs du Néolithique, sédentaires.'],
+ ['Qui est Gilgamesh ?','un roi héros d\'un récit de Mésopotamie',['un pharaon','un dieu grec','un empereur romain'],'L\'Épopée de Gilgamesh, roi d\'Uruk, est l\'un des plus anciens récits écrits.'],
+ ['Qu\'est-ce qu\'un scribe ?','une personne qui sait lire et écrire, au service du roi',['un prêtre','un soldat','un paysan'],'Les scribes tenaient les comptes, les lois et les archives.'],
+ ['Que veut dire « sédentaire » ?','qui vit toujours au même endroit',['qui voyage sans cesse','qui vit de la chasse','qui fait la guerre'],'Cultiver oblige à rester près de ses champs.']
+]);
+const H3=B([
+ ['Dans quelle cité grecque est née la démocratie ?','Athènes',['Sparte','Rome','Troie'],'À la fin du VI<sup>e</sup> siècle av. J.-C., avec les réformes de Clisthène.'],
+ ['Où avaient lieu les Jeux olympiques antiques ?','à Olympie',['à Athènes','à Rome','à Delphes'],'En l\'honneur de Zeus, tous les quatre ans.'],
+ ['Qui est l\'auteur de l\'Iliade et de l\'Odyssée ?','Homère',['Ulysse','Platon','Virgile'],'Selon la tradition, au VIII<sup>e</sup> siècle av. J.-C.'],
+ ['Quel héros met dix ans à rentrer chez lui dans l\'Odyssée ?','Ulysse',['Achille','Hercule','Énée'],'Il rentre à Ithaque après la guerre de Troie.'],
+ ['Qui pouvait voter à l\'Assemblée d\'Athènes ?','les citoyens : des hommes nés de parents athéniens',['tous les habitants','les hommes et les femmes','les esclaves aussi'],'Les femmes, les étrangers (métèques) et les esclaves en étaient exclus.'],
+ ['Selon la légende, quand Rome a-t-elle été fondée ?','en 753 av. J.-C.',['en 476','en 52 av. J.-C.','en 1000 av. J.-C.'],'Par Romulus, selon la légende des jumeaux Romulus et Rémus.'],
+ ['Qui est le premier empereur romain ?','Auguste',['Jules César','Romulus','Néron'],'Il prend le pouvoir en 27 av. J.-C. ; César, lui, n\'a jamais été empereur.'],
+ ['Quel chef gaulois se rend à César à Alésia, en 52 av. J.-C. ?','Vercingétorix',['Astérix','Brennus','Clovis'],'La victoire d\'Alésia achève la conquête de la Gaule par Rome.'],
+ ['Comment s\'appelle l\'assemblée des citoyens à Athènes ?','l\'Ecclésia',['le Sénat','le Forum','l\'Acropole'],'Elle se réunissait sur la colline de la Pnyx.'],
+ ['En quelle année tombe l\'Empire romain d\'Occident ?','476',['753','1492','52'],'Le dernier empereur, Romulus Augustule, est déposé.'],
+ ['Où combattaient les gladiateurs à Rome ?','au Colisée',['au Parthénon','au Forum','au Sénat'],'Un amphithéâtre d\'environ 50 000 places.'],
+ ['Quelle langue parlaient les Romains ?','le latin',['le grec','le gaulois','l\'italien'],'Une grande partie du français vient du latin.'],
+ ['Quel temple d\'Athènes est dédié à la déesse Athéna ?','le Parthénon',['le Colisée','le Panthéon de Rome','la pyramide de Khéops'],'Il domine la ville depuis l\'Acropole.'],
+ ['Qui est Alexandre le Grand ?','un roi de Macédoine qui conquiert un immense empire',['un empereur romain','un philosophe athénien','un pharaon'],'Il va jusqu\'à l\'Indus et fonde Alexandrie, en Égypte.'],
+ ['Comment s\'appelle la grande place publique d\'une ville romaine ?','le forum',['l\'agora','l\'acropole','l\'arène'],'L\'agora est son équivalent dans une cité grecque.']
+]);
+const H4=B([
+ ['Quel est le continent le plus peuplé ?','l\'Asie',['l\'Afrique','l\'Europe','l\'Amérique'],'Près de 6 humains sur 10 vivent en Asie.'],
+ ['Combien d\'habitants compte environ la Terre ?','8 milliards',['8 millions','800 millions','80 milliards'],'Le cap des 8 milliards a été franchi en novembre 2022.'],
+ ['Quel est le plus grand océan ?','le Pacifique',['l\'Atlantique','l\'océan Indien','l\'Arctique'],'Il couvre environ un tiers de la planète.'],
+ ['Quel est le pays le plus peuplé du monde ?','l\'Inde',['la Chine','les États-Unis','l\'Indonésie'],'L\'Inde a dépassé la Chine en 2023.'],
+ ['Quelle est la capitale de l\'Égypte ?','Le Caire',['Alexandrie','Louxor','Assouan'],'Une des plus grandes villes d\'Afrique, au bord du Nil.'],
+ ['Quel est le plus long fleuve de France ?','la Loire',['la Seine','le Rhône','la Garonne'],'Environ 1 000 km.'],
+ ['Quel est le plus haut sommet du monde ?','l\'Everest',['le mont Blanc','le Kilimandjaro','l\'Aconcagua'],'8 849 m, dans l\'Himalaya.'],
+ ['Quel est le plus grand désert chaud du monde ?','le Sahara',['le Gobi','le Kalahari','l\'Atacama'],'Il couvre une grande partie du nord de l\'Afrique, Égypte comprise.'],
+ ['Comment s\'appelle la ligne imaginaire qui partage la Terre en hémisphère Nord et hémisphère Sud ?','l\'équateur',['le méridien de Greenwich','le tropique du Cancer','le cercle polaire'],'C\'est la latitude 0°.'],
+ ['Qu\'est-ce qu\'un littoral ?','la zone de contact entre la terre et la mer',['une région de montagne','une très grande ville','un fleuve'],'Une grande partie des humains vit près des littoraux.'],
+ ['Qu\'est-ce qu\'une métropole ?','une grande ville qui concentre habitants, emplois et pouvoirs',['un petit village','une région agricole','un pays'],'Paris, Le Caire ou New York sont des métropoles.'],
+ ['Quel méridien sert de référence pour la longitude 0° ?','celui de Greenwich',['celui de Paris','celui de Rome','l\'équateur'],'Greenwich est un quartier de Londres.'],
+ ['Sur quel continent se trouve l\'Égypte ?','l\'Afrique',['l\'Asie','l\'Europe','l\'Océanie'],'Seul le Sinaï, la péninsule de l\'est, est en Asie.'],
+ ['Quel est le plus haut sommet de France ?','le mont Blanc',['le puy de Dôme','le mont Ventoux','le Canigou'],'Dans les Alpes, il dépasse 4 800 m.']
+]);
+
+/* ---------- Logique ---------- */
+const suite=(t,n,x)=>N(`Quel nombre vient ensuite ?<span class="suite">${t.map(fmt).join(' ; ')} ; …</span>`,n,x);
+function gL1(){
+  switch(rnd(1,4)){
+  case 1:{const a=rnd(1,30),k=rnd(3,15);return suite([0,1,2,3,4].map(i=>a+i*k),a+5*k,`On ajoute ${k} à chaque fois.`)}
+  case 2:{const k=rnd(3,12),a=k*rnd(6,12)+rnd(0,5);return suite([0,1,2,3,4].map(i=>a-i*k),a-5*k,`On enlève ${k} à chaque fois.`)}
+  case 3:{const m=pick([2,3]),a=rnd(1,5);return suite([0,1,2,3,4].map(i=>a*m**i),a*m**5,`On multiplie par ${m} à chaque fois.`)}
+  default:{const a=rnd(1,10),d=rnd(1,4),t=[a];for(let i=1;i<5;i++)t.push(t[i-1]+d*i);return suite(t,t[4]+5*d,`Les écarts grandissent : +${d}, +${2*d}, +${3*d}, +${4*d}, donc ensuite +${5*d}.`)}}}
+function gL2(){
+  switch(rnd(1,5)){
+  case 1:{const a=rnd(10,40),p=rnd(4,12),m=rnd(1,p-1),t=[a];for(let i=1;i<6;i++)t.push(t[i-1]+(i%2?p:-m));return suite(t,t[5]-m,`On ajoute ${p}, puis on enlève ${m}, et on recommence.`)}
+  case 2:{const s=rnd(1,6);return suite([0,1,2,3,4].map(i=>(s+i)**2),(s+5)**2,`Ce sont les carrés : ${s} × ${s}, ${s+1} × ${s+1}… Ensuite ${s+5} × ${s+5} = ${(s+5)**2}.`)}
+  case 3:{const t=[rnd(1,6),rnd(1,6)];while(t.length<7)t.push(t[t.length-1]+t[t.length-2]);return suite(t,t[5]+t[6],`Chaque nombre est la somme des deux précédents : ${t[5]} + ${t[6]} = ${t[5]+t[6]}.`)}
+  case 4:{const t=[rnd(1,5)];while(t.length<5)t.push(t[t.length-1]*2+1);return suite(t,t[4]*2+1,`On multiplie par 2 puis on ajoute 1 : ${t[4]} × 2 + 1 = ${t[4]*2+1}.`)}
+  default:{const a=pick([3,5,7])*64;return suite([0,1,2,3,4].map(i=>a/2**i),a/32,`On divise par 2 à chaque fois : ${a/16} ÷ 2 = ${a/32}.`)}}}
+function gL3(){
+  for(let e=0;e<300;e++){
+    const n=rnd(10,99),dz=Math.floor(n/10),u=n%10,s=dz+u,ind=[];
+    for(const k of[3,4,5,6,7,8,9])ind.push(n%k===0?{t:`Je suis un multiple de ${k}.`,f:x=>x%k===0}:{t:`Je ne suis pas un multiple de ${k}.`,f:x=>x%k!==0});
+    ind.push({t:`La somme de mes chiffres vaut ${s}.`,f:x=>Math.floor(x/10)+x%10===s});
+    if(dz>u)ind.push({t:'Mon chiffre des dizaines est plus grand que mon chiffre des unités.',f:x=>Math.floor(x/10)>x%10});
+    if(dz<u)ind.push({t:'Mon chiffre des dizaines est plus petit que mon chiffre des unités.',f:x=>Math.floor(x/10)<x%10});
+    ind.push(n%2?{t:'Je suis impair.',f:x=>x%2===1}:{t:'Je suis pair.',f:x=>x%2===0});
+    const lo=Math.max(10,n-rnd(5,24)),hi=Math.min(99,lo+rnd(26,45));if(n>lo&&n<hi)ind.push({t:`Je suis compris entre ${lo} et ${hi}.`,f:x=>x>lo&&x<hi});
+    let c=[];for(let x=10;x<=99;x++)c.push(x);const g=[];
+    for(const i of shuffle(ind)){const nc=c.filter(i.f);if(nc.length<c.length){g.push(i);c=nc}if(c.length===1)break}
+    if(c.length===1&&g.length>=3&&g.length<=5)return N(`Je suis un nombre à deux chiffres.<br>${g.map(i=>i.t).join('<br>')}<br>Qui suis-je ?`,n,`${n} vérifie tous les indices, et c'est le seul nombre de 10 à 99 dans ce cas.`)}
+  return N('Je suis un nombre à deux chiffres et un multiple de 9.<br>La somme de mes chiffres vaut 18.<br>Qui suis-je ?',99,'99 = 9 × 11 et 9 + 9 = 18 : c\'est le seul.')}
+const L4=[
+ N('Cinq amis se serrent tous la main, une fois chacun avec chacun. Combien de poignées de main en tout ?',10,'Le premier serre 4 mains, le deuxième 3 nouvelles, puis 2, puis 1 : 4 + 3 + 2 + 1 = 10.'),
+ N('Un escargot grimpe un mur de 10 m. Le jour il monte de 3 m, la nuit il glisse de 2 m. Au bout de combien de jours atteint-il le haut ?',8,'Chaque jour et sa nuit le font gagner 1 m. Au matin du 8e jour il est à 7 m ; dans la journée il monte de 3 m et touche le haut avant de glisser.','jours'),
+ N('Sirine a 11 ans et Mariya 5 ans. Dans combien d\'années Sirine aura-t-elle le double de l\'âge de Mariya ?',1,'Dans 1 an, Sirine aura 12 ans et Mariya 6 ans : 12 = 2 × 6.','an'),
+ N('Combien de carrés en tout, de toutes tailles, dans une grille de 3 cases sur 3 ?',14,'9 petits carrés, 4 carrés de 2 sur 2 et 1 grand carré : 9 + 4 + 1 = 14.'),
+ N('Une gourde et son bouchon coûtent 1,10 € ensemble. La gourde coûte 1 € de plus que le bouchon. Combien coûte le bouchon, en centimes ?',5,'Bouchon 5 c, gourde 1,05 € : total 1,10 €. Avec un bouchon à 10 c, la gourde coûterait 1,10 € et le total 1,20 €.','centimes'),
+ N('Combien de fois écrit-on le chiffre 1 en écrivant tous les nombres de 1 à 20 ?',12,'1 et 10 : une fois chacun ; 11 : deux fois ; de 12 à 19 : huit fois. 1 + 1 + 2 + 8 = 12.'),
+ N('Si 3 chats attrapent 3 souris en 3 minutes, combien faut-il de chats pour attraper 100 souris en 100 minutes ?',3,'Les 3 chats ensemble attrapent 1 souris par minute. En 100 minutes, ils en attrapent 100 : il en faut toujours 3.','chats'),
+ N('Un livre a 120 pages. Combien de chiffres faut-il écrire pour numéroter toutes ses pages ?',252,'Pages 1 à 9 : 9 chiffres. Pages 10 à 99 : 90 × 2 = 180. Pages 100 à 120 : 21 × 3 = 63. Total : 9 + 180 + 63 = 252.','chiffres'),
+ Q('Aujourd\'hui, c\'est dimanche. Quel jour serons-nous dans 100 jours ?','mardi',['mardi','lundi','mercredi','dimanche'],'100 jours = 14 semaines (98 jours) + 2 jours. Dimanche + 2 jours = mardi.'),
+ N('Un nénuphar double de surface chaque jour. Il couvre tout l\'étang en 20 jours. En combien de jours en couvrait-il la moitié ?',19,'La veille du 20e jour, il était deux fois plus petit : il couvrait la moitié de l\'étang.','jours'),
+ Q('Le père de Yasmine a cinq filles : Lala, Lélé, Lili et Lolo. Comment s\'appelle la cinquième ?','Yasmine',['Yasmine','Lulu','Lyly','Lalie'],'Relis le début : c\'est le père de Yasmine !'),
+ N('Quel est le plus petit nombre, autre que 0, divisible à la fois par 2, 3, 4, 5 et 6 ?',60,'Il doit être multiple de 4, de 3 et de 5 : 4 × 3 × 5 = 60, qui est aussi divisible par 2 et par 6.'),
+ N('On coupe un ruban de 12 m en morceaux de 2 m. Combien de coups de ciseaux faut-il donner ?',5,'On obtient 6 morceaux, mais le dernier coup en sépare deux : 5 coups suffisent.','coups'),
+ N('Dans une ferme, il y a des poules et des lapins : 10 têtes et 28 pattes. Combien de lapins ?',4,'Si tous étaient des poules : 20 pattes. Il en manque 8, et chaque lapin en ajoute 2 : 8 ÷ 2 = 4 lapins (et 6 poules).','lapins'),
+ Q('Quel nombre est le plus grand ?','0,7',['0,7','0,65','0,069','0,698'],'On compare d\'abord les dixièmes : 0,7 = 0,700, qui dépasse 0,698.')
+];
+
+/* ---------- Anglais ---------- */
+const A1=B([
+ ['Comment dit-on « mercredi » en anglais ?','Wednesday',['Tuesday','Thursday','Monday'],'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.'],
+ ['Que veut dire « Thursday » ?','jeudi',['mardi','mercredi','samedi'],'Thursday = jeudi ; Tuesday = mardi.'],
+ ['Comment dit-on « violet » en anglais ?','purple',['pink','brown','grey'],'Pink = rose, brown = marron, grey = gris.'],
+ ['Que veut dire « grandmother » ?','grand-mère',['tante','mère','cousine'],'Aunt = tante, mother = mère, cousin = cousin ou cousine.'],
+ ['Comment dit-on « cartable » ?','school bag',['pencil case','rubber','ruler'],'Pencil case = trousse, rubber = gomme, ruler = règle.'],
+ ['Que veut dire « ruler » ?','règle',['gomme','trousse','ciseaux'],'Ruler = règle ; scissors = ciseaux.'],
+ ['Comment écrit-on 15 en anglais ?','fifteen',['fifty','five','fiveteen'],'Fifteen = 15 ; fifty = 50.'],
+ ['Que veut dire « forty » ?','40',['14','4','44'],'Fourteen = 14 ; forty = 40, sans u.'],
+ ['Comment dit-on « décembre » ?','December',['November','October','September'],'En anglais, les mois prennent une majuscule.'],
+ ['Que veut dire « Saturday » ?','samedi',['dimanche','vendredi','lundi'],'Saturday = samedi, Sunday = dimanche.'],
+ ['Comment dit-on « frère » ?','brother',['sister','uncle','father'],'Sister = sœur, uncle = oncle.'],
+ ['Que veut dire « kitchen » ?','cuisine',['chambre','salon','salle de bain'],'Bedroom = chambre, living room = salon, bathroom = salle de bain.'],
+ ['Comment dit-on « cheval » ?','horse',['house','mouse','cow'],'House = maison, mouse = souris, cow = vache.'],
+ ['Comment dit-on « mardi » ?','Tuesday',['Thursday','Wednesday','Friday'],'Tuesday = mardi, Thursday = jeudi : ils se ressemblent, attention.'],
+ ['Comment dit-on « vert » ?','green',['grey','yellow','blue'],'Grey = gris, yellow = jaune.']
+]);
+const A2=B([
+ ['She ___ my sister.','is',['are','am','be'],'He, she, it → is.'],
+ ['They ___ got a dog.','have',['has','is','are'],'I, you, we, they → have got.'],
+ ['I ___ eleven years old.','am',['is','are','have'],'En anglais, on « est » son âge : I am eleven.'],
+ ['He ___ got a new bike.','has',['have','is','are'],'He, she, it → has got.'],
+ ['___ there a cat in the garden?','Is',['Are','Has','Have'],'Un seul chat : Is there… ?'],
+ ['There ___ two books on the desk.','are',['is','has','have'],'Plusieurs livres : there are.'],
+ ['My parents ___ teachers.','are',['is','am','has'],'My parents = they → are.'],
+ ['___ you got a pen?','Have',['Has','Are','Do'],'Question avec have got : Have you got… ?'],
+ ['We ___ from France.','are',['is','am','have'],'We → are.'],
+ ['She hasn\'t ___ a brother.','got',['get','have','has'],'Hasn\'t got = n\'a pas.'],
+ ['I ___ not hungry.','am',['is','are','have'],'Avoir faim = to be hungry : en anglais, on « est » affamé.'],
+ ['It ___ cold today.','is',['are','has','am'],'Il fait froid = it is cold.'],
+ ['___ your brother tall?','Is',['Are','Has','Have'],'Your brother = he → Is he… ?'],
+ ['How old ___ your cousins?','are',['is','have','has'],'Your cousins = they → are.']
+]);
+const A3=B([
+ ['He ___ football every Sunday.','plays',['play','playing','is play'],'Au présent simple, he, she, it prennent un -s.'],
+ ['___ she like pizza?','Does',['Do','Is','Has'],'Question avec he, she, it : Does… ?'],
+ ['I don\'t ___ milk.','like',['likes','liking','liked'],'Après don\'t ou doesn\'t, le verbe reste à la base.'],
+ ['My brother ___ TV after school.','watches',['watchs','watch','watching'],'Après -ch, -sh, -s, -x, -o, on ajoute -es.'],
+ ['She ___ to school by bus.','goes',['gos','go','going'],'Go → goes.'],
+ ['They ___ like spiders.','don\'t',['doesn\'t','isn\'t','aren\'t'],'They → don\'t.'],
+ ['What time ___ you get up?','do',['does','are','is'],'You → do.'],
+ ['He ___ English and Arabic.','studies',['studys','study','studyes'],'Consonne + y → -ies : study, studies.'],
+ ['Where ___ he live?','does',['do','is','are'],'He → does, et le verbe reste à la base : Where does he live?'],
+ ['She ___ two cats.','has',['have','haves','is'],'Have devient has avec he, she, it.'],
+ ['My father doesn\'t ___ coffee.','drink',['drinks','drinking','drank'],'Après doesn\'t, pas de -s.'],
+ ['We ___ our homework every evening.','do',['does','dos','doing'],'We → do.'],
+ ['The baby ___ a lot.','cries',['crys','cry','cryes'],'Consonne + y → -ies : cry, cries.'],
+ ['___ your friends speak French?','Do',['Does','Are','Is'],'Your friends = they → Do.']
+]);
+const A4=B([
+ ['« How old are you? » Quelle réponse convient ?','I\'m eleven.',['I\'m fine, thanks.','I\'m from France.','It\'s eleven o\'clock.'],'How old = quel âge.'],
+ ['« Where are you from? » Quelle réponse convient ?','I\'m from Egypt.',['I\'m twelve.','I live in a flat.','I\'m happy.'],'Where… from = d\'où viens-tu.'],
+ ['« It\'s half past three. » Quelle heure est-il ?','3 h 30',['3 h 15','2 h 30','3 h 45'],'Half past = et demie.'],
+ ['« It\'s quarter to five. » Quelle heure est-il ?','4 h 45',['5 h 15','5 h 45','4 h 15'],'Quarter to five = cinq heures moins le quart.'],
+ ['Le pluriel de « child » est…','children',['childs','childrens','childes'],'Pluriel irrégulier : a child, two children.'],
+ ['Le pluriel de « mouse » est…','mice',['mouses','mices','meese'],'Irrégulier : a mouse, two mice.'],
+ ['Le pluriel de « tooth » est…','teeth',['tooths','teeths','toothes'],'Irrégulier : a tooth, two teeth.'],
+ ['« Can you swim? » Quelle réponse courte est correcte ?','Yes, I can.',['Yes, I do.','Yes, I swim.','Yes, I am.'],'On reprend le même mot : Can you… ? Yes, I can.'],
+ ['Quel jour vient après « Monday » ?','Tuesday',['Sunday','Wednesday','Thursday'],'Monday, Tuesday, Wednesday…'],
+ ['Quel mois vient après « March » ?','April',['May','February','June'],'March, April, May…'],
+ ['« What\'s the weather like? » Quelle réponse convient ?','It\'s sunny.',['It\'s Monday.','It\'s a dog.','It\'s blue.'],'Weather = le temps qu\'il fait.'],
+ ['« This is Adam\'s bag. » À qui est le sac ?','à Adam',['à la sœur d\'Adam','à tout le monde','à quelqu\'un d\'autre'],'Le \'s indique à qui appartient la chose.'],
+ ['« I usually have breakfast at seven. » Que fait-il à 7 h ?','il prend son petit-déjeuner',['il va à l\'école','il dîne','il se couche'],'Breakfast = petit-déjeuner ; dinner = dîner.'],
+ ['« My favourite subject is maths. » De quoi parle-t-il ?','de sa matière préférée',['de son sport préféré','de son plat préféré','de son meilleur ami'],'Subject = matière, à l\'école.']
+]);
+
+const ATELIERS=[
+ {id:'nombres',nom:'Nombres',sous:'Calcul, fractions, problèmes',c:'var(--c1)',niv:[
+  ['Calcul avec virgules',()=>serie(gN1)],['Priorités de calcul',()=>serie(gN2)],['Fractions',()=>serie(gN3)],['Problèmes',()=>serie(gN4)]]},
+ {id:'geo',nom:'Géométrie',sous:'Mesures, périmètres, aires, figures',c:'var(--c2)',niv:[
+  ['Conversions',()=>serie(gG1)],['Périmètres',()=>serie(gG2)],['Aires',()=>serie(gG3)],['Figures et angles',()=>tirage(G4)]]},
+ {id:'fr',nom:'Français',sous:'Orthographe, grammaire, conjugaison',c:'var(--c3)',niv:[
+  ['Homophones',()=>tirage(F1)],['Nature des mots',()=>tirage(F2)],['Conjugaison',()=>tirage(F3)],['Fonctions',()=>tirage(F4)]]},
+ {id:'hg',nom:'Histoire-géo',sous:'Repères, Antiquité, le monde',c:'var(--c4)',niv:[
+  ['Siècles et chiffres romains',()=>serie(gH1)],['Préhistoire et premiers États',()=>tirage(H2)],['Grèce et Rome',()=>tirage(H3)],['Géographie',()=>tirage(H4)]]},
+ {id:'logique',nom:'Logique',sous:'Suites, nombre mystère, énigmes',c:'var(--c5)',niv:[
+  ['Suites',()=>serie(gL1)],['Suites expertes',()=>serie(gL2)],['Nombre mystère',()=>serie(gL3)],['Énigmes',()=>tirage(L4)]]},
+ {id:'en',nom:'Anglais',sous:'Vocabulaire, grammaire, compréhension',c:'var(--c6)',niv:[
+  ['Vocabulaire',()=>tirage(A1)],['Be et have got',()=>tirage(A2)],['Présent simple',()=>tirage(A3)],['Comprendre',()=>tirage(A4)]]}
+];
+
+/* ---------- Vérification ---------- */
+const parseNum=s=>{const c=s.replace(/[\s  ]/g,'').replace(/−/g,'-').replace(',','.').replace(/[a-zA-Zé²€]+$/,'');return/^-?\d+(\.\d+)?$/.test(c)?parseFloat(c):null};
+const normTxt=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]$/,'');
+const normSiecle=s=>s.toLowerCase().replace(/ᵉ/g,'e').replace(/si[eè]cles?/g,'').replace(/av\.?\s*j\.?\s*-?\s*c\.?/g,'').replace(/[\s.]/g,'').replace(/(ème|eme|e)$/,'');
+function juste(q,v){
+  if(q.t==='qcm')return v===q.a;
+  const s=String(v).trim();
+  if(q.t==='num'){const n=parseNum(s);return n!==null&&Math.abs(n-q.a)<1e-6}
+  if(q.t==='frac'){const m=s.replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);return!!m&&+m[1]===q.a[0]&&+m[2]===q.a[1]}
+  const f=q.norm==='siecle'?normSiecle:normTxt;return q.a.some(a=>f(a)===f(s))}
+const rep=q=>q.t==='qcm'?q.a:q.t==='num'?fmt(q.a)+(q.unit?' '+q.unit:''):q.t==='frac'?q.a.join('/'):(q.show||q.a[0]);
+
+/* ---------- Mémoire ---------- */
+const CLE='defis-sirine-v1';
+let best={};try{best=JSON.parse(localStorage.getItem(CLE)||'{}')||{}}catch(e){best={}}
+const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(best))}catch(e){}};
+const getB=(id,i)=>(best[id]||[])[i]??null;
+
+/* ---------- Affichage ---------- */
+function accueil(){
+  let tot=0;
+  $('#ateliers').innerHTML=ATELIERS.map((a,ai)=>`<div class="at" style="--jc:${a.c}"><div><h2>${a.nom}</h2><p>${a.sous}</p></div>
+   <div class="niveaux">${a.niv.map((n,i)=>{const b=getB(a.id,i),g=b!==null&&b>=8;if(g)tot++;return`<button class="niv${g?' gagne':''}" type="button" data-a="${ai}" data-n="${i}" aria-label="${a.nom}, niveau ${i+1} : ${n[0]}${b!==null?', meilleur score '+b+' sur 10':''}">${i+1}${b!==null?`<small>${b}/10</small>`:''}</button>`}).join('')}</div>
+   <p class="liste">${a.niv.map((n,i)=>`${i+1}. ${n[0]}`).join(' · ')}</p></div>`).join('');
+  $('#nbEt').textContent=tot;
+  $('#detail').innerHTML=ATELIERS.map(a=>`<li><b>${a.nom}</b> : ${a.niv.map((n,i)=>`niveau ${i+1}, ${n[0].toLowerCase()}`).join(' ; ')}.</li>`).join('');
+  $('#partie').hidden=true;$('#accueil').hidden=false;
+}
+let P=null;
+function lance(ai,ni){const a=ATELIERS[ai];P={ai,ni,qs:a.niv[ni][1](),i:0,res:[],fait:false};
+  $('#partie').style.setProperty('--jc',a.c);$('#ou').textContent=`${a.nom} · niveau ${ni+1} · ${a.niv[ni][0]}`;
+  $('#accueil').hidden=true;$('#partie').hidden=false;question();window.scrollTo(0,0)}
+function pastilles(){$('#pastilles').innerHTML=P.qs.map((_,i)=>`<i class="${P.res[i]===true?'ok':P.res[i]===false?'non':i===P.i?'ici':''}"></i>`).join('')}
+function question(){
+  const q=P.qs[P.i];P.fait=false;pastilles();
+  const enonce=q.q.replace(/___/g,'<span class="trou"></span>');
+  let zone;
+  if(q.t==='qcm')zone=`<div class="choix">${shuffle(q.c).map(c=>`<button type="button" data-v="${c.replace(/"/g,'&quot;')}">${c}</button>`).join('')}</div>`;
+  else zone=`<form class="saisie" id="f" autocomplete="off"><input id="rep" ${q.t==='num'?'inputmode="decimal"':''} placeholder="${q.ph||'ta réponse'}" aria-label="Ta réponse" spellcheck="false" autocapitalize="off">${q.unit?`<span class="unite">${q.unit}</span>`:''}<button class="btn plein" type="submit">Valider</button></form>${q.kb?`<div class="accents">${'éèêàâçùîïô'.split('').map(l=>`<button type="button" data-k="${l}">${l}</button>`).join('')}</div>`:''}`;
+  $('#carte').innerHTML=`<p class="num">Question ${P.i+1} sur ${P.qs.length}</p><p class="enonce">${enonce}</p>${zone}<div class="retour" id="retour" aria-live="polite"></div><div class="actions"><button class="btn plein" id="suivant" type="button" hidden>${P.i+1<P.qs.length?'Suivant →':'Voir mon score'}</button></div>`;
+  const inp=$('#rep');if(inp)inp.focus();
+}
+function repond(v,btn){
+  if(P.fait)return;const q=P.qs[P.i];if(q.t!=='qcm'&&!String(v).trim())return;
+  P.fait=true;const ok=juste(q,v);P.res[P.i]=ok;pastilles();
+  if(q.t==='qcm')document.querySelectorAll('.choix button').forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.classList.add('bon');else if(b===btn)b.classList.add('faux')});
+  else{$('#rep').readOnly=true;document.querySelectorAll('#f button,.accents button').forEach(b=>b.disabled=true)}
+  const r=$('#retour');r.className='retour '+(ok?'ok':'non');
+  r.innerHTML=`<strong>${ok?'Juste !':'Pas tout à fait.'}</strong>${ok?'':`La bonne réponse : <b>${rep(q)}</b>.<br>`}${q.x}`;
+  const s=$('#suivant');s.hidden=false;s.focus();
+}
+function fin(){
+  const a=ATELIERS[P.ai],sc=P.res.filter(Boolean).length,old=getB(a.id,P.ni);
+  best[a.id]=best[a.id]||[null,null,null,null];if(old===null||sc>old)best[a.id][P.ni]=sc;sauve();
+  const msg=sc===10?'Parfait, rien à redire.':sc>=8?'Étoile gagnée !':sc>=5?'Pas loin : il faut 8 pour l\'étoile. Relis les corrections et retente une série.':'Ce niveau est costaud. Relis les corrections, puis réessaie : les questions changent à chaque partie.';
+  pastilles();
+  $('#carte').innerHTML=`<div class="fin">${sc>=8?'<div class="etoile" aria-hidden="true">★</div>':''}<p class="gros">${sc}/10</p><p>${msg}</p>
+   <div class="actions"><button class="btn plein" type="button" id="encore">Nouvelle série</button>${P.ni<3?'<button class="btn" type="button" id="apres">Niveau suivant</button>':''}<button class="btn discret" type="button" id="retourAcc">Ateliers</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('niv'))lance(+t.dataset.a,+t.dataset.n);
+  else if(t.dataset.v!==undefined&&t.closest('.choix'))repond(t.dataset.v,t);
+  else if(t.dataset.k){const i=$('#rep');if(i&&!i.readOnly){const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+t.dataset.k+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1)}}
+  else if(t.id==='suivant'){P.i++;if(P.i<P.qs.length)question();else fin()}
+  else if(t.id==='encore')lance(P.ai,P.ni);
+  else if(t.id==='apres')lance(P.ai,P.ni+1);
+  else if(t.id==='retourAcc'||t.id==='quitter')accueil();
+  else if(t.id==='raz'){if(t.dataset.sur){best={};sauve();accueil();t.textContent='Effacer la progression';delete t.dataset.sur;$('#razOk').textContent='Progression effacée.'}else{t.dataset.sur='1';t.textContent='Confirmer : tout effacer';$('#razOk').textContent=''}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f')repond($('#rep').value)});
+if(window.__TEST__)window.__TEST__.api={ATELIERS,juste,rep,parseNum,normSiecle};
+accueil();
+}
+</script>
+</body>
+</html>

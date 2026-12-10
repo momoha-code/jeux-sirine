@@ -16,36 +16,48 @@ body{--fond:linear-gradient(165deg,#0a0c2c 0%,#17134d 42%,#3a1a66 100%);--ciel:1
   --ink:#f6f4ff;--muted:#bab7e4;--surface:#1c1e56;--surface2:#262a6e;--line:#3c4190;--pale:#15174a;
   --ok:#4ade9b;--okf:#113f3c;--non:#ff7b9c;--nonf:#4b1b3c;
   --c1:#ff9a5a;--c2:#6cb8ff;--c3:#ff7ab8;--c4:#ffd166;--c5:#b79cff;--c6:#4fe0d0;
-  --accent:#b79cff;--btn:#ffc93c;--sur-btn:#3a2400;--ombre:rgba(4,4,30,.45)}
+  --accent:#b79cff;--ombre:rgba(4,4,30,.45);--ort:#ffc93c;--surok:#06281b;--surnon:#3a0716}
 body[data-theme="aurore"]{--fond:linear-gradient(165deg,#fff3e4 0%,#ffe1ec 50%,#e7e1ff 100%);--ciel:0;
   --ink:#3a1c4e;--muted:#7b5f8d;--surface:#ffffff;--surface2:#fff6fa;--line:#f1cfe0;--pale:#fff2f7;
   --ok:#12805a;--okf:#e1f7ec;--non:#c8285a;--nonf:#fde7ee;
   --c1:#d9480f;--c2:#1c6fd0;--c3:#d6336c;--c4:#a86400;--c5:#7048e8;--c6:#0b8a7d;
-  --accent:#d6336c;--btn:#3a1c4e;--sur-btn:#ffffff;--ombre:rgba(160,80,120,.22)}
+  --accent:#d6336c;--ombre:rgba(160,80,120,.22);--ort:#a15d00;--surok:#fff;--surnon:#fff}
 body[data-theme="ocean"]{--fond:linear-gradient(170deg,#021b2e 0%,#053a55 50%,#0a6a78 100%);--ciel:1;
   --ink:#effcff;--muted:#a8d3df;--surface:#0b3550;--surface2:#0f4564;--line:#1e6482;--pale:#072a41;
   --ok:#5ff0b0;--okf:#0c4a44;--non:#ff8aa0;--nonf:#4d2038;
   --c1:#ffa666;--c2:#7cc8ff;--c3:#ff8cc0;--c4:#ffd97a;--c5:#c3b0ff;--c6:#5ff0dc;
-  --accent:#5ff0dc;--btn:#ffd97a;--sur-btn:#3a2400;--ombre:rgba(0,10,20,.5)}
+  --accent:#5ff0dc;--ombre:rgba(0,10,20,.5)}
 body[data-theme="oasis"]{--fond:linear-gradient(170deg,#fff6df 0%,#ffe3b8 55%,#ffc98f 100%);--ciel:0;
-  --ink:#43280d;--muted:#8a6a45;--surface:#fffdf8;--surface2:#fff5e2;--line:#edd3a6;--pale:#fff3da;
+  --ink:#43280d;--muted:#6b4d2b;--surface:#fffdf8;--surface2:#fff5e2;--line:#edd3a6;--pale:#fff3da;
   --ok:#1a7f4b;--okf:#e2f5e6;--non:#c23a2e;--nonf:#fde6e1;
   --c1:#c94f0a;--c2:#1b6aa8;--c3:#c0336a;--c4:#996000;--c5:#6a45c8;--c6:#0d7f72;
-  --accent:#c94f0a;--btn:#43280d;--sur-btn:#fff6df;--ombre:rgba(150,90,20,.25)}
+  --accent:#c94f0a;--ombre:rgba(150,90,20,.25);--ort:#8f5200;--surok:#fff;--surnon:#fff}
+body[data-theme="neon"]{--fond:linear-gradient(165deg,#050510 0%,#12062e 50%,#2a0a4a 100%);--ciel:.6;
+  --ink:#f4f7ff;--muted:#a9b0d8;--surface:#130f33;--surface2:#1c1647;--line:#3a2f7a;--pale:#0d0a26;
+  --ok:#39ffb0;--okf:#0a3a30;--non:#ff5c8a;--nonf:#45102b;
+  --c1:#ff8a3d;--c2:#3dd6ff;--c3:#ff4fd8;--c4:#fff04d;--c5:#b388ff;--c6:#39ffb0;--accent:#ff4fd8;--ombre:rgba(0,0,0,.55);--ort:#fff04d}
+body[data-theme="galaxie"]{--fond:linear-gradient(165deg,#1a0b2e 0%,#4a1259 50%,#b0306a 100%);--ciel:1;
+  --ink:#fff5fb;--muted:#e3bfd9;--surface:#3a1450;--surface2:#4a1c63;--line:#7a3a8f;--pale:#2c0e40;
+  --ok:#6ff0b8;--okf:#16463f;--non:#ffa0b4;--nonf:#5a1c3c;
+  --c1:#ffb07a;--c2:#9fd0ff;--c3:#ff9ad0;--c4:#ffe08a;--c5:#d4b8ff;--c6:#7ff0e0;--accent:#ff9ad0;--ombre:rgba(20,0,30,.5)}
+body[data-theme="ornoir"]{--fond:linear-gradient(165deg,#0b0b0d 0%,#17140d 55%,#2a2110 100%);--ciel:.5;
+  --ink:#fbf6e9;--muted:#bfb39a;--surface:#1a1813;--surface2:#24211a;--line:#4a4130;--pale:#12110d;
+  --ok:#7fe0a0;--okf:#17362a;--non:#ff8f8f;--nonf:#4a1f1f;
+  --c1:#ffb45c;--c2:#8ec7ff;--c3:#ff9ec4;--c4:#ffd76a;--c5:#c9b3ff;--c6:#7fe0d0;--accent:#ffd76a;--ombre:rgba(0,0,0,.6)}
+body[data-theme="aurore"]::after,body[data-theme="oasis"]::after{display:none}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:17px/1.55 var(--fx);background:#0a0c2c;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-2;background:var(--fond)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--fx);background:#0a0c2c;min-height:100vh}
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-2;background:var(--fond);transform:translateZ(0)}
 body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:calc(var(--ciel)*.9);
   background-image:radial-gradient(1.6px 1.6px at 22px 34px,#fff,transparent 60%),radial-gradient(1.1px 1.1px at 96px 128px,#fff,transparent 60%),radial-gradient(1.8px 1.8px at 178px 62px,#ffe9a8,transparent 60%),radial-gradient(1px 1px at 232px 208px,#fff,transparent 60%),radial-gradient(1.3px 1.3px at 58px 226px,#cfd8ff,transparent 60%),radial-gradient(1px 1px at 140px 180px,#fff,transparent 60%),radial-gradient(1.4px 1.4px at 268px 20px,#fff,transparent 60%),radial-gradient(260px 200px at 85% 8%,rgba(255,122,184,.16),transparent 70%),radial-gradient(320px 240px at 6% 30%,rgba(108,184,255,.14),transparent 70%);
-  background-size:290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,100% 100%,100% 100%;animation:scintille 5s ease-in-out infinite alternate}
-@keyframes scintille{from{opacity:calc(var(--ciel)*.55)}to{opacity:calc(var(--ciel)*.95)}}
+  background-size:290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,290px 250px,100% 100%,100% 100%;transform:translateZ(0)}
 .app{max-width:1000px;margin:0 auto;padding:clamp(14px,3vw,30px) clamp(12px,3vw,24px) 70px}
 h1,h2,h3,.btn,.ft{font-family:var(--ft)}
 h1{font-size:clamp(34px,7vw,58px);line-height:1;margin:0;font-weight:700;letter-spacing:-.01em}
-h1 span{background:linear-gradient(92deg,var(--or),var(--c3) 55%,var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{background:linear-gradient(92deg,var(--ort),var(--c3) 55%,var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:clamp(22px,3.6vw,28px);margin:34px 0 4px;font-weight:700;display:flex;align-items:center;gap:10px}
-h2::before{content:"✦";color:var(--or);font-size:.8em}
+h2::before{content:"✦";color:var(--ort);font-size:.8em}
 p.aide{margin:0 0 14px;color:var(--muted);font-size:15px;max-width:68ch}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -67,8 +79,7 @@ a{color:var(--c2)}
 .sous{margin:.6rem 0 0;color:var(--muted);max-width:56ch}
 .compteur{position:relative;width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) calc(var(--p)*1%),var(--line) 0);box-shadow:0 10px 30px var(--ombre)}
 .compteur::before{content:"";position:absolute;top:9px;left:9px;right:9px;bottom:9px;border-radius:50%;background:var(--surface)}
-.compteur svg{position:absolute;width:104px;height:104px;top:14px;left:22px;filter:drop-shadow(0 3px 6px rgba(255,160,0,.45));animation:flotte 4s ease-in-out infinite alternate}
-@keyframes flotte{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+.compteur svg{position:absolute;width:104px;height:104px;top:14px;left:22px;}
 .compteur b{position:relative;font:700 34px/1 var(--ft);color:var(--sur-or);margin-top:-6px}
 .compteur span{position:absolute;bottom:17px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
@@ -76,7 +87,7 @@ a{color:var(--c2)}
 .chip b{font:700 18px var(--ft);color:var(--ink)}
 .outils{display:flex;gap:8px;margin-left:auto}
 /* cartes génériques */
-.bloc{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 28px var(--ombre)}
+.bloc{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 4px 12px var(--ombre)}
 .prochain{margin-top:16px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .prochain .ico{width:54px;height:54px;border-radius:16px;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2))}
 .prochain .ico svg{width:100%;height:100%;display:block}
@@ -100,7 +111,7 @@ a{color:var(--c2)}
 /* salle des jeux */
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .carte-jeu{position:relative;display:flex;flex-direction:column;text-align:left;overflow:hidden;color:var(--ink);transition:transform .15s}
-.carte-jeu:hover{transform:translateY(-3px)}
+@media (hover:hover) and (pointer:fine){.carte-jeu:hover,.monde:hover{transform:translateY(-3px)}.etape:hover .pastille{transform:scale(1.06)}}
 .carte-jeu .art{position:relative;height:118px;background:linear-gradient(135deg,var(--g1),var(--g2));overflow:hidden}
 .carte-jeu .art svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .carte-jeu .corps{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -111,7 +122,7 @@ a{color:var(--c2)}
 .meds{display:inline-flex;gap:3px}
 .med{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;background:var(--line);color:transparent;border:1.5px solid transparent}
 .med.b{background:linear-gradient(135deg,#e7a36b,#a85f2a);color:#3c1c00}.med.a{background:linear-gradient(135deg,#f1f4fb,#9aa6c2);color:#2a3350}.med.o{background:linear-gradient(135deg,#ffe58a,#f0a500);color:#4a2c00}
-.badge{position:absolute;top:10px;left:10px;z-index:2;padding:3px 10px;border-radius:999px;background:var(--or);color:var(--sur-or);font:700 12px var(--ft);letter-spacing:.06em;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:pulse 1.4s ease-in-out infinite alternate}
+.badge{position:absolute;top:10px;left:10px;z-index:2;padding:3px 10px;border-radius:999px;background:var(--or);color:var(--sur-or);font:700 12px var(--ft);letter-spacing:.06em;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:pulse .7s ease-in-out 6 alternate}
 @keyframes pulse{to{transform:scale(1.08)}}
 .carte-jeu.verrou .art svg{opacity:.28}
 .carte-jeu.verrou .art::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(10,10,40,.5)}
@@ -123,7 +134,6 @@ a{color:var(--c2)}
 /* mondes (parcours) */
 .mondes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .monde{display:flex;flex-direction:column;text-align:left;overflow:hidden;color:var(--ink);transition:transform .15s}
-.monde:hover{transform:translateY(-3px)}
 .monde .art{height:124px;position:relative;overflow:hidden}
 .monde .art svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .monde .corps{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px}
@@ -133,16 +143,15 @@ a{color:var(--c2)}
 /* carte d'un monde : le chemin des dix séries */
 .bandeau{position:relative;height:clamp(130px,24vw,200px);border-radius:22px;overflow:hidden;margin-bottom:8px}
 .bandeau svg{position:absolute;top:0;left:0;width:100%;height:100%}
-.bandeau .titre{position:absolute;left:0;right:0;bottom:0;padding:30px 20px 14px;background:linear-gradient(0deg,rgba(8,8,36,.82),transparent);color:#fff}
+.bandeau .titre{position:absolute;left:0;right:0;bottom:0;padding:30px 20px 14px;background:linear-gradient(0deg,rgba(8,8,36,.94) 35%,rgba(8,8,36,.6) 75%,transparent);color:#fff}
 .bandeau .titre b{font:700 clamp(22px,4.4vw,34px)/1.1 var(--ft);display:block}
 .chemin{position:relative;padding:18px 0 6px;max-width:640px;margin:0 auto}
 .chemin svg.trace{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .etape{position:relative;z-index:1;display:flex;align-items:center;gap:14px;text-align:left;max-width:min(100%,400px);padding:8px 0;color:var(--ink)}
-.etape .pastille{position:relative;flex:none;width:92px;height:92px;border-radius:50%;padding:5px;background:var(--line);box-shadow:0 8px 20px var(--ombre);transition:transform .15s}
-.etape:hover .pastille{transform:scale(1.06)}
+.etape .pastille{position:relative;flex:none;width:92px;height:92px;border-radius:50%;padding:5px;background:var(--line);box-shadow:0 4px 10px var(--ombre)}
 .etape .pastille img,.etape .pastille .pict{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;font-size:40px}
 .etape.gagne .pastille{background:linear-gradient(135deg,var(--or),var(--or2))}
-.etape.ici .pastille{background:linear-gradient(135deg,var(--c3),var(--c5));animation:pulse 1.2s ease-in-out infinite alternate}
+.etape.ici .pastille{background:linear-gradient(135deg,var(--c3),var(--c5));animation:pulse .7s ease-in-out 6 alternate}
 .etape .no{position:absolute;left:-4px;top:-4px;width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font:700 14px var(--ft)}
 .etape.gagne .no{background:var(--or);color:var(--sur-or);border-color:#fff}
 .etape .t{font:700 18px/1.15 var(--ft);display:block}
@@ -184,7 +193,7 @@ a{color:var(--c2)}
 .question .pict.photo{height:min(26vh,200px);font-size:100px}
 .question .texte{padding:16px 18px 20px}
 .qn{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;color:var(--muted);font-size:14px}
-.feu{font:700 15px var(--ft);color:var(--or);animation:pulse .5s ease-in-out infinite alternate}
+.feu{font:700 15px var(--ft);color:var(--ort)}
 .enonce{font-size:20px;line-height:1.4;margin:0 0 14px;font-weight:600}
 .enonce em{font-style:normal;color:var(--jc);border-bottom:3px solid var(--jc)}
 .mot-vedette{font:700 36px var(--ft);color:var(--jc);margin:0 0 6px}
@@ -195,9 +204,9 @@ a{color:var(--c2)}
 .choix button .l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--line);font:700 15px var(--ft)}
 .choix button:hover:not([disabled]){border-color:var(--jc);transform:translateX(3px)}
 .choix button.bon{border-color:var(--ok);background:var(--okf);font-weight:600}
-.choix button.bon .l{background:var(--ok);color:#06281b}
+.choix button.bon .l{background:var(--ok);color:var(--surok)}
 .choix button.faux{border-color:var(--non);background:var(--nonf);text-decoration:line-through}
-.choix button.faux .l{background:var(--non);color:#3a0716}
+.choix button.faux .l{background:var(--non);color:var(--surnon)}
 .choix button[disabled]{cursor:default}
 .saisie{display:flex;flex-wrap:wrap;gap:10px}
 .saisie input{flex:1 1 220px;font:600 22px var(--ft);padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);letter-spacing:.04em}
@@ -211,7 +220,7 @@ a{color:var(--c2)}
 .definition p{margin:6px 0 0}
 .definition .ex{font-style:italic}
 .definition .rq{font-size:15px;color:var(--muted)}
-.ecouter{margin-left:8px;font-size:20px;vertical-align:middle;padding:2px 6px}
+.ecouter{margin-left:8px;font-size:20px;vertical-align:middle;min-width:44px;min-height:44px}
 .suite{margin-top:16px;display:flex;justify-content:flex-end}
 .fin{padding:26px 20px;text-align:center}
 .fin .gros{font:700 60px/1 var(--ft);color:var(--jc)}
@@ -233,14 +242,34 @@ a{color:var(--c2)}
 .entree-dico .etat{font-size:13px;margin-left:6px}
 /* fenêtre « nouveau jeu » et bandeau d'info */
 .voile{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(6,6,30,.78);display:grid;place-items:center;padding:18px;animation:arrive .3s}
-.cadeau{max-width:420px;width:100%;text-align:center;overflow:hidden;animation:tombe .6s cubic-bezier(.2,1.3,.4,1)}
-.cadeau .art{height:170px;position:relative;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.cadeau{max-width:420px;width:100%;margin:14px auto 0;text-align:center;overflow:hidden;border-color:var(--or)}
+.cadeau .art{height:120px;position:relative;background:linear-gradient(135deg,var(--g1),var(--g2))}
 .cadeau .art svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .cadeau .corps{padding:16px 20px 22px}
-.cadeau .lab{font:700 14px var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.cadeau .lab{font:700 14px var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--ort)}
 .cadeau h3{font-size:28px;margin:4px 0 6px}
-#fete{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:60}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;max-width:min(92vw,520px);padding:12px 18px;border-radius:16px;background:var(--surface2);border:1.5px solid var(--or);box-shadow:0 12px 30px rgba(0,0,0,.4);font-size:15.5px;animation:arrive .25s}
+#fete{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:55;max-width:min(92vw,520px);padding:12px 18px;border-radius:16px;background:var(--surface2);border:1.5px solid var(--or);box-shadow:0 12px 30px rgba(0,0,0,.4);font-size:15.5px;animation:paru .25s;pointer-events:none}
+@keyframes paru{from{opacity:0}}
+/* onglets de l'accueil, défi du jour, phrase à trous, duel */
+.onglets{display:flex;gap:8px;margin:18px 0 4px}
+.onglet{position:relative;flex:1 1 0;padding:12px 8px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);font:600 clamp(14px,3.6vw,17px) var(--ft);color:var(--muted)}
+.onglet.actif{background:linear-gradient(180deg,var(--or),var(--or2));color:var(--sur-or);border-color:transparent}
+.onglet .pt{position:absolute;top:7px;right:9px;width:11px;height:11px;border-radius:50%;background:var(--non);border:2px solid var(--surface)}
+.duo{display:grid;gap:14px;margin-top:14px}
+.duo .continuer{margin-top:0}
+.duo>:only-child{grid-column:1/-1}
+@media (min-width:880px){.duo{grid-template-columns:1fr 1fr}}
+.blanc{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--jc);text-align:center;color:var(--jc);font-weight:700;margin:0 5px}
+.chip.double{background:linear-gradient(180deg,var(--or),var(--or2));border-color:transparent;color:var(--sur-or)}
+.chip.double b{color:var(--sur-or)}
+.actif-def{margin:10px auto 0;max-width:560px;padding:10px 14px;font-size:15.5px;line-height:1.4;border-radius:14px;background:var(--surface);border:1.5px solid var(--or)}
+.etape.boss .pastille{background:linear-gradient(135deg,#ffe58a,#f0a500)}
+.etape.boss.ferme .pastille{background:var(--line)}
+.duel-vs{display:flex;justify-content:center;gap:10px;align-items:center;margin:14px 0}
+.duel-vs div{padding:12px 14px;border-radius:18px;background:var(--pale);min-width:104px;border:2px solid transparent;font:600 17px var(--ft)}
+.duel-vs div.gagne{border-color:var(--or)}
+.duel-vs b{display:block;font:700 44px/1.1 var(--ft)}
 /* salle d'arcade : éléments communs */
 .arc{--jc:var(--c4)}
 .hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -291,23 +320,24 @@ a{color:var(--c2)}
 .cm .in{position:absolute;top:0;left:0;right:0;bottom:0;transition:transform .4s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .cm.vue .in,.cm.ok .in{transform:rotateY(180deg)}
 .cm .dos,.cm .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:4px;text-align:center}
-.cm .dos{background:linear-gradient(135deg,var(--c5),var(--c3));border:2px solid rgba(255,255,255,.4);font-size:26px;color:#fff}
-.cm .face{transform:rotateY(180deg);background:var(--surface2);border:2px solid var(--line);font:600 clamp(13px,2.6vw,17px)/1.15 var(--ft);word-break:break-word;overflow-wrap:anywhere}
+.cm .dos{transform:rotateY(0deg) translateZ(1px);background:linear-gradient(135deg,var(--c5),var(--c3));border:2px solid rgba(255,255,255,.4);font-size:26px;color:#fff}
+.cm .face{transform:rotateY(180deg) translateZ(1px);background:var(--surface2);border:2px solid var(--line);font:600 clamp(13px,2.6vw,17px)/1.15 var(--ft);word-break:break-word;overflow-wrap:anywhere}
 .cm.ok .face{border-color:var(--ok);background:var(--okf)}
 /* mots mêlés et mots croisés */
 .mm{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:820px){.mm{grid-template-columns:auto minmax(0,1fr);align-items:start}}
-.gm{display:grid;gap:3px;padding:10px;touch-action:none;user-select:none;-webkit-user-select:none;width:-webkit-fit-content;width:fit-content;margin:0 auto}
+.gm{display:grid;gap:3px;padding:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;width:-webkit-fit-content;width:fit-content;margin:0 auto}
 .gm b{width:var(--k);height:var(--k);border-radius:9px;display:grid;place-items:center;font:600 calc(var(--k)*.52) var(--ft);background:var(--pale)}
 .gm b.sel{background:var(--or);color:var(--sur-or)}
 .gm b.t0{background:#ff9a5a;color:#3a1500}.gm b.t1{background:#6cb8ff;color:#06264a}.gm b.t2{background:#ff7ab8;color:#4a0a2a}.gm b.t3{background:#4fe0d0;color:#063a35}.gm b.t4{background:#b79cff;color:#22104f}.gm b.t5{background:#ffd166;color:#4a2c00}.gm b.t6{background:#8fe36a;color:#143a00}.gm b.t7{background:#ffa3a3;color:#4a0a0a}
+.gm b.sel{background:var(--or);color:var(--sur-or);box-shadow:inset 0 0 0 2px #fff}
 .indices{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .indices li{padding:9px 12px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);font-size:15px;display:flex;gap:10px;align-items:flex-start}
 .indices li.fait{border-color:var(--ok);background:var(--okf)}
 .indices li.actif{border-color:var(--or)}
 .indices li .n{flex:none;min-width:26px;height:26px;border-radius:8px;background:var(--line);display:grid;place-items:center;font:700 13px var(--ft)}
 .indices li b{font-family:var(--ft)}
-.indices li button{margin-left:auto;flex:none;font-size:18px;padding:2px 6px}
+.indices li button{margin-left:auto;flex:none;font-size:18px;min-width:44px;min-height:40px}
 .gc{display:grid;gap:3px;padding:10px;width:-webkit-fit-content;width:fit-content;margin:0 auto}
 .gc i{width:var(--k);height:var(--k)}
 .gc b{position:relative;width:var(--k);height:var(--k);border-radius:8px;display:grid;place-items:center;font:700 calc(var(--k)*.52) var(--ft);background:var(--surface2);border:2px solid var(--line)}
@@ -345,8 +375,8 @@ a{color:var(--c2)}
 .frise .ev.neuf{border-color:var(--ok)}
 .frise .ev.rate{border-color:var(--non)}
 .frise .ev.neuf{animation:tombe .45s}
-.frise .fente{display:block;width:100%;margin:7px 0;padding:8px;border-radius:12px;border:2px dashed var(--line);color:var(--muted);font:600 14px var(--ft);text-align:center}
-.frise .fente:hover{border-color:var(--or);color:var(--or)}
+.frise .fente{display:block;width:100%;min-height:46px;margin:7px 0;padding:8px;border-radius:12px;border:2px dashed var(--line);color:var(--muted);font:600 14px var(--ft);text-align:center}
+.frise .fente:hover{border-color:var(--or);color:var(--ort)}
 /* drapeaux, qui suis-je, vrai ou faux */
 .scene{padding:20px 18px;text-align:center}
 .drapeau{display:block;width:min(260px,70%);margin:0 auto 14px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.35)}
@@ -361,7 +391,7 @@ a{color:var(--c2)}
 .vf .f{background:linear-gradient(180deg,#ff7b9c,#e11d62);box-shadow:0 5px 0 #a5134a}
 .vf button:active{transform:translateY(4px);box-shadow:none}
 .affirmation{font:600 clamp(20px,4.2vw,27px)/1.35 var(--ft);margin:8px auto;max-width:24em;min-height:3.9em;display:grid;place-items:center}
-@media (max-width:620px){.bandeau{height:170px}.bandeau .titre{font-size:14px;padding:24px 14px 12px}.hero{grid-template-columns:1fr}.compteur{margin:0 auto;order:-1}.hero h1,.hero .sous{text-align:center}.hero .rang{display:flex;width:-webkit-fit-content;width:fit-content;margin-left:auto;margin-right:auto}.chips{justify-content:center}.outils{margin-left:0}.enonce{font-size:18px}.mot-vedette{font-size:30px}.continuer{grid-template-columns:1fr}.continuer .vis{min-height:140px}}
+@media (max-width:620px){.bandeau{height:170px}.bandeau .titre{font-size:14px;padding:24px 14px 12px}.hero{gap:8px 12px;margin-bottom:8px}.compteur{width:92px;height:92px}.compteur::before{top:6px;left:6px;right:6px;bottom:6px}.compteur svg{width:64px;height:64px;top:8px;left:14px}.compteur b{font-size:21px;margin-top:-8px}.compteur span{bottom:8px;font-size:10px}.hero h1{font-size:30px}.rang{font-size:12px;padding:4px 10px;margin-bottom:6px}.chips .chip{padding:5px 10px;font-size:13px}.chip b{font-size:15px}.outils{margin-left:0}.rond{width:40px;height:40px}.onglets{margin-top:12px}.enonce{font-size:18px}.mot-vedette{font-size:30px}.continuer{grid-template-columns:1fr}.continuer .vis{min-height:92px}.continuer .vis .pict{font-size:48px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1196,7 +1226,7 @@ const FRISE = [
   [1799, "1799", "Découverte de la pierre de Rosette en Égypte", "Cette pierre porte le même texte en trois écritures, dont les hiéroglyphes et le grec."],
   [1804, "1804", "Napoléon Bonaparte est sacré empereur", "La cérémonie a lieu à Notre-Dame de Paris ; il prend le nom de Napoléon Ier."],
   [1822, "1822", "Champollion déchiffre les hiéroglyphes", "Grâce à la pierre de Rosette et à sa connaissance du copte, il comprend le système d'écriture des Égyptiens."],
-  [1848, "1848", "Abolition de l'esclavage dans les colonies françaises", "Le décret d'abolition est préparé par Victor Schœlcher."],
+  [1848, "1848", "Abolition définitive de l'esclavage dans les colonies françaises", "Le décret d'abolition est préparé par Victor Schœlcher."],
   [1869, "1869", "Inauguration du canal de Suez", "Creusé en Égypte, il relie la mer Méditerranée à la mer Rouge et évite aux navires de contourner l'Afrique."],
   [1876, "1876", "Graham Bell dépose le brevet du téléphone", "Pour la première fois, la voix voyage par un fil électrique."],
   [1882, "1882", "L'école primaire devient obligatoire en France", "Avec les lois de Jules Ferry, l'école publique est gratuite et laïque, et l'instruction obligatoire de 6 à 13 ans."],
@@ -1229,7 +1259,7 @@ const FRISE = [
 ];
 
 const QUI = [
-  {cat: "personnage", rep: "Marie Curie", ind: ["Je suis née à Varsovie, en Pologne, en 1867, et je suis venue étudier à Paris.", "J'ai donné à un élément chimique le nom de mon pays natal : le polonium.", "J'ai découvert le radium et étudié la radioactivité.", "Je suis la première femme à avoir reçu un prix Nobel, et j'en ai reçu deux."], faux: ["Louis Pasteur", "Albert Einstein", "Isaac Newton", "Ada Lovelace", "Rosalind Franklin"], info: "Marie Curie est la seule personne à avoir reçu le prix Nobel dans deux sciences différentes, la physique et la chimie."},
+  {cat: "personnage", rep: "Marie Curie", ind: ["Je suis née à Varsovie, en Pologne, en 1867, et je suis venue étudier à Paris.", "J'ai donné à un élément chimique le nom de mon pays natal : le polonium.", "J'ai découvert le radium et étudié la radioactivité.", "Je suis la première femme à avoir reçu un prix Nobel, et j'en ai reçu deux."], faux: ["Irène Joliot-Curie", "Ada Lovelace", "Rosalind Franklin", "Émilie du Châtelet", "Florence Nightingale"], info: "Marie Curie est la seule personne à avoir reçu le prix Nobel dans deux sciences différentes, la physique et la chimie."},
   {cat: "personnage", rep: "Jean-François Champollion", ind: ["Je suis né à Figeac en 1790 et, très jeune, j'ai appris plusieurs langues anciennes, dont le copte.", "Je n'ai vu l'Égypte de mes yeux qu'après ma grande découverte.", "J'ai étudié une pierre gravée du même texte en trois écritures.", "En 1822, j'ai percé le secret des hiéroglyphes."], faux: ["Howard Carter", "Auguste Mariette", "Napoléon Bonaparte", "Hérodote", "Gaston Maspero"], info: "Champollion a compris que les hiéroglyphes notent à la fois des sons et des idées."},
   {cat: "personnage", rep: "Ibn Battuta", ind: ["Je suis né à Tanger, au Maroc, en 1304.", "À 21 ans, je suis parti pour faire le pèlerinage à La Mecque.", "J'ai voyagé près de trente ans, de l'Afrique de l'Est à l'Inde et jusqu'en Chine.", "Je suis le plus célèbre voyageur du monde musulman au Moyen Âge, et mon récit s'appelle la Rihla."], faux: ["Marco Polo", "Ibn Khaldoun", "Avicenne", "Christophe Colomb", "Vasco de Gama"], info: "Ibn Battuta a parcouru plus de 100 000 kilomètres, bien plus que Marco Polo."},
   {cat: "personnage", rep: "Avicenne", ind: ["Je suis né vers 980 près de Boukhara, dans l'actuel Ouzbékistan.", "Très jeune, j'étais déjà un médecin réputé, et j'étais aussi philosophe.", "Mon grand livre, le Canon de la médecine, a servi dans les universités d'Europe pendant des siècles.", "Mon nom arabe est Ibn Sina."], faux: ["Averroès", "Al-Khwarizmi", "Hippocrate", "Ibn Khaldoun", "Ibn Battuta"], info: "Avicenne, ou Ibn Sina, est l'un des plus grands médecins et philosophes du Moyen Âge."},
@@ -1259,7 +1289,7 @@ const QUI = [
   {cat: "monument", rep: "Le Khazneh de Pétra", ind: ["J'ai été sculpté il y a environ 2 000 ans par les Nabatéens.", "Mon nom signifie « le Trésor » en arabe.", "On me découvre au bout d'un étroit défilé rocheux, le Siq.", "Ma façade est taillée dans le grès rose d'une cité antique de Jordanie."], faux: ["Le temple d'Abou Simbel", "Le Parthénon", "Le temple de Karnak", "Le Colisée", "Le temple de Baalbek"], info: "Le Khazneh, haut d'environ 40 mètres, est le monument le plus célèbre de Pétra, la cité rose des Nabatéens."},
   {cat: "monument", rep: "Le Burj Khalifa", ind: ["J'ai été inauguré en janvier 2010.", "Je compte plus de 160 étages.", "Je mesure 828 mètres de haut.", "Je suis la tour géante de Dubaï."], faux: ["La tour Eiffel", "L'Empire State Building", "Les tours Petronas", "Le Shard de Londres", "La tour de l'Horloge de La Mecque"], info: "À son inauguration en 2010, le Burj Khalifa est devenu la plus haute tour du monde."},
   {cat: "monument", rep: "Big Ben", ind: ["Mon nom officiel est tour Elizabeth depuis 2012.", "Mon surnom désigne à l'origine ma plus grosse cloche, qui pèse plus de 13 tonnes.", "Je me dresse au bord de la Tamise, à côté du palais de Westminster.", "Je suis la célèbre horloge de Londres."], faux: ["La tour de Londres", "Le London Eye", "Tower Bridge", "Le palais de Buckingham", "La cathédrale Saint-Paul"], info: "Big Ben est d'abord le nom de la grosse cloche, puis, par habitude, celui de toute la tour de l'horloge."},
-  {cat: "monument", rep: "La Sagrada Família", ind: ["Mon chantier a commencé en 1882 et il a duré plus d'un siècle.", "Mon architecte, Antoni Gaudí, y a travaillé plus de quarante ans.", "Mes hautes flèches ressemblent à des châteaux de sable géants.", "Je suis la grande basilique de Barcelone."], faux: ["Notre-Dame de Paris", "L'Alhambra", "La cathédrale de Séville", "Le parc Güell", "La basilique Saint-Pierre"], info: "La Sagrada Família est l'œuvre la plus célèbre de l'architecte catalan Antoni Gaudí."},
+  {cat: "monument", rep: "La Sagrada Família", ind: ["Mon chantier a commencé en 1882 et s'est étendu sur plus d'un siècle.", "Mon architecte, Antoni Gaudí, y a travaillé plus de quarante ans.", "Mes hautes flèches ressemblent à des châteaux de sable géants.", "Je suis la grande basilique de Barcelone."], faux: ["Notre-Dame de Paris", "L'Alhambra", "La cathédrale de Séville", "Le parc Güell", "La basilique Saint-Pierre"], info: "La Sagrada Família est l'œuvre la plus célèbre de l'architecte catalan Antoni Gaudí."},
   {cat: "monument", rep: "Le Mont-Saint-Michel", ind: ["Une abbaye est construite à mon sommet depuis le Moyen Âge.", "Autour de moi, les marées sont parmi les plus fortes d'Europe.", "Lors des grandes marées, je redeviens une île.", "Je suis un rocher célèbre, dans une baie entre la Normandie et la Bretagne."], faux: ["Le château de Chambord", "La cité de Carcassonne", "Le pont du Gard", "Le château de Versailles", "Notre-Dame de Paris"], info: "Dans la baie du Mont-Saint-Michel, la mer se retire à plus de dix kilomètres du rivage lors des grandes marées."},
   {cat: "monument", rep: "La tour Eiffel", ind: ["Je suis faite de plus de 18 000 pièces de fer, assemblées par 2,5 millions de rivets.", "On m'a construite en un peu plus de deux ans, et je devais être démontée au bout de vingt ans.", "J'ai été bâtie pour l'Exposition universelle de 1889.", "On me surnomme la Dame de fer, et je domine Paris."], faux: ["L'Arc de triomphe", "La tour Montparnasse", "Notre-Dame de Paris", "La statue de la Liberté", "Big Ben"], info: "La tour Eiffel mesure environ 330 mètres avec ses antennes."},
   {cat: "monument", rep: "La Grande Muraille de Chine", ind: ["Je mesure plusieurs milliers de kilomètres de long.", "Mes premiers tronçons ont été reliés sous le premier empereur, Qin Shi Huang.", "Je suis jalonnée de tours de guet, et je devais protéger un empire des invasions venues du nord.", "Je serpente sur les montagnes au nord de Pékin."], faux: ["La Cité interdite", "Le Taj Mahal", "Le temple d'Angkor", "Le mur d'Hadrien", "L'armée de terre cuite"], info: "Contrairement à la légende, la Grande Muraille de Chine ne se voit pas à l'œil nu depuis la Lune."},
@@ -1278,7 +1308,7 @@ const QUI = [
   {cat: "animal", rep: "Le dromadaire", ind: ["Mes longs cils et mes narines qui se ferment me protègent du sable.", "Je peux boire une centaine de litres d'eau en une dizaine de minutes.", "Ma bosse contient de la graisse, et non de l'eau.", "Je n'ai qu'une seule bosse, et l'on me surnomme le vaisseau du désert."], faux: ["Le chameau", "Le lama", "Le zèbre", "L'âne", "L'antilope"], info: "Le dromadaire a une bosse, le chameau en a deux."},
   {cat: "animal", rep: "La baleine bleue", ind: ["Je me nourris de krill, de minuscules crevettes, que je filtre avec mes fanons.", "Je suis un mammifère : je respire de l'air et j'allaite mon petit.", "Je peux mesurer près de 30 mètres de long.", "Je suis le plus gros animal de la planète, et je vis dans les océans."], faux: ["Le cachalot", "Le requin-baleine", "L'orque", "Le dauphin", "L'éléphant de mer"], info: "La baleine bleue peut peser plus de 150 tonnes."},
   {cat: "animal", rep: "Le guépard", ind: ["Mes griffes ne se rentrent pas complètement, ce qui m'aide à accrocher le sol.", "Je ne sais pas rugir, mais je ronronne.", "Deux traits noirs descendent de mes yeux jusqu'à ma bouche.", "Je suis le plus rapide des animaux terrestres, capable de dépasser 100 km/h."], faux: ["Le léopard", "Le lion", "Le jaguar", "Le lynx", "Le tigre"], info: "Le guépard ne tient sa vitesse de pointe que sur quelques centaines de mètres."},
-  {cat: "animal", rep: "Le manchot empereur", ind: ["Je peux plonger à plusieurs centaines de mètres de profondeur.", "Mon père couve l'œuf sur ses pattes pendant l'hiver, sans manger.", "Je suis un oiseau, mais je ne vole pas : je nage.", "Noir et blanc, je marche en me dandinant sur la banquise de l'Antarctique."], faux: ["Le pingouin", "L'albatros", "Le macareux", "Le phoque", "Le goéland"], info: "Le manchot empereur vit près du pôle Sud ; le pingouin, lui, vit dans l'hémisphère nord et sait voler."},
+  {cat: "animal", rep: "Le manchot empereur", ind: ["Je peux plonger à plusieurs centaines de mètres de profondeur.", "Chez moi, c'est le mâle qui couve l'œuf sur ses pattes pendant l'hiver, sans manger.", "Je suis un oiseau, mais je ne vole pas : je nage.", "Noir et blanc, je marche en me dandinant sur la banquise de l'Antarctique."], faux: ["Le pingouin", "L'albatros", "Le macareux", "Le phoque", "Le goéland"], info: "Le manchot empereur vit près du pôle Sud ; le pingouin, lui, vit dans l'hémisphère nord et sait voler."},
   {cat: "animal", rep: "La girafe", ind: ["Ma langue, bleu foncé, mesure plus de 40 centimètres.", "Je n'ai que sept vertèbres dans le cou, comme l'être humain.", "Je dors très peu, souvent debout.", "Avec mon long cou, je suis le plus haut de tous les animaux terrestres."], faux: ["L'éléphant", "Le zèbre", "L'okapi", "L'autruche", "Le chameau"], info: "La girafe peut mesurer plus de 5 mètres de haut."},
   {cat: "animal", rep: "Le caméléon", ind: ["Mes yeux bougent indépendamment l'un de l'autre.", "Ma langue, que je projette pour attraper les insectes, peut être plus longue que mon corps.", "Je suis un reptile, et beaucoup de mes espèces vivent à Madagascar.", "Je suis célèbre parce que je change de couleur."], faux: ["L'iguane", "Le gecko", "Le lézard vert", "La salamandre", "Le varan"], info: "Le caméléon change de couleur surtout pour communiquer et régler sa température, pas seulement pour se cacher."},
   {cat: "animal", rep: "L'abeille", ind: ["Je danse pour indiquer à mes sœurs où se trouvent les fleurs.", "J'ai six pattes, quatre ailes et un dard.", "En passant de fleur en fleur, je transporte le pollen : c'est la pollinisation.", "Je vis dans une ruche et je fabrique le miel."], faux: ["La guêpe", "Le bourdon", "La fourmi", "Le papillon", "La libellule"], info: "Une grande partie des fruits et des légumes dépend de la pollinisation par les abeilles et d'autres insectes."},
@@ -1314,7 +1344,7 @@ const VF = [
   ["Les femmes votent en France depuis la Révolution de 1789.", false, "Les Françaises ont obtenu le droit de vote en 1944."],
   ["L'océan Pacifique est le plus grand océan de la Terre.", true, "Il couvre à lui seul environ un tiers de la surface du globe."],
   ["Le Taj Mahal se trouve en Égypte.", false, "Le Taj Mahal se trouve à Agra, en Inde."],
-  ["Deux homonymes se prononcent pareil mais n'ont pas le même sens.", true, "Par exemple : ver, vert, verre et vers."],
+  ["Deux homophones se prononcent pareil mais n'ont pas le même sens.", true, "Par exemple : ver, vert, verre et vers."],
   ["Mozart était un célèbre peintre italien.", false, "Mozart était un compositeur autrichien du XVIIIe siècle."],
   ["Les panneaux solaires transforment la lumière en électricité.", true, "Le Soleil est une source d'énergie renouvelable."],
   ["L'os le plus long du corps se trouve dans le bras.", false, "L'os le plus long est le fémur, l'os de la cuisse."],
@@ -1509,7 +1539,7 @@ const PARMOT = Object.fromEntries(LEX.map(l => [l.mot, l]));
 
 let st;
 try { st = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { st = {}; }
-st.series = st.series || {}; st.jeux = st.jeux || {}; st.appris = st.appris || {}; st.revoir = st.revoir || {}; st.rec = st.rec || {};
+st.series = st.series || {}; st.jeux = st.jeux || {}; st.appris = st.appris || {}; st.revoir = st.revoir || {}; st.rec = st.rec || {}; st.lt = st.lt || {}; st.boss = st.boss || {};
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} }
 
 const JEUX = [
@@ -1518,14 +1548,18 @@ const JEUX = [
   { id: "ecris", nom: "Écris le mot", emoji: "✏️", c: "c5", txt: "Je lis la définition et j'écris le mot sans faute." },
   { id: "synant", nom: "Synonymes et contraires", emoji: "↔️", c: "c6", txt: "Le mot de même sens, ou le mot de sens contraire." },
   { id: "familles", nom: "Familles de mots", emoji: "🌳", c: "c4", txt: "Quel mot est de la même famille ? Attention aux pièges." },
-  { id: "intrus", nom: "L'intrus", emoji: "🕵️", c: "c3", txt: "Trois mots du même thème, un intrus à démasquer." }
+  { id: "intrus", nom: "L'intrus", emoji: "🕵️", c: "c3", txt: "Trois mots du même thème, un intrus à démasquer." },
+  { id: "trous", nom: "La phrase à trous", emoji: "🧩", c: "c2", txt: "Je complète la phrase avec le bon mot." }
 ];
 const ARCADE = [];   // rempli par les fichiers de la salle des jeux
-const THEMES = [
+const THEMES = [   // les seuils ne montent jamais d'une version à l'autre : rien de ce qui est ouvert ne se referme
   { id: "nuit", nom: "Nuit étoilée", seuil: 0, fond: "linear-gradient(135deg,#0a0c2c,#3a1a66)", e: "✦" },
-  { id: "aurore", nom: "Aurore", seuil: 4, fond: "linear-gradient(135deg,#fff3e4,#ffc6dc)", e: "🌸" },
-  { id: "ocean", nom: "Océan", seuil: 10, fond: "linear-gradient(135deg,#021b2e,#0a6a78)", e: "🌊" },
-  { id: "oasis", nom: "Oasis", seuil: 20, fond: "linear-gradient(135deg,#fff6df,#ffc98f)", e: "🌴" }
+  { id: "aurore", nom: "Aurore", seuil: 3, fond: "linear-gradient(135deg,#fff3e4,#ffc6dc)", e: "🌸" },
+  { id: "ocean", nom: "Océan", seuil: 6, fond: "linear-gradient(135deg,#021b2e,#0a6a78)", e: "🌊" },
+  { id: "oasis", nom: "Oasis", seuil: 13, fond: "linear-gradient(135deg,#fff6df,#ffc98f)", e: "🌴" },
+  { id: "neon", nom: "Néon", seuil: 17, fond: "linear-gradient(135deg,#050510,#2a0a4a)", e: "⚡" },
+  { id: "galaxie", nom: "Galaxie", seuil: 24, fond: "linear-gradient(135deg,#1a0b2e,#b0306a)", e: "🪐" },
+  { id: "ornoir", nom: "Or noir", seuil: 32, fond: "linear-gradient(135deg,#0b0b0d,#3a2c10)", e: "👑" }
 ];
 const RANGS = [[0, "Curieuse"], [20, "Apprentie"], [60, "Exploratrice"], [120, "Voyageuse des mots"], [200, "Savante"], [300, "Érudite"], [400, "Académicienne"], [500, "Immortelle"]];
 
@@ -1536,17 +1570,26 @@ function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<":
 function $(id) { return document.getElementById(id); }
 function img(k, cls, alt) {
   if (k.slice(0, 2) === "e:") return `<span class="pict ${cls || ""}" aria-hidden="true">${k.slice(2)}</span>`;
-  return `<img class="${cls || ""}" src="${PH[k]}" alt="${esc(alt || "")}" loading="lazy" decoding="async">`;
+  return `<img class="${cls || ""}" src="${PH[k]}" alt="" loading="lazy" decoding="async">`;
 }
 function norm(t) { return t.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " "); }
 function sansAccent(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/Œ/g, "OE"); }
-function etoiles() {
-  let n = 0;
-  SERIES.forEach((s, i) => { if ((st.series[i] || 0) >= 8) n++; });
-  JEUX.forEach(j => { if ((st.jeux[j.id] || 0) >= 8) n++; });
-  return n;
+function nbMedailles() { return ARCADE.reduce((s, a) => s + medaille(a), 0); }
+function detailEtoiles() {
+  const d = { series: 0, jeux: 0, boss: 0, defis: st.defis || 0, meds: Math.floor(nbMedailles() / 3) };
+  SERIES.forEach((s, i) => { if ((st.series[i] || 0) >= 8) d.series++; });
+  JEUX.forEach(j => { if ((st.jeux[j.id] || 0) >= 8) d.jeux++; });
+  PARCOURS.forEach((p, i) => { if ((st.boss[i] || 0) >= 10) d.boss++; });
+  return d;
 }
-const MAXET = SERIES.length + JEUX.length;
+function etoiles() { const d = detailEtoiles(); return d.series + d.jeux + d.boss + d.defis + d.meds; }
+function prochaine(n) { return ARCADE.find(a => n < a.seuil); }
+// Avancement vers la prochaine récompense (jeu ou décor), pour l'anneau du compteur.
+function palier(n) {
+  const s = ARCADE.map(a => a.seuil).concat(THEMES.map(x => x.seuil)).sort((a, b) => a - b);
+  const suiv = s.find(x => x > n), prec = s.filter(x => x <= n).pop() || 0;
+  return suiv === undefined ? 100 : Math.round(100 * (n - prec) / (suiv - prec));
+}
 function suivante() { for (let i = 0; i < SERIES.length; i++) if ((st.series[i] || 0) < 8) return i; return null; }
 function nbAppris() { return Object.keys(st.appris).filter(m => PARMOT[m]).length; }
 function rang() { const n = nbAppris(); let r = 0; RANGS.forEach((x, i) => { if (n >= x[0]) r = i; }); return r; }
@@ -1556,7 +1599,20 @@ function motsJoues() {
   if (j.length >= 30) return j;
   return LEX.filter(l => st.series[l.serie] !== undefined || l.serie < 10);
 }
-function noter(mot, bon) { if (!PARMOT[mot]) return; if (bon) { st.appris[mot] = 1; delete st.revoir[mot]; } else st.revoir[mot] = 1; }
+// Mémoire des mots : chaque mot a un niveau de 0 à 4 et un jour de prochaine révision (boîtes de Leitner).
+// Une bonne réponse ne fait monter le niveau que si la révision était due : dix réussites le même jour ne valent qu'une.
+const PAS = [0, 1, 3, 7, 21];
+function jourN() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function fiche(mot) { return st.lt[mot] || (st.revoir[mot] ? [0, 0] : (st.appris[mot] ? [1, 0] : null)); }
+function noter(mot, bon, aide) {
+  if (!PARMOT[mot] || aide || (duel && duel.scores.length)) return;   // ni un mot aidé, ni la manche de l'adversaire
+  const e = (fiche(mot) || [0, 0]).slice(), j = jourN();
+  if (bon) { st.appris[mot] = 1; delete st.revoir[mot]; if (e[1] <= j) { e[0] = Math.min(4, e[0] + 1); e[1] = j + PAS[e[0]]; } }
+  else { st.revoir[mot] = 1; e[0] = 0; e[1] = j; }
+  st.lt[mot] = e; sauver();
+}
+function aRevoir() { const j = jourN(); return LEX.filter(l => { const e = fiche(l.mot); return e && e[1] <= j; }).sort((a, b) => fiche(a.mot)[0] - fiche(b.mot)[0]); }
+function nbMaitrises() { return LEX.filter(l => st.lt[l.mot] && st.lt[l.mot][0] >= 3).length; }
 function aujourdhui(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 // Jours de suite : une partie finie dans la journée suffit.
 function jourJoue() {
@@ -1569,9 +1625,12 @@ function flamme() {
   return (st.dernier === aujourdhui() || st.dernier === aujourdhui(hier)) ? (st.flamme || 0) : 0;
 }
 const voix = "speechSynthesis" in window;
-function lire(t) { if (!voix) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = .95; speechSynthesis.speak(u); }
-
-// Sons : quelques notes de synthèse, coupées par le bouton haut-parleur.
+let enonceVoix = null;
+function lire(t) {
+  if (!voix) return; const parle = speechSynthesis.speaking; speechSynthesis.cancel();
+  enonceVoix = new SpeechSynthesisUtterance(t); enonceVoix.lang = "fr-FR"; enonceVoix.rate = .95;
+  if (parle) setTimeout(() => speechSynthesis.speak(enonceVoix), 60); else speechSynthesis.speak(enonceVoix);
+}
 let AC = null;
 const NOTES = { ok: [[660, 0, .09], [880, .09, .16]], non: [[196, 0, .22, "triangle"]], clic: [[520, 0, .05]], pop: [[780, 0, .06]],
   etoile: [[523, 0, .11], [659, .11, .11], [784, .22, .11], [1047, .33, .32]], perdu: [[392, 0, .16], [330, .16, .16], [262, .32, .34]],
@@ -1580,27 +1639,29 @@ function son(type) {
   if (st.muet) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === "suspended") AC.resume();
-    const t = AC.currentTime;
-    (NOTES[type] || []).forEach(n => {
-      const o = AC.createOscillator(), g = AC.createGain();
-      o.type = n[3] || "sine"; o.frequency.value = n[0];
-      g.gain.setValueAtTime(.0001, t + n[1]); g.gain.linearRampToValueAtTime(.13, t + n[1] + .012); g.gain.exponentialRampToValueAtTime(.0001, t + n[1] + n[2]);
-      o.connect(g); g.connect(AC.destination); o.start(t + n[1]); o.stop(t + n[1] + n[2] + .03);
-    });
+    const joue = () => {
+      const t = AC.currentTime;
+      (NOTES[type] || []).forEach(n => {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = n[3] || "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(.0001, t + n[1]); g.gain.linearRampToValueAtTime(.13, t + n[1] + .012); g.gain.exponentialRampToValueAtTime(.0001, t + n[1] + n[2]);
+        o.connect(g); g.connect(AC.destination); o.start(t + n[1]); o.stop(t + n[1] + n[2] + .03);
+      });
+    };
+    if (AC.state === "suspended") AC.resume().then(joue).catch(() => {}); else joue();
   } catch (e) {}
 }
-
-// Pluie d'étoiles et de confettis sur la toile du premier plan.
+// Le son ne peut démarrer qu'après un premier geste : on réveille le contexte audio au premier toucher.
+document.addEventListener("pointerdown", () => { try { if (AC && AC.state === "suspended") AC.resume(); } catch (e) {} });
 let feteRaf = 0;
 function fete(n) {
-  const c = $("fete"), x = c.getContext("2d"); const W = c.width = innerWidth, H = c.height = innerHeight;
+  const c = $("fete"), x = c.getContext("2d"); c.style.display = "block"; const W = c.width = innerWidth, H = c.height = innerHeight;
   const cols = ["#ffc93c", "#ff7ab8", "#6cb8ff", "#4fe0d0", "#b79cff", "#fff3b0"];
   const P = []; for (let i = 0; i < n; i++) P.push({ x: W / 2 + (Math.random() - .5) * W * .5, y: H * .38, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 3, r: 5 + Math.random() * 7, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[i % cols.length], e: i % 3 === 0 });
   cancelAnimationFrame(feteRaf); const t0 = performance.now();
   (function tour(t) {
     const age = (t - t0) / 1000; x.clearRect(0, 0, W, H);
-    if (age > 2.4) return;
+    if (age > 2.4) { c.style.display = "none"; return; }
     P.forEach(p => {
       p.vy += .32; p.x += p.vx; p.y += p.vy; p.a += p.va; p.vx *= .99;
       x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.globalAlpha = Math.max(0, 1 - age / 2.4); x.fillStyle = p.c;
@@ -1623,6 +1684,7 @@ let menage = [];
 function ecran(html) {
   menage.forEach(f => { try { f(); } catch (e) {} }); menage = [];
   document.querySelectorAll(".voile,.toast").forEach(v => v.remove());
+  if (voix) speechSynthesis.cancel();
   app.innerHTML = html; window.scrollTo(0, 0);
 }
 // Largeur utile de la page, marges retirées : pour tailler les grilles de lettres.
@@ -1669,76 +1731,88 @@ function motDuJour() {
   return `<div class="bloc motdujour"><span class="lab">Le mot du jour</span><br><b>${esc(l.mot)}</b> <i style="color:var(--muted);font-size:14px">${NATURES[l.nat] || ""}</i>
     <p>${esc(l.def)}</p><p style="font-style:italic;color:var(--muted)">« ${esc(l.ex)} »</p></div>`;
 }
-function accueil() {
-  appliquerTheme();
+let onglet = "jouer", duel = null;
+function carteDefi() {
+  const fait = st.defiJ === jourN(), dus = aRevoir().length;
+  return `<button class="bloc continuer" id="b-defi" style="--jc:var(--c4)"><span class="vis"><span class="pict">${fait ? "✅" : "⚡"}</span></span>
+    <span class="txt"><span class="lab">Le défi du jour · 3 minutes</span><span class="t">${fait ? "Défi réussi aujourd'hui !" : "Dix questions, une étoile"}</span>
+    <span style="color:var(--muted);font-size:15px">${fait ? "Reviens demain pour une nouvelle étoile. Tu peux le rejouer pour t'entraîner." : (dus ? `${dus} mot${dus > 1 ? "s" : ""} à revoir aujourd'hui. ` : "") + "Tes mots reviennent juste avant que tu les oublies. Étoile à 7 sur 10."}</span>
+    <span class="btn ${fait ? "" : "plein"}">${fait ? "Rejouer" : "Relever le défi ▶"}</span></span></button>`;
+}
+function accueil(vers) {
+  duel = null; if (typeof vers === "string") onglet = vers; appliquerTheme();
   const n = etoiles(), appris = nbAppris(), nrev = Object.keys(st.revoir).filter(m => PARMOT[m]).length, sv = suivante(), rg = rang(), fl = flamme();
-  const proch = ARCADE.find(a => n < a.seuil), meds = ARCADE.reduce((s, a) => s + medaille(a), 0);
-  ecran(`
-  <header class="hero"><div>
-    <p class="rang">✦ ${RANGS[rg][1]}${rg < RANGS.length - 1 ? ` · encore ${RANGS[rg + 1][0] - appris} mots pour devenir ${RANGS[rg + 1][1]}` : ""}</p>
-    <h1>Les mots de <span>Sirine</span></h1>
-    <p class="sous">Gagne des étoiles avec le vocabulaire et la culture générale : chaque étoile te rapproche d'un nouveau jeu.</p>
-    <div class="chips"><span class="chip">🔥 <b>${fl}</b> jour${fl > 1 ? "s" : ""} de suite</span><span class="chip">📖 <b>${appris}</b> mots appris</span><span class="chip">🏅 <b>${meds}</b> médaille${meds > 1 ? "s" : ""}</span>
-      <span class="outils"><button class="rond" id="b-son" aria-label="Couper ou remettre le son">${st.muet ? "🔇" : "🔊"}</button></span></div>
-  </div>
-  <div class="compteur" style="--p:${Math.round(100 * n / MAXET)}">${SVG_ETOILE}<b>${n}</b><span>sur ${MAXET}</span></div></header>
-
-  ${proch ? `<div class="bloc prochain" style="--g1:${proch.g[0]};--g2:${proch.g[1]}"><span class="ico">${proch.art}</span>
-    <p><b class="ft" style="font-size:18px">Prochain jeu : ${proch.nom}</b><small>Encore ${proch.seuil - n} étoile${proch.seuil - n > 1 ? "s" : ""} pour le débloquer.</small></p>
-    <span class="barre-p"><i style="width:${Math.round(100 * n / proch.seuil)}%"></i></span></div>` : ""}
-
-  ${sv !== null ? `<button class="bloc continuer" id="b-continuer" style="--jc:var(--${SERIES[sv].c})"><span class="vis">${img(SERIES[sv].q[0][0], "", "")}</span>
-    <span class="txt"><span class="lab">Gagner une étoile · série ${sv + 1} sur ${SERIES.length}</span><span class="t">${esc(SERIES[sv].titre)}</span>
-    <span style="color:var(--muted);font-size:15px">Dix questions, la définition après chaque réponse. Étoile à 8 sur 10.</span><span class="btn plein">Jouer ▶</span></span></button>` : ""}
-
+  const proch = prochaine(n), meds = nbMedailles(), neufsArc = ARCADE.filter(a => n >= a.seuil && st.rec[a.id] === undefined).length, d = detailEtoiles();
+  let corps;
+  if (onglet === "salle") corps = `
   <h2>La salle des jeux</h2>
-  <p class="aide">Des jeux à débloquer avec tes étoiles. Dans chacun, trois médailles à décrocher : bronze, argent et or.</p>
-  <div class="grille">${ARCADE.map(a => carteArcade(a, n)).join("")}</div>
-
-  <h2>Les cinq mondes</h2>
-  <p class="aide">Cinquante séries de dix questions. Chaque série réussie à 8 sur 10 donne une étoile.</p>
-  <div class="mondes">${PARCOURS.map((pc, pi) => {
-    let et = 0; for (let i = pc.debut; i < pc.debut + pc.n; i++) if ((st.series[i] || 0) >= 8) et++;
-    return `<button class="bloc monde" data-monde="${pi}"><span class="art">${MONDE_ART[pi] || ""}</span>
-      <span class="corps"><span class="t">${esc(pc.titre)}</span><small>${esc(pc.txt)}</small>
-      <span class="ligne"><span class="barre-p"><i style="width:${100 * et / pc.n}%"></i></span>★ ${et}/${pc.n}</span></span></button>`;
-  }).join("")}</div>
-
-  <h2>Les jeux de mots</h2>
-  <p class="aide">Dix questions tirées au hasard parmi les mots des séries déjà jouées. Une étoile à 8 sur 10 dans chaque jeu.</p>
-  <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${JEUX.map(j => {
-    const b = st.jeux[j.id]; const g = (b || 0) >= 8;
-    return `<button class="bloc jm ${g ? "gagne" : ""}" style="--jc:var(--${j.c})" data-jeu="${j.id}"><span class="ico" aria-hidden="true">${j.emoji}</span>
-      <span><span class="t">${j.nom}</span><small>${j.txt}</small><small>${b === undefined ? "Pas encore joué" : "Meilleur score : " + b + "/10"}</small></span><span class="et">★</span></button>`;
-  }).join("")}</div>
-
+  <p class="aide">Des jeux à débloquer avec tes étoiles. Dans chacun, trois médailles à décrocher, et trois médailles valent une étoile de plus. Chaque jeu se joue aussi en duel à deux.</p>
+  <div class="grille">${ARCADE.map(a => carteArcade(a, n)).join("")}</div>`;
+  else if (onglet === "carnet") corps = `
   <h2>Mon carnet de mots</h2>
   <div class="bloc carnet">
-    <div style="flex:1 1 280px"><b class="ft" style="font-size:22px">${appris}</b> mots trouvés sur ${LEX.length}${nrev ? ` · <b>${nrev}</b> à revoir` : ""}
+    <div style="flex:1 1 280px"><b class="ft" style="font-size:22px">${appris}</b> mots trouvés sur ${LEX.length} · <b>${nbMaitrises()}</b> maîtrisé${nbMaitrises() > 1 ? "s" : ""}${nrev ? ` · <b>${nrev}</b> à revoir` : ""}
       <div class="barre-p" style="margin-top:8px"><i style="width:${Math.round(100 * appris / LEX.length)}%"></i></div>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:14px">Un mot est maîtrisé quand tu l'as retrouvé plusieurs jours différents : le défi du jour te le représente au bon moment.</p>
       <div class="echelle">${RANGS.map((r, i) => `<span class="${i === rg ? "moi" : (i < rg ? "ok" : "")}" title="${r[0]} mots">${r[1]}</span>`).join("")}</div></div>
     <div class="btns">
       <button class="btn plein" id="b-revoir" ${nrev ? "" : "disabled"}>Revoir mes mots difficiles</button>
       <button class="btn" id="b-dico">Mon dictionnaire</button>
     </div>
   </div>
-
+  <h2>Mes étoiles</h2>
+  <div class="bloc carnet"><div class="chips" style="margin:0"><span class="chip">Séries <b>${d.series}</b>/${SERIES.length}</span><span class="chip">Jeux de mots <b>${d.jeux}</b>/${JEUX.length}</span><span class="chip">Grands défis <b>${d.boss}</b>/${PARCOURS.length}</span><span class="chip">Défis du jour <b>${d.defis}</b></span><span class="chip">Médailles <b>${meds}</b> → <b>${d.meds}</b> ★</span></div></div>
   <h2>Mes décors</h2>
   <p class="aide">Change les couleurs de la page. Les décors s'ouvrent avec les étoiles.</p>
-  <div class="themes">${THEMES.map(t => `<button class="theme ${(st.theme || "nuit") === t.id ? "actif" : ""}" data-theme="${t.id}"><i style="background:${t.fond}">${n >= t.seuil ? t.e : "🔒"}</i>${t.nom}<small>${n >= t.seuil ? "ouvert" : t.seuil + " étoiles"}</small></button>`).join("")}</div>
-
+  <div class="themes">${THEMES.map(x => `<button class="theme ${(st.theme || "nuit") === x.id ? "actif" : ""}" data-theme="${x.id}"><i style="background:${x.fond}">${n >= x.seuil ? x.e : "🔒"}</i>${x.nom}<small>${n >= x.seuil ? "ouvert" : x.seuil + " étoiles"}</small></button>`).join("")}</div>
   ${LIEN_DEFIS ? `<a class="bloc lien-defis" href="${LIEN_DEFIS}"><b>Les défis de Sirine</b> : nombres, géométrie, français, histoire-géo, logique et anglais →</a>` : ""}
-
   <details class="bloc parents"><summary>Pour Papa et Maman</summary>
   <ol>
-    <li>${LEX.length} questions fixes, une par mot ou par notion, en ${SERIES.length} séries de dix rangées en ${PARCOURS.length} mondes. Vocabulaire du collège et culture générale (pays visités, histoire de 6e, sciences, langue). Après chaque réponse, la définition du mot, sa nature, un exemple et souvent une remarque ; le bouton 🔊 la lit.</li>
-    <li>Les étoiles (${MAXET} au plus) se gagnent à 8 sur 10 dans une série ou dans un des six jeux de mots. Elles ouvrent la salle des jeux : ${ARCADE.map(a => a.nom + " (" + a.seuil + ")").join(", ")}.</li>
-    <li>Les jeux de la salle font réviser les mots des séries déjà jouées (météores, lettres en désordre, mots mêlés, mot secret, mots croisés, paires de synonymes et de contraires) et la culture générale (frise du temps, drapeaux et capitales, « Qui suis-je ? », vrai ou faux). Ils ne donnent pas d'étoile mais des médailles ; un mot manqué rejoint « Revoir mes mots difficiles ».</li>
-    <li>Le rang (de Curieuse à Immortelle, comme on appelle les membres de l'Académie française) suit le nombre de mots trouvés. La flamme compte les jours de suite où une partie a été finie.</li>
-    <li>La progression est gardée sur l'appareil et le navigateur utilisés.</li>
-  </ol></details>`);
+    <li>${LEX.length} questions fixes, une par mot ou par notion, en ${SERIES.length} séries de dix rangées en ${PARCOURS.length} mondes. Après chaque réponse, la définition du mot, sa nature, un exemple et souvent une remarque ; le bouton 🔊 la lit. Les mots manqués d'une partie sont reposés tout de suite, sous une autre forme, avant le score.</li>
+    <li>Mémorisation : chaque mot rencontré est rangé dans une boîte de révision. Il revient au bout d'un jour, puis trois, sept et vingt et un jours s'il est retrouvé, et repart de zéro s'il est manqué. « Le défi du jour » (dix questions, trois minutes) présente les mots arrivés à échéance, d'abord au choix, puis en phrase à trous, puis à écrire. C'est le rendez-vous à tenir chaque jour.</li>
+    <li>Les étoiles se gagnent à 8 sur 10 dans une série ou un jeu de mots, à 7 sur 10 au défi du jour (une par jour), à 10 sur 12 au grand défi d'un monde, et une de plus toutes les trois médailles. Elles ouvrent la salle des jeux : ${ARCADE.map(a => a.nom + " (" + a.seuil + ")").join(", ")}, puis les décors.</li>
+    <li>La salle des jeux fait réviser les mots des séries déjà jouées et la culture générale (dates, pays, personnages, vrai ou faux). Chaque jeu se joue aussi en « duel à deux » sur le même appareil, contre un frère, une sœur ou un parent : ces manches ne comptent ni dans les records ni dans la mémoire des mots.</li>
+    <li>Le rang (de Curieuse à Immortelle, comme on appelle les membres de l'Académie française) suit le nombre de mots trouvés. La flamme compte les jours de suite où une partie a été finie. La progression est gardée sur l'appareil et le navigateur utilisés.</li>
+  </ol></details>`;
+  else corps = `
+  <div class="duo">${carteDefi()}
+  ${sv !== null ? `<button class="bloc continuer" id="b-continuer" style="--jc:var(--${SERIES[sv].c})"><span class="vis">${img(SERIES[sv].q[0][0], "", "")}</span>
+    <span class="txt"><span class="lab">Série ${sv + 1} sur ${SERIES.length}</span><span class="t">${esc(SERIES[sv].titre)}</span>
+    <span style="color:var(--muted);font-size:15px">Dix questions, la définition après chaque réponse. Étoile à 8 sur 10.</span><span class="btn plein">Jouer ▶</span></span></button>` : ""}</div>
+  ${proch ? `<button class="bloc prochain" id="b-proch" style="--g1:${proch.g[0]};--g2:${proch.g[1]};width:100%;text-align:left;color:var(--ink)"><span class="ico">${proch.art}</span>
+    <p><b class="ft" style="font-size:18px">Prochain jeu : ${proch.nom}</b><small>Encore ${proch.seuil - n} étoile${proch.seuil - n > 1 ? "s" : ""} pour le débloquer.</small></p>
+    <span class="barre-p"><i style="width:${Math.round(100 * n / proch.seuil)}%"></i></span></button>` : ""}
+  ${motDuJour()}
+  <h2>Les cinq mondes</h2>
+  <p class="aide">Dix séries par monde, une étoile par série réussie, et un grand défi à débloquer au bout du chemin.</p>
+  <div class="mondes">${PARCOURS.map((pc, pi) => {
+    let et = 0; for (let i = pc.debut; i < pc.debut + pc.n; i++) if ((st.series[i] || 0) >= 8) et++;
+    return `<button class="bloc monde" data-monde="${pi}"><span class="art">${MONDE_ART[pi] || ""}</span>
+      <span class="corps"><span class="t">${(st.boss[pi] || 0) >= 10 ? "👑 " : ""}${esc(pc.titre)}</span><small>${esc(pc.txt)}</small>
+      <span class="ligne"><span class="barre-p"><i style="width:${100 * et / pc.n}%"></i></span>★ ${et}/${pc.n}</span></span></button>`;
+  }).join("")}</div>
+  <h2>Les jeux de mots</h2>
+  <p class="aide">Dix questions tirées au hasard parmi les mots des séries déjà jouées. Une étoile à 8 sur 10 dans chaque jeu.</p>
+  <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${JEUX.map(j => {
+    const b = st.jeux[j.id]; const g = (b || 0) >= 8;
+    return `<button class="bloc jm ${g ? "gagne" : ""}" style="--jc:var(--${j.c})" data-jeu="${j.id}"><span class="ico" aria-hidden="true">${j.emoji}</span>
+      <span><span class="t">${j.nom}</span><small>${j.txt}</small><small>${b === undefined ? "Pas encore joué" : "Meilleur score : " + b + "/10"}</small></span><span class="et">★</span></button>`;
+  }).join("")}</div>`;
+  ecran(`
+  <header class="hero"><div>
+    <p class="rang">✦ ${RANGS[rg][1]}${rg < RANGS.length - 1 ? ` · encore ${RANGS[rg + 1][0] - appris} mots pour devenir ${RANGS[rg + 1][1]}` : ""}</p>
+    <h1>Les mots de <span>Sirine</span></h1>
+    <div class="chips"><span class="chip">🔥 <b>${fl}</b> jour${fl > 1 ? "s" : ""} de suite</span><span class="chip">📖 <b>${appris}</b> mots appris</span><span class="chip">🏅 <b>${meds}</b> médaille${meds > 1 ? "s" : ""}</span>
+      <span class="outils"><button class="rond" id="b-son" aria-label="Couper ou remettre le son">${st.muet ? "🔇" : "🔊"}</button></span></div>
+  </div>
+  <div class="compteur" style="--p:${palier(n)}">${SVG_ETOILE}<b>${n}</b><span>étoile${n > 1 ? "s" : ""}</span></div></header>
+  <nav class="onglets"><button class="onglet ${onglet === "jouer" ? "actif" : ""}" data-onglet="jouer">▶ Jouer</button><button class="onglet ${onglet === "salle" ? "actif" : ""}" data-onglet="salle">🎮 Salle des jeux${neufsArc ? `<i class="pt"></i>` : ""}</button><button class="onglet ${onglet === "carnet" ? "actif" : ""}" data-onglet="carnet">📖 Mon carnet</button></nav>
+  ${corps}`);
+  app.querySelectorAll("[data-onglet]").forEach(b => b.onclick = () => { son("clic"); accueil(b.dataset.onglet); });
   app.querySelectorAll("[data-monde]").forEach(b => b.onclick = () => { son("clic"); monde(+b.dataset.monde); });
   const bc = $("b-continuer"); if (bc) bc.onclick = () => { son("clic"); partieSerie(sv); };
+  const bd = $("b-defi"); if (bd) bd.onclick = () => { son("clic"); defiDuJour(); };
+  const bp = $("b-proch"); if (bp) bp.onclick = () => { son("clic"); accueil("salle"); };
   app.querySelectorAll("[data-jeu]").forEach(b => b.onclick = () => { son("clic"); partieJeu(b.dataset.jeu); });
   app.querySelectorAll("[data-arc]").forEach(b => b.onclick = () => {
     const a = ARCADE.find(x => x.id === b.dataset.arc);
@@ -1746,15 +1820,14 @@ function accueil() {
     son("clic"); regle(a);
   });
   app.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => {
-    const t = THEMES.find(x => x.id === b.dataset.theme);
-    if (n < t.seuil) { son("non"); toast(`🔒 Le décor « ${t.nom} » s'ouvre à ${t.seuil} étoiles.`); return; }
-    st.theme = t.id; sauver(); son("pop"); const y = window.scrollY; accueil(); window.scrollTo(0, y);
+    const x = THEMES.find(y => y.id === b.dataset.theme);
+    if (n < x.seuil) { son("non"); toast(`🔒 Le décor « ${x.nom} » s'ouvre à ${x.seuil} étoiles.`); return; }
+    st.theme = x.id; sauver(); son("pop"); const y = window.scrollY; accueil(); window.scrollTo(0, y);
   });
   $("b-son").onclick = () => { st.muet = !st.muet; sauver(); $("b-son").textContent = st.muet ? "🔇" : "🔊"; son("pop"); };
-  $("b-dico").onclick = () => dictionnaire("tous");
+  const bdi = $("b-dico"); if (bdi) bdi.onclick = () => dictionnaire("tous");
   const br = $("b-revoir"); if (br) br.onclick = () => partieJeu("revoir");
 }
-
 // ---------- Un monde : le chemin de ses dix séries ----------
 function monde(pi) {
   const pc = PARCOURS[pi], sv = suivante(); const ids = []; for (let i = pc.debut; i < pc.debut + pc.n; i++) ids.push(i);
@@ -1766,8 +1839,12 @@ function monde(pi) {
       return `<button class="etape ${g ? "gagne" : ""} ${i === sv ? "ici" : ""} ${k % 2 ? "dr" : ""}" style="margin-left:${[0, 20, 40, 20][k % 4]}%" data-serie="${i}">
         <span class="pastille">${img(s.q[0][0], "", "")}<span class="no">${g ? "★" : i + 1}</span></span>
         <span class="lbl"><span class="t">${esc(s.titre)}</span><small>${b === undefined ? (i === sv ? "À jouer maintenant" : "Pas encore jouée") : "Meilleur score : " + b + "/10"}</small></span></button>`;
-    }).join("")}</div>`);
-  $("b-quitter").onclick = accueil;
+    }).join("")}
+    <button class="etape boss ${et >= 6 ? "" : "ferme"} ${(st.boss[pi] || 0) >= 10 ? "gagne" : ""}" style="margin-left:20%" id="b-boss">
+      <span class="pastille"><span class="pict">${et >= 6 ? "👑" : "🔒"}</span></span>
+      <span class="lbl"><span class="t">Le grand défi du monde</span><small>${et >= 6 ? (st.boss[pi] === undefined ? "Douze questions mêlées : étoile à 10 sur 12" : "Meilleur score : " + st.boss[pi] + "/12") : "S'ouvre avec 6 étoiles dans ce monde (" + et + "/6)"}</small></span></button></div>`);
+  $("b-boss").onclick = () => { if (et >= 6) { son("clic"); partieBoss(pi); } else { son("non"); toast(`🔒 Encore ${6 - et} étoile${6 - et > 1 ? "s" : ""} dans ce monde pour ouvrir le grand défi.`); } };
+  $("b-quitter").onclick = () => accueil("jouer");
   app.querySelectorAll("[data-serie]").forEach(b => b.onclick = () => { son("clic"); partieSerie(+b.dataset.serie, pi); });
   // Le chemin en pointillés passe par le centre des pastilles.
   const ch = $("chemin");
@@ -1795,16 +1872,44 @@ function blocExpl(txt) {
 }
 function qSerie(q) { return { img: q[0], html: `<p class="enonce">${esc(q[1])}</p>`, choix: q[2], mot: q[3], expl: blocDef(PARMOT[q[3]]) }; }
 function distracteurs(l, n, champ) {
-  let pool = LEX.filter(x => x.mot !== l.mot && x.nat === l.nat);
+  let pool = motsJoues().filter(x => x.mot !== l.mot && x.nat === l.nat);            // d'abord des mots qu'elle a déjà rencontrés
+  if (pool.length < n + 3) pool = LEX.filter(x => x.mot !== l.mot && x.nat === l.nat);
   if (pool.length < n) pool = LEX.filter(x => x.mot !== l.mot);
   return tirer(pool, n).map(x => x[champ]);
 }
+// La phrase d'exemple d'un mot, coupée autour de lui (le mot peut y être accordé ou conjugué) ; null si on ne l'y retrouve pas.
+function trou(l) {
+  const ex = l.ex, bas = sansAccent(l.mot.toLowerCase());
+  if (/[ ']/.test(l.mot)) { const i = sansAccent(ex.toLowerCase()).indexOf(bas); if (i < 0 || sansAccent(ex).length !== ex.length) return null; return { avant: ex.slice(0, i), mot: ex.slice(i, i + l.mot.length), apres: ex.slice(i + l.mot.length) }; }
+  const re = /[A-Za-zÀ-ÖØ-öø-ÿŒœ-]+/g, rac = bas.length >= 5 ? bas.slice(0, bas.length - 2) : null; let m;
+  while ((m = re.exec(ex))) {
+    const x = sansAccent(m[0].toLowerCase());
+    if (x === bas || x === bas + "s" || x === bas + "e" || x === bas + "es" || x === bas + "x" || (rac && x.startsWith(rac) && Math.abs(x.length - bas.length) <= 3)) return { avant: ex.slice(0, m.index), mot: m[0], apres: ex.slice(m.index + m[0].length) };
+  }
+  return null;
+}
+const SANS_TROU = { "Athènes": 1, "héros": 1, "Gaule": 1 };   // l'exemple contient un mot voisin, pas le mot lui-même
+function phraseTrou(x) { return `<p class="enonce" style="font-weight:400">« ${esc(x.avant)}<span class="blanc">?</span>${esc(x.apres)} »</p>`; }
+function qTrou(l) {
+  const x = SANS_TROU[l.mot] ? null : trou(l); if (!x) return null;
+  return { img: l.img, t: "trou", html: `<p class="enonce">Quel mot complète cette phrase ?</p>${phraseTrou(x)}<p style="color:var(--muted);margin:-6px 0 12px;font-size:14px">Dans la phrase, le mot peut être accordé ou conjugué.</p>`,
+    choix: [l.mot, ...distracteurs(l, 3, "mot")], mot: l.mot, expl: blocDef(l) };
+}
+function qTrouEcrit(l) {
+  const x = SANS_TROU[l.mot] || !ecrivable(l) ? null : trou(l); if (!x) return null;
+  return { img: l.img, t: "ecrit", html: `<p class="enonce">Écris le mot qui manque. Il commence par « ${esc(l.mot[0])} ».</p>${phraseTrou(x)}<p style="color:var(--muted);margin:-6px 0 12px;font-size:15px">Indice : ${esc(l.def)}</p>`,
+    saisie: l.mot, alt: x.mot, mot: l.mot, expl: blocDef(l) };
+}
+function qVF(x) {
+  return { img: "e:⚡", html: `<p class="enonce">Vrai ou faux ?</p><p class="enonce" style="font-weight:400">${esc(x[0])}</p>`, choix: x[1] ? ["Vrai", "Faux"] : ["Faux", "Vrai"], mot: null,
+    expl: blocExpl(x[2]), recap: x[0] + " " + (x[1] ? "Vrai." : "Faux.") + " " + x[2] };
+}
 function qJuste(l) {
-  return { img: l.img, html: `<p class="enonce">Quel mot correspond à cette définition ?</p><p class="enonce" style="font-weight:400">« ${esc(l.def)} »</p>`,
+  return { img: l.img, t: "juste", html: `<p class="enonce">Quel mot correspond à cette définition ?</p><p class="enonce" style="font-weight:400">« ${esc(l.def)} »</p>`,
     choix: [l.mot, ...distracteurs(l, 3, "mot")], mot: l.mot, expl: blocDef(l) };
 }
 function qSens(l) {
-  return { img: l.img, html: `<p class="mot-vedette">${esc(l.mot)}</p><p class="enonce">Que veut dire ce mot ?</p>`,
+  return { img: l.img, t: "sens", html: `<p class="mot-vedette">${esc(l.mot)}</p><p class="enonce">Que veut dire ce mot ?</p>`,
     choix: [l.def, ...distracteurs(l, 3, "def")], mot: l.mot, expl: blocDef(l) };
 }
 const ecrivable = l => l.nat !== "loc" && /^[a-zàâäçéèêëîïôöûùüÿœ-]{4,}$/.test(l.mot);
@@ -1838,34 +1943,59 @@ function partieJeu(id) {
   if (id === "juste") qs = tirer(motsJoues(), 10).map(qJuste);
   else if (id === "sens") qs = tirer(motsJoues(), 10).map(qSens);
   else if (id === "ecris") { let e = motsJoues().filter(ecrivable); if (e.length < 10) e = LEX.filter(ecrivable); qs = tirer(e, 10).map(qEcris); }
+  else if (id === "trous") qs = melange(motsJoues()).map(qTrou).filter(Boolean).slice(0, 10);
   else if (id === "synant") qs = tirer(SYNANT, 10).map(qSynant);
   else if (id === "familles") qs = tirer(FAMILLES, 10).map(qFamille);
   else if (id === "intrus") qs = tirer(CHAMPS, 10).map(qIntrus);
   else if (id === "revoir") {
     const mots = Object.keys(st.revoir).filter(m => PARMOT[m]);
-    qs = tirer(mots, 10).map(m => { const l = PARMOT[m]; return Math.random() < .5 ? qJuste(l) : qSens(l); });
+    if (!mots.length) { accueil("carnet"); toast("Plus aucun mot difficile : bravo, ta liste est vide !", 3200); return; }
+    qs = tirer(mots, 10).map(m => { const l = PARMOT[m]; return Math.random() < .5 ? qJuste(l) : (qTrou(l) || qSens(l)); });
     titre = "Revoir mes mots difficiles"; c = "c3";
   }
   if (j) { titre = j.nom; c = j.c; }
-  jouer({ titre, c, questions: qs, sansEtoile: !j,
+  jouer({ titre, c, questions: qs, sansEtoile: !j, sansRevanche: !j,
     fin: score => { if (j) st.jeux[id] = Math.max(score, st.jeux[id] || 0); },
-    rejouer: () => partieJeu(id), retour: accueil, lblRetour: "← Accueil" });
+    rejouer: () => partieJeu(id), retour: () => accueil(j ? "jouer" : "carnet"), lblRetour: "← Accueil" });
 }
-
+// Le défi du jour : les mots arrivés à échéance, sous une forme de plus en plus exigeante, et deux vrai ou faux.
+function defiDuJour() {
+  const j = jourN(); let mots = aRevoir().slice(0, 8);
+  if (mots.length < 8) { const pris = {}; mots.forEach(l => { pris[l.mot] = 1; }); mots = mots.concat(tirer(motsJoues().filter(l => !pris[l.mot]), 8 - mots.length)); }
+  const qs = mots.map(l => {
+    const e = fiche(l.mot) || [0, 0];
+    if (e[0] >= 3) return qTrouEcrit(l) || (ecrivable(l) ? qEcris(l) : qJuste(l));
+    if (e[0] === 2) return qTrou(l) || qJuste(l);
+    return Math.random() < .5 ? qJuste(l) : (qTrou(l) || qSens(l));
+  });
+  tirer(VF, 2).forEach(x => qs.push(qVF(x)));
+  jouer({ titre: "Le défi du jour", c: "c4", questions: melange(qs), seuil: 7,
+    fin: score => { if (score >= 7 && st.defiJ !== j) { st.defiJ = j; st.defis = (st.defis || 0) + 1; } },
+    rejouer: defiDuJour, retour: () => accueil("jouer"), lblRetour: "← Accueil" });
+}
+// Le grand défi d'un monde : douze de ses cent mots, sous trois formes.
+function partieBoss(pi) {
+  const pc = PARCOURS[pi], mots = tirer(LEX.filter(l => l.serie >= pc.debut && l.serie < pc.debut + pc.n), 12);
+  jouer({ titre: "Le grand défi · " + pc.titre, c: MONDE_C[pi] || "c4", seuil: 10,
+    questions: mots.map((l, i) => i % 3 === 0 ? (qTrou(l) || qJuste(l)) : i % 3 === 1 ? qJuste(l) : qSens(l)),
+    fin: score => { st.boss[pi] = Math.max(score, st.boss[pi] || 0); },
+    rejouer: () => partieBoss(pi), retour: () => monde(pi), lblRetour: "← Le monde" });
+}
 // ---------- Moteur de partie ----------
+let PAUSE_ERREUR = 1200;   // après une erreur, le bouton « suivante » attend un instant : le temps de lire la définition
 function jouer(p) {
-  const n = p.questions.length; let k = 0, score = 0, suiteOK = 0; const res = [];
+  const base = p.questions, n = base.length, seuil = p.seuil || 8; let liste = base, k = 0, score = 0, suiteOK = 0, revanche = false; const res = [], res2 = [];
+  const aReprendre = () => p.sansRevanche ? [] : base.filter((q, i) => res[i] === false && q.mot);
   function poser() {
-    const q = p.questions[k];
-    const ordre = q.choix ? melange(q.choix.map((t, i) => ({ t, bon: i === 0 }))) : null;
-    const court = ordre && ordre.every(o => o.t.length < 30);
-    ecran(`<div class="barre" style="--jc:var(--${p.c})"><span class="ou">${esc(p.titre)}</span>
+    const q = liste[k], r = revanche ? res2 : res;
+    const ordre = q.choix ? melange(q.choix.map((x, i) => ({ t: x, bon: i === 0 }))) : null;
+    ecran(`<div class="barre" style="--jc:var(--${p.c})"><span class="ou">${esc(revanche ? "La revanche : les mots manqués" : p.titre)}</span>
       <button class="btn discret" id="b-quitter">${p.lblRetour}</button></div>
-      <div class="pastilles" style="--jc:var(--${p.c})">${p.questions.map((_, i) => `<i class="${i < k ? (res[i] ? "ok" : "non") : (i === k ? "ici" : "")}"></i>`).join("")}</div>
-      <article class="bloc question ${q.img.slice(0, 2) === "e:" ? "" : "ph"}" style="--jc:var(--${p.c})">${img(q.img, "photo", "Photo de la famille")}
-      <div class="texte"><p class="qn"><span>Question ${k + 1} sur ${n}</span>${suiteOK >= 3 ? `<span class="feu">🔥 ${suiteOK} de suite</span>` : ""}</p>
+      <div class="pastilles" style="--jc:var(--${p.c})">${liste.map((_, i) => `<i class="${i < k ? (r[i] ? "ok" : "non") : (i === k ? "ici" : "")}"></i>`).join("")}</div>
+      <article class="bloc question ${q.img.slice(0, 2) === "e:" ? "" : "ph"}" style="--jc:var(--${p.c})">${img(q.img, "photo", "")}
+      <div class="texte"><p class="qn"><span>${revanche ? "Revanche" : "Question"} ${k + 1} sur ${liste.length}</span>${!revanche && suiteOK >= 3 ? `<span class="feu">🔥 ${suiteOK} de suite</span>` : ""}</p>
       ${q.html}
-      ${ordre ? `<div class="choix ${court ? "court" : ""}">${ordre.map((o, i) => `<button data-i="${i}"><span class="l">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>`
+      ${ordre ? `<div class="choix">${ordre.map((o, i) => `<button data-i="${i}"><span class="l">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>`
               : `<form class="saisie" id="f-saisie" autocomplete="off"><input id="champ" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="btn plein">Valider</button></form>`}
       <div id="retour"></div></div></article>`);
     $("b-quitter").onclick = p.retour;
@@ -1880,74 +2010,78 @@ function jouer(p) {
       const ch = $("champ"); ch.focus();
       $("f-saisie").onsubmit = e => {
         e.preventDefault(); const v = norm(ch.value); if (!v) return;
-        const attendu = norm(q.saisie); ch.disabled = true; e.target.querySelector("button").disabled = true;
-        if (v === attendu) repondre(true, "");
-        else if (sansAccent(v) === sansAccent(attendu)) repondre(true, `Presque parfait : attention aux accents, on écrit <b>${esc(q.saisie)}</b>.`);
+        const attendus = [q.saisie].concat(q.alt ? [q.alt] : []).map(norm); ch.disabled = true; e.target.querySelector("button").disabled = true;
+        if (attendus.indexOf(v) >= 0) repondre(true, "");
+        else if (attendus.map(sansAccent).indexOf(sansAccent(v)) >= 0) repondre(true, `Presque parfait : attention aux accents, on écrit <b>${esc(q.saisie)}</b>.`);
         else repondre(false, `Tu as écrit « ${esc(ch.value.trim())} ». On écrit : <b>${esc(q.saisie)}</b>`);
       };
     }
     function repondre(bon, msg) {
-      res[k] = bon; if (bon) { score++; suiteOK++; } else suiteOK = 0;
-      son(bon ? "ok" : "non"); if (bon && suiteOK > 0 && suiteOK % 5 === 0) fete(40);
-      if (q.mot) { noter(q.mot, bon); sauver(); }
-      const bravo = suiteOK >= 5 ? "Quelle série !" : suiteOK >= 3 ? "Encore juste !" : "Bravo !";
+      r[k] = bon; if (!revanche) { if (bon) { score++; suiteOK++; } else suiteOK = 0; }
+      son(bon ? "ok" : "non"); if (!revanche && bon && suiteOK % 5 === 0) fete(40);
+      if (q.mot) noter(q.mot, bon);
+      const dernier = k + 1 >= liste.length, rev = dernier && !revanche && aReprendre().length;
+      const bravo = revanche ? "Tu l'as retrouvé !" : suiteOK >= 5 ? "Quelle série !" : suiteOK >= 3 ? "Encore juste !" : "Bravo !";
       $("retour").innerHTML = `<p class="verdict ${bon ? "ok" : "non"}">${bon ? bravo : "Pas tout à fait."}</p>
         ${msg ? `<p style="margin:4px 0 0">${msg}</p>` : ""}${q.expl}
-        <div class="suite"><button class="btn plein" id="b-suite">${k + 1 < n ? "Question suivante ▶" : "Voir mon score ▶"}</button></div>`;
+        <div class="suite"><button class="btn plein" id="b-suite">${!dernier ? "Question suivante ▶" : rev ? "Ma revanche sur " + rev + " mot" + (rev > 1 ? "s" : "") + " ▶" : "Voir mon score ▶"}</button></div>`;
       app.querySelectorAll("[data-lire]").forEach(b => b.onclick = () => lire(b.dataset.lire));
-      const bs = $("b-suite"); bs.onclick = () => { k++; if (k < n) poser(); else finir(); };
-      bs.scrollIntoView({ block: "nearest", behavior: "smooth" }); bs.focus({ preventScroll: true });
+      const bs = $("b-suite");
+      bs.onclick = () => {
+        k++; if (k < liste.length) { poser(); return; }
+        const rates = revanche ? [] : aReprendre();
+        if (rates.length) { revanche = true; k = 0; liste = rates.map(x => { const l = PARMOT[x.mot]; return (x.t === "trou" ? null : qTrou(l)) || (x.t === "juste" ? qSens(l) : qJuste(l)); }); poser(); }
+        else finir();
+      };
+      if (!bon && PAUSE_ERREUR) { bs.disabled = true; setTimeout(() => { bs.disabled = false; }, PAUSE_ERREUR); }
+      bs.scrollIntoView({ block: "nearest" }); bs.focus({ preventScroll: true });
     }
   }
   function finir() {
     const avant = etoiles(); p.fin(score); jourJoue(); sauver(); const apres = etoiles(), gagne = apres > avant;
-    const neufs = ARCADE.filter(a => a.seuil > avant && a.seuil <= apres), decors = THEMES.filter(t => t.seuil > avant && t.seuil <= apres);
-    const proch = ARCADE.find(a => apres < a.seuil);
+    const neufs = ARCADE.filter(a => a.seuil > avant && a.seuil <= apres), decors = THEMES.filter(x => x.seuil > avant && x.seuil <= apres);
+    const proch = prochaine(apres), repris = res2.filter(Boolean).length;
+    const msg = p.sansEtoile ? (score === n ? "Sans faute : ces mots-là ne te résistent plus." : score >= n * .7 ? "Bien joué, Sirine : ils rentrent." : "Ces mots reviendront, et chaque passage les ancre un peu plus.")
+      : score >= seuil ? (gagne ? "Nouvelle étoile, bravo Sirine !" : "Excellent, Sirine !")
+      : score === seuil - 1 ? "À un point de l'étoile ! Tu la tiens presque."
+      : score >= n / 2 ? `Pas loin : l'étoile est à ${seuil} sur ${n}. Tu retentes ?` : "Ces mots-là sont coriaces. Un coup d'œil aux définitions, et tu retentes ta chance.";
     ecran(`<div class="bloc fin" style="--jc:var(--${p.c})">
-      ${score >= 8 && !p.sansEtoile ? `<div class="etoile-fin">${SVG_ETOILE}</div>` : ""}
+      ${score >= seuil && !p.sansEtoile ? `<div class="etoile-fin">${SVG_ETOILE}</div>` : ""}
       <div class="gros">${score}/${n}</div>
-      <p style="font-size:19px;margin:8px 0 0">${score >= 8 ? (gagne ? "Nouvelle étoile, bravo Sirine !" : "Excellent, Sirine !") : (score >= 5 ? "C'est bien. Encore un effort pour l'étoile : il faut 8 sur 10." : "Relis les définitions ci-dessous et recommence : tu vas y arriver.")}</p>
+      <p style="font-size:19px;margin:8px 0 0">${msg}</p>
+      ${res2.length ? `<p style="margin:6px 0 0;color:var(--muted)">Revanche : ${repris} mot${repris > 1 ? "s" : ""} retrouvé${repris > 1 ? "s" : ""} sur ${res2.length}.</p>` : ""}
       ${gagne ? `<p class="gain">★ ${apres} étoile${apres > 1 ? "s" : ""}${proch ? ` · encore ${proch.seuil - apres} pour « ${proch.nom} »` : ""}</p>` : ""}
-      ${decors.map(t => `<p class="gain">${t.e} Nouveau décor : ${t.nom} (en bas de l'accueil)</p>`).join("")}
-      <ul class="recap">${p.questions.map((q, i) => {
+      ${decors.map(x => `<p class="gain">${x.e} Nouveau décor : ${x.nom} (dans « Mon carnet »)</p>`).join("")}
+      ${neufs.map(a => `<div class="bloc cadeau" style="--g1:${a.g[0]};--g2:${a.g[1]}"><div class="art">${a.art}</div><div class="corps"><span class="lab">Nouveau jeu débloqué</span><h3>${a.nom}</h3>
+        <p style="margin:0 0 12px;color:var(--muted)">${a.txt}</p><button class="btn plein" data-cadeau="${a.id}">Jouer maintenant ▶</button></div></div>`).join("")}
+      <ul class="recap">${base.map((q, i) => {
         const l = q.mot ? PARMOT[q.mot] : null;
-        return `<li class="${res[i] ? "ok" : "non"}">${res[i] ? "✓" : "✗"} ${l ? `<b>${esc(l.mot)}</b> : ${esc(l.def)}` : esc(q.choix ? q.choix[0] : "")}</li>`;
+        return `<li class="${res[i] ? "ok" : "non"}">${res[i] ? "✓" : "✗"} ${l ? `<b>${esc(l.mot)}</b> : ${esc(l.def)}` : esc(q.recap || (q.choix ? q.choix[0] : ""))}</li>`;
       }).join("")}</ul>
-      <div class="btns" style="justify-content:center">${p.suite && score >= 8 ? `<button class="btn plein" id="b-suiv">${p.suite.lbl}</button>` : ""}
-        <button class="btn ${p.suite && score >= 8 ? "" : "plein"}" id="b-rejouer">Rejouer</button><button class="btn" id="b-acc">${p.lblRetour}</button>${p.retour !== accueil ? `<button class="btn discret" id="b-home">Accueil</button>` : ""}</div></div>`);
-    $("b-rejouer").onclick = p.rejouer; $("b-acc").onclick = p.retour; if ($("b-home")) $("b-home").onclick = accueil;
+      <div class="btns" style="justify-content:center">${p.suite && score >= seuil ? `<button class="btn plein" id="b-suiv">${p.suite.lbl}</button>` : ""}
+        <button class="btn ${p.suite && score >= seuil ? "" : "plein"}" id="b-rejouer">Rejouer</button><button class="btn" id="b-acc">${p.lblRetour}</button>${p.lblRetour.indexOf("Accueil") < 0 ? `<button class="btn discret" id="b-home">Accueil</button>` : ""}</div></div>`);
+    $("b-rejouer").onclick = p.rejouer; $("b-acc").onclick = p.retour; if ($("b-home")) $("b-home").onclick = () => accueil("jouer");
     const bsv = $("b-suiv"); if (bsv) bsv.onclick = p.suite.fn;
-    if (gagne) { son("etoile"); fete(110); } else if (score >= 8) { son("ok"); fete(40); }
-    if (neufs.length) setTimeout(() => cadeau(neufs[0]), 1300);
+    app.querySelectorAll("[data-cadeau]").forEach(b => b.onclick = () => regle(ARCADE.find(a => a.id === b.dataset.cadeau)));
+    if (neufs.length) { son("cadeau"); fete(140); } else if (gagne) { son("etoile"); fete(110); } else if (score >= seuil) { son("ok"); fete(40); }
   }
   poser();
 }
-// Fenêtre « nouveau jeu débloqué ».
-function cadeau(a) {
-  if (document.querySelector(".voile") || !document.querySelector(".fin")) return;
-  son("cadeau"); fete(140);
-  const v = document.createElement("div"); v.className = "voile";
-  v.innerHTML = `<div class="bloc cadeau" style="--g1:${a.g[0]};--g2:${a.g[1]}"><div class="art">${a.art}</div><div class="corps"><span class="lab">Nouveau jeu débloqué</span><h3>${a.nom}</h3>
-    <p style="margin:0 0 16px;color:var(--muted)">${a.txt}</p><div class="btns" style="justify-content:center"><button class="btn plein" id="c-jouer">Jouer maintenant ▶</button><button class="btn" id="c-tard">Plus tard</button></div></div></div>`;
-  document.body.appendChild(v);
-  $("c-jouer").onclick = () => { v.remove(); regle(a); };
-  $("c-tard").onclick = () => v.remove();
-}
-
 // ---------- Dictionnaire ----------
 function dictionnaire(filtre) {
   const tri = LEX.slice().sort((a, b) => a.mot.localeCompare(b.mot, "fr", { sensitivity: "base" }));
-  ecran(`<div class="barre" style="--jc:var(--c2)"><span class="ou">Mon dictionnaire</span><button class="btn discret" id="b-quitter">← Accueil</button></div>
+  ecran(`<div class="barre" style="--jc:var(--c2)"><span class="ou">Mon dictionnaire</span><button class="btn discret" id="b-quitter">← Mon carnet</button></div>
     <div class="filtres"><input id="cherche" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot">
     <button class="btn ${filtre === "tous" ? "plein" : ""}" data-f="tous">Tous</button>
     <button class="btn ${filtre === "appris" ? "plein" : ""}" data-f="appris">Trouvés</button>
     <button class="btn ${filtre === "revoir" ? "plein" : ""}" data-f="revoir">À revoir</button></div>
     <div class="dico">${tri.filter(l => filtre === "tous" || (filtre === "appris" ? st.appris[l.mot] : st.revoir[l.mot])).map(l => `
       <div class="entree-dico" data-m="${esc(sansAccent(l.mot.toLowerCase()))}">${img(l.img, "", "")}
-      <div><b>${esc(l.mot)}</b> <i style="color:var(--muted);font-size:14px">${NATURES[l.nat]}</i>
+      <div><b>${esc(l.mot)}</b> <i style="color:var(--muted);font-size:14px">${NATURES[l.nat]}</i>${voix ? `<button class="ecouter" data-lire="${esc(l.mot + ". " + l.def)}" aria-label="Écouter">🔊</button>` : ""}
       <span class="etat">${st.revoir[l.mot] ? "🔁 à revoir" : (st.appris[l.mot] ? "✓ trouvé" : "")}</span>
       <p>${esc(l.def)}</p><p style="font-style:italic;color:var(--muted)">« ${esc(l.ex)} »</p></div></div>`).join("") || "<p>Aucun mot pour l'instant.</p>"}</div>`);
-  $("b-quitter").onclick = accueil;
+  $("b-quitter").onclick = () => accueil("carnet");
+  app.querySelector(".dico").onclick = e => { const b = e.target.closest ? e.target.closest("[data-lire]") : null; if (b) lire(b.dataset.lire); };
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => dictionnaire(b.dataset.f));
   $("cherche").oninput = e => {
     const v = sansAccent(e.target.value.toLowerCase().trim());
@@ -1957,28 +2091,59 @@ function dictionnaire(filtre) {
 
 // ---------- Salle des jeux : écrans communs ----------
 const NOMS_MED = ["", "de bronze", "d'argent", "d'or"];
-function teteArc(a) { return `<div class="barre arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><span class="ou">${a.nom}</span><button class="btn discret" id="b-quitter">← Accueil</button></div>`; }
+function teteArc(a) { return `<div class="barre arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><span class="ou">${a.nom}</span><button class="btn discret" id="b-quitter">← Quitter</button></div>`; }
 function regle(a) {
-  const r = st.rec[a.id];
+  duel = null; const r = st.rec[a.id];
   ecran(`${teteArc(a)}<div class="bloc regle arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><div class="art">${a.art}</div><h3>${a.nom}</h3>
     <ul>${a.regles.map(x => `<li>${x}</li>`).join("")}</ul>
     <div class="paliers"><span><i class="med b">★</i> bronze : ${a.med[0]}</span><span><i class="med a">★</i> argent : ${a.med[1]}</span><span><i class="med o">★</i> or : ${a.med[2]}</span>${r !== undefined ? `<span>Ton record : <b style="color:var(--ink)">${r}</b></span>` : ""}</div>
-    <button class="btn plein" id="b-go" style="font-size:20px;padding:12px 34px">C'est parti ▶</button></div>`);
-  $("b-quitter").onclick = accueil; $("b-go").onclick = () => { son("pop"); a.jouer(a); };
+    <div class="btns" style="justify-content:center"><button class="btn plein" id="b-go" style="font-size:20px;padding:12px 34px">C'est parti ▶</button><button class="btn" id="b-duel">⚔️ Duel à deux</button></div></div>`);
+  $("b-quitter").onclick = () => accueil("salle"); $("b-go").onclick = () => { son("pop"); a.jouer(a); };
+  $("b-duel").onclick = () => { son("clic"); choixDuel(a); };
 }
-// Fin d'une partie de la salle : score, record, médaille, et ce qu'il faut retenir.
+// Duel à deux sur le même appareil : chacun joue une partie, le meilleur score gagne. Rien n'est enregistré dans les records.
+function choixDuel(a) {
+  ecran(`${teteArc(a)}<div class="bloc regle arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><h3>Duel à deux</h3>
+    <p style="max-width:46ch;margin:0 auto 14px">Chacun joue une partie de « ${a.nom} » sur cet appareil, l'un après l'autre. Le meilleur score gagne. Qui affronte Sirine ?</p>
+    <div class="btns" style="justify-content:center">${["Papa", "Maman", "Adam", "Mariya", "Une amie"].map(x => `<button class="btn" data-adv="${x}">${x}</button>`).join("")}</div></div>`);
+  $("b-quitter").onclick = () => accueil("salle");
+  app.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { duel = { a, noms: ["Sirine", b.dataset.adv], scores: [] }; tourDuel(); });
+}
+function tourDuel() {
+  const d = duel, a = d.a, i = d.scores.length;
+  ecran(`${teteArc(a)}<div class="bloc regle arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><span class="cat">Duel · manche ${i + 1} sur 2</span><h3 style="margin-top:10px">À toi, ${esc(d.noms[i])} !</h3>
+    <p style="margin:0 0 16px">${i ? `${esc(d.noms[0])} a fait <b>${d.scores[0]}</b>. À battre !` : `${esc(d.noms[1])} jouera juste après.`}</p>
+    <button class="btn plein" id="b-go" style="font-size:20px;padding:12px 34px">C'est parti ▶</button></div>`);
+  duel = d;   // ecran() ne touche pas au duel, mais accueil() l'annule : on le garde explicitement
+  $("b-quitter").onclick = () => accueil("salle"); $("b-go").onclick = () => { son("pop"); a.jouer(a); };
+}
 function finArcade(a, score, lignes, titreLignes) {
-  const av = st.rec[a.id], m0 = medaille(a); const record = av === undefined || score > av;
-  if (record) st.rec[a.id] = score; jourJoue(); sauver(); const m1 = medaille(a);
+  if (duel && duel.a === a) {
+    duel.scores.push(score); jourJoue(); sauver();
+    if (duel.scores.length < 2) { tourDuel(); return; }
+    const d = duel, s = d.scores, g = s[0] === s[1] ? -1 : (s[0] > s[1] ? 0 : 1); duel = null;
+    ecran(`${teteArc(a)}<div class="bloc fin arc" style="--g1:${a.g[0]};--g2:${a.g[1]}"><span class="cat">Résultat du duel</span>
+      <div class="duel-vs">${[0, 1].map(i => `<div class="${g === i ? "gagne" : ""}">${g === i ? "👑 " : ""}${esc(d.noms[i])}<b>${s[i]}</b></div>`).join("<span class='ft' style='font-size:22px'>contre</span>")}</div>
+      <p style="font-size:20px;margin:0 0 14px">${g < 0 ? "Égalité parfaite ! Il faut une revanche." : g === 0 ? "Victoire de Sirine, bravo !" : `Victoire de ${esc(d.noms[1])}. Sirine, tu prends ta revanche ?`}</p>
+      <div class="btns" style="justify-content:center"><button class="btn plein" id="b-rejouer">La revanche ▶</button><button class="btn" id="b-acc">Salle des jeux</button></div></div>`);
+    $("b-quitter").onclick = () => accueil("salle"); $("b-acc").onclick = () => accueil("salle");
+    $("b-rejouer").onclick = () => { duel = { a, noms: d.noms, scores: [] }; tourDuel(); };
+    son(g === 1 ? "perdu" : "etoile"); if (g !== 1) fete(110); return;
+  }
+  const av = st.rec[a.id], m0 = medaille(a), e0 = etoiles(); const record = av === undefined || score > av;
+  if (record) st.rec[a.id] = score; jourJoue(); sauver(); const m1 = medaille(a), e1 = etoiles();
+  const neufs = ARCADE.filter(x => x.seuil > e0 && x.seuil <= e1);
   ecran(`${teteArc(a)}<div class="bloc fin arc" style="--g1:${a.g[0]};--g2:${a.g[1]}">
     <div class="gros">${score}</div><p style="margin:4px 0 0;color:var(--muted)">${a.unite}</p>
     <p style="font-size:19px;margin:10px 0 0">${record && av !== undefined ? "Nouveau record, bravo Sirine !" : score >= a.med[0] ? "Bien joué, Sirine !" : "Encore une partie pour décrocher le bronze ?"}</p>
     ${m1 > m0 ? `<p class="gain"><i class="med ${"bao"[m1 - 1]}">★</i> Médaille ${NOMS_MED[m1]} !</p>` : ""}
+    ${e1 > e0 ? `<p class="gain">★ Trois médailles de plus : une étoile gagnée (${e1}) !</p>` : ""}
+    ${neufs.map(x => `<p class="gain">🎮 Nouveau jeu débloqué : ${x.nom}</p>`).join("")}
     <div class="paliers" style="margin-top:12px"><span><i class="med b">★</i> ${a.med[0]}</span><span><i class="med a">★</i> ${a.med[1]}</span><span><i class="med o">★</i> ${a.med[2]}</span><span>Record : <b style="color:var(--ink)">${st.rec[a.id]}</b></span></div>
     ${lignes && lignes.length ? `<p style="margin:14px 0 0;font:600 17px var(--ft)">${titreLignes || "À retenir"}</p><ul class="recap">${lignes.join("")}</ul>` : ""}
-    <div class="btns" style="justify-content:center;margin-top:14px"><button class="btn plein" id="b-rejouer">Rejouer</button><button class="btn" id="b-acc">Accueil</button></div></div>`);
-  $("b-quitter").onclick = accueil; $("b-acc").onclick = accueil; $("b-rejouer").onclick = () => a.jouer(a);
-  if (m1 > m0) { son("etoile"); fete(120); } else if (record && score > 0) { son("ok"); fete(50); } else son("perdu");
+    <div class="btns" style="justify-content:center;margin-top:14px"><button class="btn plein" id="b-rejouer">Rejouer</button><button class="btn" id="b-acc">Salle des jeux</button></div></div>`);
+  $("b-quitter").onclick = () => accueil("salle"); $("b-acc").onclick = () => accueil("salle"); $("b-rejouer").onclick = () => a.jouer(a);
+  if (m1 > m0 || e1 > e0) { son("etoile"); fete(120); } else if (record && score > 0) { son("ok"); fete(50); } else son("perdu");
 }
 function ligneMot(mot, ok) { const l = PARMOT[mot]; return l ? `<li class="${ok ? "ok" : "non"}">${ok ? "✓" : "✗"} <b>${esc(l.mot)}</b> : ${esc(l.def)}</li>` : ""; }
 // Lettres d'un mot pour les jeux de grille : majuscules sans accent.
@@ -1993,7 +2158,7 @@ function clavier(surTouche, avecEntree) {
   const h = `<div class="clavier" id="clavier">${rangs.map((r, i) => `<div>${i === 2 && avecEntree ? `<button class="large" data-k="⏎">Valider</button>` : ""}${[...r].map(c => `<button data-k="${c}">${c}</button>`).join("")}${i === 2 ? `<button class="large" data-k="⌫">⌫</button>` : ""}</div>`).join("")}</div>`;
   const brancher = () => {
     $("clavier").querySelectorAll("button").forEach(b => b.onclick = () => surTouche(b.dataset.k));
-    const kd = e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key; if (k === "Backspace") { e.preventDefault(); surTouche("⌫"); } else if (k === "Enter") { e.preventDefault(); surTouche("⏎"); } else if (/^[a-zA-Zàâäçéèêëîïôöûùü]$/.test(k)) surTouche(brut(k)); };
+    const kd = e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key; if (k === "Backspace") { e.preventDefault(); surTouche("⌫"); } else if (k === "Enter") { e.preventDefault(); surTouche("⏎"); } else if (k.length === 1 && /^[A-Z]$/.test(brut(k))) surTouche(brut(k)); };
     document.addEventListener("keydown", kd); menage.push(() => document.removeEventListener("keydown", kd));
   };
   return { h, brancher };
@@ -2014,7 +2179,7 @@ function jeuMeteores(a) {
   ecran(`${teteArc(a)}<div class="hud"><span class="chip">Score <b id="h-s">0</b></span><span class="chip">Niveau <b id="h-n">1</b></span><span class="chip">Combo <b id="h-c">×1</b></span><span class="vies" id="h-v"></span></div>
     <div class="ciel" id="ciel"><div class="sol"></div><div class="def" id="def"></div></div>`);
   const g = garde(); menage.push(() => cancelAnimationFrame(raf));
-  $("b-quitter").onclick = accueil;
+  $("b-quitter").onclick = () => accueil("salle");
   const ciel = $("ciel");
   const niveau = () => 1 + Math.floor(Math.max(0, vague - 1) / 4);
   function maj() { $("h-s").textContent = score; $("h-n").textContent = niveau(); $("h-c").textContent = "×" + Math.min(combo + 1, 5); $("h-v").textContent = "❤".repeat(vies) + "♡".repeat(3 - vies); }
@@ -2034,7 +2199,7 @@ function jeuMeteores(a) {
       const w = el.offsetWidth, jeu = Math.max(0, col - w);
       const o = { el, mot: m, bon: m === cible.mot, x: Math.max(3, Math.min(W - w - 3, col * i + jeu / 2 + (Math.random() - .5) * jeu * .7)), y: -100 - rangY[i] * 44, v, h: el.offsetHeight, mort: false };
       el.style.transform = `translate3d(${o.x}px,${o.y}px,0)`;
-      el.onclick = () => toucher(o); mets.push(o);
+      el.addEventListener("pointerdown", e => { e.preventDefault(); toucher(o); }); mets.push(o);
     });
     pause = false; maj();
   }
@@ -2066,25 +2231,25 @@ function jeuMeteores(a) {
   }
   maj(); nouvelleVague(); raf = requestAnimationFrame(tour);
 }
-ARCADE.push({ id: "meteores", nom: "Pluie de météores", seuil: 1, g: ["#3b1d8f", "#e0457b"], unite: "points", med: [150, 400, 800], jouer: jeuMeteores,
+ARCADE.push({ id: "meteores", nom: "Pluie de météores", seuil: 1, g: ["#3b1d8f", "#e0457b"], unite: "points", med: [120, 320, 600], jouer: jeuMeteores,
   txt: "Les mots tombent du ciel : touche celui qui correspond à la définition avant qu'il s'écrase.",
   regles: ["☄️ Une définition s'affiche en bas. Plusieurs mots tombent : touche le bon.", "🔥 Chaque bonne réponse de suite augmente le combo, jusqu'à ×5.", "❤ Trois vies : une erreur ou un mot qui s'écrase en coûte une. La pluie accélère tous les quatre mots."],
   art: `<svg ${AV}>${semis([[20, 20], [60, 44], [150, 16, 1.6], [180, 60], [110, 30], [30, 80]])}<path d="M-20 140 Q100 74 220 140Z" fill="#5ad1c0"/><g><polygon points="46,6 58,10 104,56 94,64" fill="#fff" opacity=".3"/><circle cx="100" cy="62" r="12" fill="#ffd27a" stroke="#fff" stroke-width="2"/></g><g><polygon points="122,0 130,2 160,34 153,40" fill="#fff" opacity=".3"/><circle cx="158" cy="38" r="8" fill="#ff9a5a" stroke="#fff" stroke-width="1.5"/></g><g><polygon points="6,34 14,36 44,68 37,74" fill="#fff" opacity=".3"/><circle cx="42" cy="72" r="8" fill="#ff7ab8" stroke="#fff" stroke-width="1.5"/></g></svg>` });
 
 // ===== 2. Lettres en désordre =====
 function jeuLettres(a) {
-  const DUREE = 75; let temps = DUREE, score = 0, nb = 0, cur = null, sol = [], tu = [], ca = [], fixe = [], bloque = false;
-  const faits = [], vus = new Set(), pool = motsGrille(4, 10);
+  const DUREE = 75; let temps = DUREE, score = 0, nb = 0, cur = null, sol = [], tu = [], ca = [], fixe = [], bloque = false, aide = false, fini = false;
+  const faits = [], passes = [], vus = new Set(), pool = motsGrille(4, 10);
   ecran(`${teteArc(a)}<div class="hud"><span class="chip">Score <b id="h-s">0</b></span><span class="chip">Mots <b id="h-n">0</b></span><span class="temps" id="h-t"><i></i></span></div>
     <div class="bloc zone-def"><div class="vis" id="l-vis"></div><p id="l-def"></p><div class="cases" id="l-cases"></div><div class="tuiles" id="l-tuiles"></div>
     <div class="btns" style="justify-content:center"><button class="btn" id="l-ind">💡 Une lettre (−4 s)</button><button class="btn discret" id="l-pas">Passer (−6 s)</button></div></div>`);
-  const g = garde(); $("b-quitter").onclick = accueil;
+  const g = garde(); $("b-quitter").onclick = () => accueil("salle");
   function nouveau() {
     const max = Math.min(10, 5 + Math.floor(nb / 2));
     let c = pool.filter(l => !vus.has(l.mot) && l.mot.length <= max); if (!c.length) { vus.clear(); c = pool; }
     cur = tirer(c, 1)[0]; vus.add(cur.mot); sol = [...cur.mot.toUpperCase()];
     let m; do { m = melange(sol); } while (m.join("") === sol.join("") && sol.length > 1);
-    tu = m.map(ch => ({ ch, prise: false })); ca = sol.map(() => null); fixe = sol.map(() => false); bloque = false;
+    tu = m.map(ch => ({ ch, prise: false })); ca = sol.map(() => null); fixe = sol.map(() => false); bloque = false; aide = false;
     $("l-vis").innerHTML = img(cur.img, "", ""); $("l-def").textContent = cur.def; dessiner();
   }
   function dessiner() {
@@ -2100,7 +2265,7 @@ function jeuLettres(a) {
   }
   function verifier() {
     if (ca.map(t => tu[t].ch).join("") === sol.join("")) {
-      bloque = true; score += sol.length; nb++; temps = Math.min(DUREE + 15, temps + 5); faits.push(cur.mot); noter(cur.mot, true); son("ok");
+      bloque = true; score += sol.length; nb++; temps = Math.min(DUREE + 15, temps + 5); faits.push(cur.mot); noter(cur.mot, true, aide); son("ok");
       $("l-cases").querySelectorAll("button").forEach(b => b.classList.add("fixe")); $("h-s").textContent = score; $("h-n").textContent = nb;
       g.apres(650, nouveau);
     } else {
@@ -2108,22 +2273,31 @@ function jeuLettres(a) {
       g.apres(480, () => { $("l-cases").classList.remove("secoue"); ca.forEach((t, i) => { if (!fixe[i] && t !== null) { tu[t].prise = false; ca[i] = null; } }); bloque = false; dessiner(); });
     }
   }
+  function terminer() {
+    if (fini) return; fini = true; clearInterval(iv);
+    finArcade(a, score, passes.map(m => ligneMot(m, false)).concat(faits.map(m => ligneMot(m, true))), "Les mots de la partie");
+  }
   $("l-ind").onclick = () => {
     if (bloque) return;
-    ca.forEach((t, i) => { if (!fixe[i] && t !== null) { tu[t].prise = false; ca[i] = null; } });
-    const j = fixe.indexOf(false); if (j < 0) return;
-    const t = tu.findIndex(x => !x.prise && x.ch === sol[j]); ca[j] = t; tu[t].prise = true; fixe[j] = true; temps -= 4; son("pop"); dessiner();
+    ca.forEach((x, i) => { if (!fixe[i] && x !== null && tu[x].ch !== sol[i]) { tu[x].prise = false; ca[i] = null; } });   // on ne reprend que les lettres mal placées
+    const j = ca.indexOf(null); if (j < 0) return;
+    const x = tu.findIndex(y => !y.prise && y.ch === sol[j]); if (x < 0) return;
+    ca[j] = x; tu[x].prise = true; fixe[j] = true; aide = true; temps -= 4; son("pop"); dessiner();
     if (ca.indexOf(null) < 0) verifier();
   };
-  $("l-pas").onclick = () => { if (bloque) return; temps -= 6; noter(cur.mot, false); toast(`C'était <b>${esc(cur.mot)}</b>.`); nouveau(); };
+  $("l-pas").onclick = () => {
+    if (bloque) return; temps -= 6; passes.push(cur.mot); noter(cur.mot, false);
+    if (temps <= 0) { terminer(); return; }
+    toast(`C'était <b>${esc(cur.mot)}</b>.`); nouveau();
+  };
   const iv = setInterval(() => {
     temps -= .1; const b = $("h-t"); b.firstChild.style.width = Math.max(0, Math.min(100, 100 * temps / DUREE)) + "%"; b.classList.toggle("peu", temps < 12);
-    if (temps <= 0) { clearInterval(iv); noter(cur.mot, false); finArcade(a, score, [ligneMot(cur.mot, false), ...faits.map(m => ligneMot(m, true))], "Les mots de la partie"); }
+    if (temps <= 0) { if (passes.indexOf(cur.mot) < 0) { passes.push(cur.mot); noter(cur.mot, false); } terminer(); }
   }, 100);
   menage.push(() => clearInterval(iv));
   nouveau();
 }
-ARCADE.push({ id: "lettres", nom: "Lettres en désordre", seuil: 3, g: ["#f59e0b", "#ef4444"], unite: "points (une lettre = un point)", med: [30, 60, 100], jouer: jeuLettres,
+ARCADE.push({ id: "lettres", nom: "Lettres en désordre", seuil: 2, g: ["#f59e0b", "#ef4444"], unite: "points (une lettre = un point)", med: [30, 60, 100], jouer: jeuLettres,
   txt: "Remets les lettres dans l'ordre pour écrire le mot de la définition, avant la fin du temps.",
   regles: ["🧩 Lis la définition, puis touche les lettres dans l'ordre pour écrire le mot. Touche une case pour reprendre une lettre.", "⏱️ 75 secondes au départ, 5 de plus à chaque mot trouvé. Les mots s'allongent peu à peu.", "💡 Une lettre d'aide coûte 4 secondes, passer le mot en coûte 6."],
   art: `<svg ${AV}>${tuileS(22, 44, 34, "M", "#fff7d6", "#b45309", -12)}${tuileS(62, 30, 34, "O", "#fff", "#b91c1c", 8)}${tuileS(102, 46, 34, "T", "#fff7d6", "#b45309", -6)}${tuileS(142, 32, 34, "S", "#fff", "#b91c1c", 12)}<path d="M30 96 q70 16 140 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".8"/></svg>` });
@@ -2146,7 +2320,7 @@ function jeuPaires(a) {
     ecran(`${teteArc(a)}<div class="hud"><span class="chip">Score <b id="h-s">${score}</b></span><span class="chip">Erreurs permises <b id="h-e">${max}</b></span></div>
       <p class="aide" style="text-align:center;max-width:none">${titre}</p>
       <div class="memo ${cartes.length > 16 ? "g5" : ""}">${cartes.map((c, i) => `<button class="cm" data-i="${i}" aria-label="Carte"><span class="in"><span class="dos">✦</span><span class="face">${esc(c.txt)}${type === "mix" ? `<br><small style="color:var(--muted)">${paires[c.k].t === "syn" ? "=" : "≠"}</small>` : ""}</span></span></button>`).join("")}</div>`);
-    const g = garde(); $("b-quitter").onclick = accueil;
+    const g = garde(); $("b-quitter").onclick = () => accueil("salle");
     const els = Array.from(app.querySelectorAll(".cm"));
     els.forEach((el, i) => el.onclick = () => {
       if (bloque || el.classList.contains("vue") || el.classList.contains("ok")) return;
@@ -2175,8 +2349,8 @@ ARCADE.push({ id: "paires", nom: "Les paires", seuil: 5, g: ["#7c3aed", "#ec4899
 
 // ===== 4. Mots mêlés =====
 function jeuMeles(a) {
-  const N = 10, NB = 7, DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1]], REMPL = "EEEEEEEAAAAAIIIISSSSNNNNRRRRTTTTOOOLLLUUUDDCCMMPPGBVHFQ";
-  const pool = motsGrille(4, 9); let G, mots;
+  const petit = largeur() < 480, N = petit ? 8 : 10, NB = petit ? 5 : 7, DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1]], REMPL = "EEEEEEEAAAAAIIIISSSSNNNNRRRRTTTTOOOLLLUUUDDCCMMPPGBVHFQ";
+  const pool = motsGrille(4, petit ? 7 : 9); let G, mots;
   for (let essai = 0; essai < 60; essai++) {
     G = Array(N * N).fill(""); mots = [];
     const cand = tirer(pool, 16).sort((x, y) => y.mot.length - x.mot.length);
@@ -2195,13 +2369,13 @@ function jeuMeles(a) {
   }
   for (let i = 0; i < N * N; i++) if (!G[i]) G[i] = REMPL[Math.floor(Math.random() * REMPL.length)];
   mots = melange(mots);
-  let indices = 0, sec = 0, trouves = 0, debut = null, ancre = null;
-  const k = Math.floor(Math.min(44, (Math.min(largeur(), 540) - 24 - 3 * (N - 1)) / N));
+  let indices = 0, sec = 0, trouves = 0, debut = null, ancre = null, dernier = null, doigt = null, fini = false;
+  const taille = () => Math.floor(Math.min(46, (Math.min(largeur(), 540) - 24 - 3 * (N - 1)) / N)); const k = taille();
   ecran(`${teteArc(a)}<div class="hud"><span class="chip">Trouvés <b id="h-n">0</b>/${mots.length}</span><span class="chip">⏱️ <b id="h-t">0:00</b></span><button class="btn discret" id="m-fin" style="margin-left:auto">J'abandonne</button></div>
     <div class="mm"><div class="bloc gm" id="gm" style="--k:${k}px;grid-template-columns:repeat(${N},${k}px)">${G.map((ch, i) => `<b data-i="${i}">${ch}</b>`).join("")}</div>
     <ul class="indices" id="m-ind">${mots.map((m, i) => `<li data-w="${i}"><span class="n">${m.w.length}</span><span>${esc(m.l.def)} <b class="mot"></b></span><button data-ind="${i}" aria-label="Voir le mot">💡</button></li>`).join("")}</ul></div>
-    <p class="aide" style="margin-top:12px">Glisse le doigt d'une extrémité du mot à l'autre, ou touche la première lettre puis la dernière. Les mots se lisent de gauche à droite, de haut en bas ou en diagonale. Le chiffre indique le nombre de lettres ; 💡 montre le mot (−8 points).</p>`);
-  const g = garde(); $("b-quitter").onclick = accueil;
+    <p class="aide" style="margin-top:12px">Touche la première lettre du mot, puis la dernière (ou glisse de l'une à l'autre). Les mots se lisent de gauche à droite, de haut en bas ou en diagonale. Le chiffre indique le nombre de lettres ; 💡 montre le mot (−8 points).</p>`);
+  const g = garde(); $("b-quitter").onclick = () => accueil("salle");
   const gm = $("gm"), cs = Array.from(gm.children);
   const iv = setInterval(() => { sec++; $("h-t").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }, 1000); menage.push(() => clearInterval(iv));
   function ligne(x, y) {
@@ -2216,28 +2390,34 @@ function jeuMeles(a) {
     montrer(null); if (!m) { son("non"); return; }
     m.fait = true; const no = mots.indexOf(m); m.cells.forEach(i => { cs[i].className = "t" + (no % 8); }); trouves++; son("ok"); noter(m.l.mot, !m.vu);
     const li = $("m-ind").children[no]; li.classList.add("fait"); li.querySelector(".mot").textContent = "→ " + m.l.mot; $("h-n").textContent = trouves;
-    if (trouves === mots.length) { clearInterval(iv); g.apres(700, () => terminer(true)); }
+    if (trouves === mots.length) { fini = true; clearInterval(iv); $("m-fin").disabled = true; g.apres(700, () => terminer(true)); }
   }
-  gm.addEventListener("pointerdown", e => { const i = sous(e); if (i === null) return; e.preventDefault(); debut = i; montrer([i]); });
-  gm.addEventListener("pointermove", e => { if (debut === null) return; const i = sous(e); if (i === null) return; montrer(ligne(debut, i) || [debut]); });
+  gm.addEventListener("pointerdown", e => { if (doigt !== null) return; const i = sous(e); if (i === null) return; doigt = e.pointerId; debut = dernier = i; montrer([i]); });
+  gm.addEventListener("pointermove", e => { if (debut === null || e.pointerId !== doigt) return; const i = sous(e); if (i === null) return; dernier = i; montrer(ligne(debut, i) || [debut]); });
   const lever = e => {
-    if (debut === null) return; const i = sous(e), d = debut; debut = null;
+    if (debut === null || e.pointerId !== doigt) return; let i = sous(e); const d = debut; debut = null; doigt = null;
+    if (i === null && dernier !== d) i = dernier;   // le doigt a quitté la grille : on garde la dernière case survolée
     if (i === null) { montrer(ancre !== null ? [ancre] : null); return; }
     if (i !== d) { ancre = null; essayer(d, i); return; }
     if (ancre !== null && ancre !== i) { const x = ancre; ancre = null; essayer(x, i); } else { ancre = i; montrer([i]); }
   };
-  document.addEventListener("pointerup", lever); menage.push(() => document.removeEventListener("pointerup", lever));
+  const annule = () => { if (debut === null) return; debut = null; doigt = null; montrer(ancre !== null ? [ancre] : null); };
+  const retaille = () => { gm.style.setProperty("--k", taille() + "px"); gm.style.gridTemplateColumns = `repeat(${N},${taille()}px)`; };
+  window.addEventListener("resize", retaille); menage.push(() => window.removeEventListener("resize", retaille));   // la page défile : la sélection en cours s'efface
+  document.addEventListener("pointerup", lever); document.addEventListener("pointercancel", annule);
+  menage.push(() => { document.removeEventListener("pointerup", lever); document.removeEventListener("pointercancel", annule); });
   $("m-ind").querySelectorAll("[data-ind]").forEach(b => b.onclick = () => { const m = mots[+b.dataset.ind]; if (m.fait || m.vu) return; m.vu = true; indices++; b.parentNode.querySelector(".mot").textContent = "→ " + m.l.mot; b.remove(); son("pop"); });
   function terminer(tout) {
+    if (!tout && fini) return;
     const score = Math.max(0, trouves * 10 + (tout ? Math.round(Math.max(0, 240 - sec) / 2) : 0) - indices * 8);
     mots.forEach(m => { if (!m.fait) noter(m.l.mot, false); });
     finArcade(a, score, mots.map(m => ligneMot(m.l.mot, m.fait)), "Les mots de la grille");
   }
   $("m-fin").onclick = () => terminer(false);
 }
-ARCADE.push({ id: "meles", nom: "Mots mêlés", seuil: 8, g: ["#0ea5e9", "#22c55e"], unite: "points", med: [70, 110, 150], jouer: jeuMeles,
-  txt: "Sept mots cachés dans la grille. Pas de liste : seulement leurs définitions.",
-  regles: ["🔎 Sept mots sont cachés dans la grille : à l'horizontale, à la verticale ou en diagonale.", "📖 Tu n'as pas la liste des mots, seulement leurs définitions et leur nombre de lettres.", "⏱️ Plus tu vas vite, plus le bonus de temps est grand. Voir un mot avec 💡 coûte 8 points."],
+ARCADE.push({ id: "meles", nom: "Mots mêlés", seuil: 8, g: ["#0ea5e9", "#22c55e"], unite: "points", med: [50, 90, 125], jouer: jeuMeles,
+  txt: "Des mots cachés dans la grille. Pas de liste : seulement leurs définitions.",
+  regles: ["🔎 Sept mots sont cachés dans la grille (cinq sur téléphone) : à l'horizontale, à la verticale ou en diagonale.", "📖 Tu n'as pas la liste des mots, seulement leurs définitions et leur nombre de lettres.", "⏱️ Plus tu vas vite, plus le bonus de temps est grand. Voir un mot avec 💡 coûte 8 points."],
   art: `<svg ${AV}><rect x="38" y="52" width="124" height="24" rx="12" fill="#fff" opacity=".9"/>${["SAVOIR", "ÉTOILE", "NOMADE"].map((w, r) => [...w].map((ch, c) => `<text x="${50 + c * 20}" y="${44 + r * 26}" font-size="17" ${FT} fill="${r === 1 ? "#0369a1" : "#fff"}" opacity="${r === 1 ? 1 : .75}">${ch}</text>`).join("")).join("")}</svg>` });
 
 // ===== 5. La frise du temps =====
@@ -2245,12 +2425,12 @@ function jeuFrise(a) {
   let vies = 3, score = 0, pioche = melange(FRISE), ligne = [pioche.pop()], cur = pioche.pop(), bloque = false; const rates = [];
   function dessiner(neuf, rate) {
     ecran(`${teteArc(a)}<div class="hud"><span class="chip">Cartes placées <b>${score}</b></span><span class="vies">${"❤".repeat(vies) + "♡".repeat(3 - vies)}</span></div>
-      <div class="bloc carte-ev"><small>Où placer cet événement ?</small><b>${esc(cur[2])}</b></div>
+      <div class="bloc carte-ev">${vies <= 0 ? `<b>Plus de vie : la frise s'arrête là.</b>` : `<small>Où placer cet événement ?</small><b>${esc(cur[2])}</b>`}</div>
       <p class="aide" style="text-align:center;max-width:none;margin:12px 0 0">Le plus ancien est en haut, le plus récent en bas.</p>
-      <div class="frise">${ligne.map((e, i) => `<button class="fente" data-f="${i}">${i === 0 ? "▲ Avant" : "◆ Entre les deux"}</button>
+      <div class="frise">${ligne.map((e, i) => `${vies <= 0 ? "" : `<button class="fente" data-f="${i}">${i === 0 ? "▲ Avant" : "◆ Entre les deux"}</button>`}
         <div class="ev ${e === neuf ? "neuf" + (rate ? " rate" : "") : ""}"><span class="d">${e === neuf ? (rate ? "✗ " : "✓ ") : ""}${esc(e[1])}</span><span class="e">${esc(e[2])}</span>${e === neuf ? `<small>${esc(e[3])}</small>` : ""}</div>`).join("")}
-        <button class="fente" data-f="${ligne.length}">▼ Après</button></div>`);
-    $("b-quitter").onclick = accueil;
+        ${vies <= 0 ? "" : `<button class="fente" data-f="${ligne.length}">▼ Après</button>`}</div>`);
+    $("b-quitter").onclick = () => accueil("salle");
     app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => placer(+b.dataset.f));
     if (neuf) { const el = app.querySelector(".ev.neuf"); if (el) el.scrollIntoView({ block: "center" }); }
   }
@@ -2260,10 +2440,12 @@ function jeuFrise(a) {
     let pos = ligne.findIndex(e => e[0] > cur[0]); if (pos < 0) pos = ligne.length;
     const pose = cur; ligne.splice(pos, 0, pose);
     if (bon) { score++; son("ok"); } else { vies--; rates.push(pose); son("non"); }
-    if (!pioche.length) pioche = melange(FRISE.filter(e => ligne.indexOf(e) < 0));
-    cur = pioche.pop(); dessiner(pose, !bon);
+    if (pioche.length < 12) pioche = melange(FRISE.filter(e => ligne.indexOf(e) < 0));
+    // la carte suivante n'est jamais à moins de cinq ans d'une carte déjà posée : l'ordre reste jouable à onze ans
+    let ix = pioche.length - 1; while (ix > 0 && ligne.some(e => Math.abs(e[0] - pioche[ix][0]) < 5)) ix--;
+    cur = pioche.splice(ix, 1)[0]; if (vies <= 0) bloque = true; dessiner(pose, !bon);
     if (vies <= 0) { bloque = true; const g = garde(); g.apres(2200, () => finArcade(a, score, rates.map(e => `<li class="non"><b>${esc(e[1])}</b> : ${esc(e[2])}. ${esc(e[3])}</li>`), "Les dates à retenir")); return; }
-    if (ligne.length >= 8) { bloque = true; const g = garde(); g.apres(2600, () => { score += 2; fete(50); ligne = [ligne[Math.floor(Math.random() * ligne.length)]]; bloque = false; dessiner(); toast("Frise complète : +2 ! On recommence une nouvelle frise.", 3000); }); }
+    if (ligne.length >= 8) { bloque = true; const g = garde(); g.apres(2600, () => { if (bon) { score += 2; fete(50); } ligne = [ligne[Math.floor(Math.random() * ligne.length)]]; bloque = false; dessiner(); toast(bon ? "Frise complète : +2 ! On recommence une nouvelle frise." : "Frise pleine : on en recommence une nouvelle.", 3000); }); }
   }
   dessiner();
 }
@@ -2280,12 +2462,13 @@ function jeuSecret(a) {
   function nouveau() {
     const l = pool[manche], sol = brut(l.mot), n = sol.length; let essais = [], cur = sol[0], aide = false, fini = false; const touches = {};
     const cl = clavier(touche, true);
-    ecran(`${teteArc(a)}<div class="hud"><span class="chip">Mot <b>${manche + 1}</b>/3</span><span class="chip">Score <b>${score}</b></span><span class="chip">${n} lettres</span></div>
+    ecran(`${teteArc(a)}<div class="hud"><span class="chip">Mot <b>${manche + 1}</b>/3</span><span class="chip">Score <b>${score}</b></span><span class="chip">${NATURES[l.nat] || "mot"} · ${n} lettres</span></div>
       <div class="bloc scene"><div class="secret" id="s-g"></div>
-      <div class="legende"><span><i style="background:#ffc93c"></i>bien placée</span><span><i style="background:var(--c5);border-radius:50%"></i>dans le mot, mal placée</span><span><i style="background:var(--line)"></i>absente</span></div>
-      <div id="s-info"><button class="btn" id="s-aide">💡 Voir la définition (−10 points)</button></div>${cl.h}</div>`);
-    $("b-quitter").onclick = accueil; cl.brancher();
-    $("s-aide").onclick = () => { aide = true; $("s-info").innerHTML = `<p style="margin:6px auto;max-width:52ch"><b>Définition :</b> ${esc(l.def)}</p>`; };
+      <div class="legende"><span><i style="background:#ffc93c"></i>bien placée</span><span><i style="background:var(--c5);border-radius:50%"></i>dans le mot, mal placée</span><span><i style="background:var(--muted);opacity:.55"></i>absente</span></div>
+      <div id="s-info"><button class="btn" id="s-aide">💡 Voir la définition tout de suite (−5 points)</button><p style="margin:6px 0 0;color:var(--muted);font-size:14px">Elle est offerte après deux essais.</p></div>${cl.h}</div>`);
+    $("b-quitter").onclick = () => accueil("salle"); cl.brancher();
+    const montrerDef = () => { $("s-info").innerHTML = `<p style="margin:6px auto;max-width:52ch"><b>Définition :</b> ${esc(l.def)}</p>`; };
+    $("s-aide").onclick = () => { aide = true; montrerDef(); };
     function juger(m) {
       const r = Array(n).fill(0), reste = {};
       for (let i = 0; i < n; i++) { if (m[i] === sol[i]) r[i] = 2; else reste[sol[i]] = (reste[sol[i]] || 0) + 1; }
@@ -2315,23 +2498,23 @@ function jeuSecret(a) {
       const j = juger(cur); [...cur].forEach((c, i) => { touches[c] = Math.max(touches[c] === undefined ? -1 : touches[c], j[i]); });
       essais.push(cur); const gagne = cur === sol; cur = sol[0];
       if (gagne || essais.length >= 6) {
-        fini = true; const pts = gagne ? Math.max(5, (7 - essais.length) * 10 - (aide ? 10 : 0)) : 0; score += pts; noter(l.mot, gagne); lignes.push(ligneMot(l.mot, gagne));
+        fini = true; const pts = gagne ? Math.max(5, (7 - essais.length) * 10 - (aide ? 5 : 0)) : 0; score += pts; noter(l.mot, gagne); lignes.push(ligneMot(l.mot, gagne));
         son(gagne ? "etoile" : "perdu"); if (gagne) fete(60);
         $("s-info").innerHTML = `<p class="verdict ${gagne ? "ok" : "non"}">${gagne ? "Trouvé en " + essais.length + " essai" + (essais.length > 1 ? "s" : "") + " : +" + pts + " points" : "Le mot était : " + esc(l.mot)}</p>${blocDef(l)}
           <div class="suite" style="justify-content:center"><button class="btn plein" id="s-suite">${manche < 2 ? "Mot suivant ▶" : "Voir mon score ▶"}</button></div>`;
         $("clavier").classList.add("cache");
         $("s-info").querySelectorAll("[data-lire]").forEach(b => b.onclick = () => lire(b.dataset.lire));
         $("s-suite").onclick = () => { manche++; if (manche < 3) nouveau(); else finArcade(a, score, lignes, "Les trois mots secrets"); };
-      } else son(j.includes(2) || j.includes(1) ? "pop" : "non");
+      } else { son(j.includes(2) || j.includes(1) ? "pop" : "non"); if (essais.length === 2 && $("s-aide")) montrerDef(); }
       dessiner();
     }
     dessiner();
   }
   nouveau();
 }
-ARCADE.push({ id: "secret", nom: "Le mot secret", seuil: 15, g: ["#0f766e", "#1e3a8a"], unite: "points", med: [60, 100, 140], jouer: jeuSecret,
+ARCADE.push({ id: "secret", nom: "Le mot secret", seuil: 15, g: ["#0f766e", "#1e3a8a"], unite: "points", med: [40, 75, 110], jouer: jeuSecret,
   txt: "Devine le mot caché en six essais grâce aux couleurs des lettres. Trois mots par partie.",
-  regles: ["🗝️ Un mot de tes séries est caché. Sa première lettre est donnée. Écris un mot et valide.", "🟨 Lettre bien placée : carré doré. 🟣 Lettre présente mais mal placée : rond violet. Lettre absente : grisée.", "🏆 Moins tu utilises d'essais, plus tu marques. La définition peut t'aider, pour 10 points."],
+  regles: ["🗝️ Un mot de tes séries est caché. Sa première lettre est donnée. Écris un mot et valide.", "🟨 Lettre bien placée : carré doré. 🟣 Lettre présente mais mal placée : rond violet. Lettre absente : grisée.", "🏆 Moins tu utilises d'essais, plus tu marques. La définition est offerte après deux essais."],
   art: `<svg ${AV}>${tuileS(18, 42, 30, "M", "#ffc93c", "#4a2c00")}${tuileS(52, 42, 30, "O", "#ffffff33", "#fff")}<circle cx="101" cy="57" r="15" fill="#b79cff"/><text x="101" y="64" font-size="19" ${FT} fill="#1c0b4a">T</text>${tuileS(120, 42, 30, "?", "#ffffff33", "#fff")}${tuileS(154, 42, 30, "?", "#ffffff33", "#fff")}<g transform="translate(100 92)" fill="none" stroke="#ffe58a" stroke-width="3" stroke-linecap="round"><circle cx="-16" cy="0" r="7"/><path d="M-9 0 H22 M12 0 v7 M20 0 v6"/></g></svg>` });
 
 // ===== 7. Drapeaux et capitales =====
@@ -2372,7 +2555,7 @@ const PAYS = [
   ["Algérie", "Alger", "A", bv("#006233", "#fff") + croissant(45, 30, 13, 3.4, 10.6, "#D21034") + etoile5(51, 30, 5.6, "#D21034", -18), "Oran"],
   ["Maroc", "Rabat", "A", uni("#C1272D") + `<polygon points="${[0, 2, 4, 1, 3].map(i => (45 + 12 * Math.cos(Math.PI * 2 * i / 5 - Math.PI / 2)).toFixed(1) + "," + (31 + 12 * Math.sin(Math.PI * 2 * i / 5 - Math.PI / 2)).toFixed(1)).join(" ")}" fill="none" stroke="#006233" stroke-width="2" stroke-linejoin="round"/>`, "Casablanca"],
   ["Égypte", "Le Caire", "A", bh("#CE1126", "#fff", "#000") + `<path d="M38 25 q7 5 14 0 v5 q-7 4 -14 0z" fill="#C09300"/><rect x="42.5" y="23" width="5" height="13" rx="2" fill="#C09300"/>`, "Alexandrie"],
-  ["Jordanie", "Amman", "O", bh("#000", "#fff", "#007A3D") + `<polygon points="0,0 45,30 0,60" fill="#CE1126"/><polygon points="${etoilePts(15, 30, 5, 2.4, 7)}" fill="#fff"/>`, "Pétra"],
+  ["Jordanie", "Amman", "O", bh("#000", "#fff", "#007A3D") + `<polygon points="0,0 45,30 0,60" fill="#CE1126"/><polygon points="${etoilePts(15, 30, 5, 2.4, 7)}" fill="#fff"/>`, "Aqaba"],
   ["Émirats arabes unis", "Abou Dhabi", "O", bh("#00732F", "#fff", "#000") + `<rect width="22.5" height="60" fill="#FF0000"/>`, "Dubaï"],
   ["Arabie saoudite", "Riyad", "O", null, "La Mecque"],
   ["Oman", "Mascate", "O", null, ""],
@@ -2391,9 +2574,8 @@ const PAYS = [
   ["Japon", "Tokyo", "S", uni("#fff") + `<circle cx="45" cy="30" r="18" fill="#BC002D"/>`, "Kyoto"],
   ["Chine", "Pékin", "S", uni("#DE2910") + etoile5(15, 15, 9, "#FFDE00") + etoile5(30, 6, 3, "#FFDE00") + etoile5(36, 12, 3, "#FFDE00") + etoile5(36, 21, 3, "#FFDE00") + etoile5(30, 27, 3, "#FFDE00"), "Shanghai"],
   ["Inde", "New Delhi", "S", bh("#FF9933", "#fff", "#138808") + `<circle cx="45" cy="30" r="8" fill="none" stroke="#000080" stroke-width="1.6"/><path d="${[0, 1, 2, 3, 4, 5].map(i => `M${(45 - 8 * Math.cos(Math.PI * i / 6)).toFixed(1)} ${(30 - 8 * Math.sin(Math.PI * i / 6)).toFixed(1)}L${(45 + 8 * Math.cos(Math.PI * i / 6)).toFixed(1)} ${(30 + 8 * Math.sin(Math.PI * i / 6)).toFixed(1)}`).join("")}" stroke="#000080" stroke-width=".8"/>`, "Bombay"],
-  ["Indonésie", "Jakarta", "S", bh("#FF0000", "#fff"), "Bali"],
   ["Vietnam", "Hanoï", "S", uni("#DA251D") + etoile5(45, 31, 13, "#FFFF00"), "Hô Chi Minh-Ville"],
-  ["Pakistan", "Islamabad", "S", uni("#01411C") + `<rect width="22.5" height="60" fill="#fff"/>` + croissant(56, 30, 14, 3.2, 11.6, "#fff") + etoile5(61, 26, 4.2, "#fff", 20), "Karachi"],
+  ["Pakistan", "Islamabad", "S", uni("#01411C") + `<rect width="22.5" height="60" fill="#fff"/>` + `<g transform="rotate(-38 56 30)">` + croissant(56, 30, 14, 3.4, 11.8, "#fff") + etoile5(62.5, 30, 4.4, "#fff", -18) + `</g>`, "Karachi"],
   ["Thaïlande", "Bangkok", "S", null, ""],
   ["Corée du Sud", "Séoul", "S", null, ""],
   ["États-Unis", "Washington", "M", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => `<rect y="${i * 60 / 13}" width="90" height="${60 / 13 + .3}" fill="${i % 2 ? "#fff" : "#B22234"}"/>`).join("") + `<rect width="38" height="32.4" fill="#3C3B6E"/><g fill="#fff">${[0, 1, 2, 3, 4].map(r => [0, 1, 2, 3, 4, 5].map(c => `<circle cx="${4.5 + c * 5.8 + (r % 2 ? 2.9 : 0)}" cy="${4 + r * 6.1}" r="1.2"/>`).join("")).join("")}</g>`, "New York"],
@@ -2421,22 +2603,22 @@ function jeuDrapeaux(a) {
     $("d-q").querySelectorAll(".choix button").forEach(b => b.onclick = () => {
       if (pause) return; const ok = ordre[+b.dataset.i] === bon;
       $("d-q").querySelectorAll(".choix button").forEach((x, i) => { x.disabled = true; if (ordre[i] === bon) x.classList.add("bon"); });
-      if (ok) { combo++; score += combo >= 5 ? 2 : 1; son("ok"); $("h-s").textContent = score; $("h-c").textContent = combo; g.apres(260, question); }
-      else { b.classList.add("faux"); combo = 0; temps -= 4; erreurs.push(rappel); son("non"); $("h-c").textContent = 0; pause = true; g.apres(1500, () => { pause = false; question(); }); }
+      if (ok) { combo++; score += combo >= 5 ? 2 : 1; son("ok"); $("h-s").textContent = score; $("h-c").textContent = combo >= 5 ? combo + " ×2" : combo; $("h-c").parentNode.classList.toggle("double", combo >= 5); g.apres(260, question); }
+      else { b.classList.add("faux"); combo = 0; temps = Math.max(0, temps - 4); erreurs.push(rappel); son("non"); $("h-c").textContent = 0; $("h-c").parentNode.classList.remove("double"); pause = true; g.apres(1500, () => { pause = false; if (temps > 0) question(); }); }
     });
   }
   ecran(`${teteArc(a)}<div class="hud"><span class="chip">Score <b id="h-s">0</b></span><span class="chip">🔥 <b id="h-c">0</b></span><span class="temps" id="h-t"><i></i></span></div><div class="bloc scene" id="d-q"></div>`);
-  const g = garde(); $("b-quitter").onclick = accueil;
+  const g = garde(); $("b-quitter").onclick = () => accueil("salle");
   const iv = setInterval(() => {
     if (!pause) temps -= .1; const b = $("h-t"); b.firstChild.style.width = Math.max(0, 100 * temps / DUREE) + "%"; b.classList.toggle("peu", temps < 10);
-    if (temps <= 0) { clearInterval(iv); finArcade(a, score, [...new Set(erreurs)].map(e => `<li class="non">${esc(e)}</li>`), "À retenir"); }
+    if (temps <= 0 && !pause) { clearInterval(iv); finArcade(a, score, [...new Set(erreurs)].map(e => `<li class="non">${esc(e)}</li>`), "À retenir"); }
   }, 100);
   menage.push(() => clearInterval(iv));
   question();
 }
-ARCADE.push({ id: "drapeaux", nom: "Drapeaux et capitales", seuil: 19, g: ["#2563eb", "#06b6d4"], unite: "points en 60 secondes", med: [10, 18, 26], jouer: jeuDrapeaux,
+ARCADE.push({ id: "drapeaux", nom: "Drapeaux et capitales", seuil: 10, g: ["#2563eb", "#06b6d4"], unite: "points en 60 secondes", med: [10, 18, 26], jouer: jeuDrapeaux,
   txt: "Soixante secondes pour reconnaître les drapeaux et retrouver les capitales du monde.",
-  regles: ["🚩 Trois sortes de questions : reconnaître un drapeau, donner la capitale d'un pays, retrouver le pays d'une capitale.", "🔥 À partir de cinq bonnes réponses de suite, chaque réponse compte double.", "⏱️ Une erreur coûte 4 secondes. Attention aux pièges : la plus grande ville n'est pas toujours la capitale."],
+  regles: ["🚩 Trois sortes de questions : reconnaître un drapeau, donner la capitale d'un pays, retrouver le pays d'une capitale.", "🔥 À partir de cinq bonnes réponses de suite, chaque réponse compte double.", "⏱️ Une erreur coûte 4 secondes. Attention aux pièges : une ville très connue n'est pas toujours la capitale."],
   art: `<svg ${AV}><circle cx="100" cy="128" r="70" fill="#fff" opacity=".18"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M52 100V30M100 92V18M150 100V34"/></g><g><rect x="52" y="30" width="36" height="24" fill="#fff"/><rect x="52" y="30" width="12" height="24" fill="#0055A4"/><rect x="76" y="30" width="12" height="24" fill="#EF4135"/></g><g><rect x="100" y="18" width="38" height="26" fill="#E30A17"/><circle cx="114" cy="31" r="6.5" fill="#fff"/><circle cx="116" cy="31" r="5.2" fill="#E30A17"/><polygon points="${etoilePts(123, 31, 3.4, 1.4, 5)}" fill="#fff"/></g><g><rect x="150" y="34" width="36" height="24" fill="#fff"/><circle cx="168" cy="46" r="7" fill="#BC002D"/></g></svg>` });
 
 // ===== 8. Qui suis-je ? =====
@@ -2447,7 +2629,7 @@ function jeuQui(a) {
     ecran(`${teteArc(a)}<div class="hud"><span class="chip">Énigme <b>${k + 1}</b>/5</span><span class="chip">Score <b>${score}</b></span></div>
       <div class="bloc scene"><span class="cat">${esc(q.cat)}</span><p class="grand" style="margin-top:10px">Qui suis-je ?</p>
       <ul class="indicesq" id="q-ind"></ul><div id="q-zone"><div class="btns" style="justify-content:center"><button class="btn" id="q-plus"></button><button class="btn plein" id="q-sais">Je sais !</button></div></div></div>`);
-    $("b-quitter").onclick = accueil;
+    $("b-quitter").onclick = () => accueil("salle");
     function indices() {
       $("q-ind").innerHTML = q.ind.slice(0, vus).map((t, i) => `<li><small>Indice ${i + 1}</small>${esc(t)}</li>`).join("");
       const b = $("q-plus"); if (b) { if (vus >= q.ind.length) b.remove(); else b.textContent = `Indice suivant (il restera ${PTS[vus]} points)`; }
@@ -2473,7 +2655,7 @@ function jeuQui(a) {
   }
   poser();
 }
-ARCADE.push({ id: "qui", nom: "Qui suis-je ?", seuil: 24, g: ["#9333ea", "#1e1b4b"], unite: "points sur 200", med: [80, 130, 170], jouer: jeuQui,
+ARCADE.push({ id: "qui", nom: "Qui suis-je ?", seuil: 7, g: ["#9333ea", "#1e1b4b"], unite: "points sur 200", med: [70, 110, 145], jouer: jeuQui,
   txt: "Un personnage, un monument, un lieu, un animal ou une invention à deviner avec le moins d'indices possible.",
   regles: ["🕵️ Les indices arrivent un par un, du plus difficile au plus facile.", "🏆 Répondre au premier indice rapporte 40 points, puis 30, 20 et 10.", "🤔 Quand tu penses avoir trouvé, touche « Je sais ! » et choisis parmi six réponses. Cinq énigmes par partie."],
   art: `<svg ${AV}><polygon points="100,-10 40,118 160,118" fill="#fff" opacity=".12"/><circle cx="100" cy="48" r="22" fill="#1e1b4b" stroke="#fff" stroke-width="2"/><path d="M58 118 q4 -42 42 -42 q38 0 42 42z" fill="#1e1b4b" stroke="#fff" stroke-width="2"/><text x="100" y="58" font-size="30" ${FT} fill="#ffc93c">?</text>${semis([[30, 24, 1.6], [170, 30], [150, 70], [44, 66]])}</svg>` });
@@ -2483,7 +2665,7 @@ function jeuVF(a) {
   const DUREE = 60; let temps = DUREE, score = 0, combo = 0, pause = false, file = melange(VF), cur; const lignes = [];
   ecran(`${teteArc(a)}<div class="hud"><span class="chip">Score <b id="h-s">0</b></span><span class="chip">🔥 <b id="h-c">0</b></span><span class="temps" id="h-t"><i></i></span></div>
     <div class="bloc scene"><p class="affirmation" id="v-a"></p><div id="v-z"></div></div>`);
-  const g = garde(); $("b-quitter").onclick = accueil;
+  const g = garde(); $("b-quitter").onclick = () => accueil("salle");
   function poser() {
     if (!file.length) file = melange(VF); cur = file.pop(); pause = false;
     $("v-a").textContent = cur[0];
@@ -2492,23 +2674,23 @@ function jeuVF(a) {
   }
   function repondre(r) {
     if (pause) return; const ok = r === cur[1];
-    if (ok) { combo++; score += combo >= 5 ? 2 : 1; son("ok"); $("h-s").textContent = score; $("h-c").textContent = combo; poser(); return; }
-    combo = 0; temps -= 5; pause = true; son("non"); $("h-c").textContent = 0;
+    if (ok) { combo++; score += combo >= 5 ? 2 : 1; son("ok"); $("h-s").textContent = score; $("h-c").textContent = combo >= 5 ? combo + " ×2" : combo; $("h-c").parentNode.classList.toggle("double", combo >= 5); poser(); return; }
+    combo = 0; temps = Math.max(0, temps - 5); pause = true; son("non"); $("h-c").textContent = 0; $("h-c").parentNode.classList.remove("double");
     lignes.push(`<li class="non"><b>${cur[1] ? "Vrai" : "Faux"}</b> : ${esc(cur[0])} ${esc(cur[2])}</li>`);
     $("v-z").innerHTML = `<p class="verdict non">C'était ${cur[1] ? "vrai" : "faux"}.</p><p style="margin:6px auto 0;max-width:50ch">${esc(cur[2])}</p>
       <div class="suite" style="justify-content:center"><button class="btn plein" id="v-s">Continuer ▶</button></div><p style="color:var(--muted);font-size:14px;margin:8px 0 0">Le temps est arrêté pendant que tu lis.</p>`;
-    $("v-s").onclick = poser;
+    $("v-s").onclick = () => { if (temps > 0) poser(); else pause = false; };
   }
-  const kd = e => { if (pause) { if (e.key === "Enter" && $("v-s")) poser(); return; } if (e.key === "ArrowLeft" || e.key === "v" || e.key === "V") repondre(true); else if (e.key === "ArrowRight" || e.key === "f" || e.key === "F") repondre(false); };
+  const kd = e => { if (pause) { if (e.key === "Enter" && $("v-s")) $("v-s").click(); return; } if (e.key === "ArrowLeft" || e.key === "v" || e.key === "V") repondre(true); else if (e.key === "ArrowRight" || e.key === "f" || e.key === "F") repondre(false); };
   document.addEventListener("keydown", kd); menage.push(() => document.removeEventListener("keydown", kd));
   const iv = setInterval(() => {
     if (!pause) temps -= .1; const b = $("h-t"); b.firstChild.style.width = Math.max(0, 100 * temps / DUREE) + "%"; b.classList.toggle("peu", temps < 10);
-    if (temps <= 0) { clearInterval(iv); finArcade(a, score, lignes, "Ce qu'il fallait répondre"); }
+    if (temps <= 0 && !pause) { clearInterval(iv); finArcade(a, score, lignes, "Ce qu'il fallait répondre"); }
   }, 100);
   menage.push(() => clearInterval(iv));
   poser();
 }
-ARCADE.push({ id: "vf", nom: "Vrai ou faux éclair", seuil: 29, g: ["#16a34a", "#e11d62"], unite: "points en 60 secondes", med: [10, 18, 26], jouer: jeuVF,
+ARCADE.push({ id: "vf", nom: "Vrai ou faux éclair", seuil: 4, g: ["#16a34a", "#e11d62"], unite: "points en 60 secondes", med: [10, 18, 26], jouer: jeuVF,
   txt: "Histoire, sciences, géographie, langue : soixante secondes pour trancher le plus d'affirmations possible.",
   regles: ["⚡ Une affirmation s'affiche : VRAI ou FAUX ? Réponds vite, tu as 60 secondes.", "🔥 À partir de cinq bonnes réponses de suite, chaque réponse compte double.", "📖 Une erreur coûte 5 secondes, mais le temps s'arrête pendant que tu lis l'explication."],
   art: `<svg ${AV}><rect width="100" height="118" fill="#fff" opacity=".08"/><polygon points="112,6 74,66 98,66 86,112 128,48 102,48" fill="#ffe58a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="42" cy="60" r="24" fill="#fff" opacity=".9"/><text x="42" y="70" font-size="28" ${FT} fill="#16a34a">V</text><circle cx="160" cy="60" r="24" fill="#fff" opacity=".9"/><text x="160" y="70" font-size="28" ${FT} fill="#e11d62">F</text></svg>` });
@@ -2552,18 +2734,19 @@ function jeuCroises(a) {
   const X = grilleCroisee(); if (!X) { toast("Grille impossible, réessaie."); accueil(); return; }
   const { W, H } = X, mots = X.mots.sort((x, y) => x.r - y.r || x.c - y.c); const sol = {}, val = {}, num = {}; let n = 0;
   mots.forEach(m => { const k = m.r + "," + m.c; if (!num[k]) num[k] = ++n; m.no = num[k]; m.cells = [...m.w].map((ch, i) => { const kk = (m.r + (m.h ? 0 : i)) + "," + (m.c + (m.h ? i : 0)); sol[kk] = ch; return kk; }); });
-  let cw = 0, cp = 0, sec = 0, aides = 0, verifs = 0, fini = false, marques = false;
-  const k = Math.floor(Math.min(44, (Math.min(largeur(), 560) - 24 - 3 * (W - 1)) / W, Math.max(28, (innerHeight - 330) / H - 3)));
+  let cw = 0, cp = 0, sec = 0, aides = 0, verifs = 0, fini = false, marques = false; const aidees = {};
+  const taille = () => Math.floor(Math.min(44, (Math.min(largeur(), 560) - 24 - 3 * (W - 1)) / W, Math.max(30, (innerHeight - 380) / H - 3))); const k = taille();
   const cl = clavier(touche, false);
   let grille = ""; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const kk = r + "," + c; grille += sol[kk] ? `<b data-k="${kk}">${num[kk] ? `<sup>${num[kk]}</sup>` : ""}<span></span></b>` : "<i></i>"; }
-  ecran(`${teteArc(a)}<div class="hud"><span class="chip">⏱️ <b id="h-t">0:00</b></span><button class="btn" id="x-ind">💡 Une lettre (−10)</button><button class="btn" id="x-ver">Vérifier (−5)</button></div>
-    <div class="mm"><div><div class="bloc gc" id="gc" style="--k:${k}px;grid-template-columns:repeat(${W},${k}px)">${grille}</div>${cl.h}</div>
+  ecran(`${teteArc(a)}<div class="hud"><span class="chip">⏱️ <b id="h-t">0:00</b></span><button class="btn" id="x-ind">💡 Une lettre (−10)</button><button class="btn" id="x-ver">Vérifier (−5)</button><button class="btn discret" id="x-fin" style="margin-left:auto">J'abandonne</button></div>
+    <div class="mm"><div><div class="bloc gc" id="gc" style="--k:${k}px;grid-template-columns:repeat(${W},${k}px)">${grille}</div><p class="actif-def" id="x-act"></p>${cl.h}</div>
     <ul class="indices" id="x-def">${mots.map((m, i) => `<li data-w="${i}"><span class="n">${m.no}${m.h ? "→" : "↓"}</span><span>${esc(m.l.def)} <small style="color:var(--muted)">(${m.w.length} lettres)</small></span></li>`).join("")}</ul></div>`);
-  const g = garde(); $("b-quitter").onclick = accueil; cl.brancher();
+  const g = garde(); $("b-quitter").onclick = () => accueil("salle"); cl.brancher();
   const iv = setInterval(() => { sec++; $("h-t").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }, 1000); menage.push(() => clearInterval(iv));
   const cell = kk => $("gc").querySelector(`[data-k="${kk}"]`);
   function dessiner() {
     $("gc").querySelectorAll("b").forEach(b => { const kk = b.dataset.k; b.lastChild.textContent = val[kk] || ""; b.classList.toggle("mot", mots[cw].cells.includes(kk)); b.classList.toggle("cur", mots[cw].cells[cp] === kk); if (!marques) b.classList.remove("juste", "err"); });
+    $("x-act").innerHTML = `<b class="ft">${mots[cw].no}${mots[cw].h ? "→" : "↓"}</b> ${esc(mots[cw].l.def)} <small style="color:var(--muted)">(${mots[cw].w.length} lettres)</small>`;
     $("x-def").querySelectorAll("li").forEach((li, i) => { li.classList.toggle("actif", i === cw); li.classList.toggle("fait", mots[i].cells.every(kk => val[kk] === sol[kk])); });
   }
   function choisir(i, p) { cw = i; cp = p === undefined ? Math.max(0, mots[i].cells.findIndex(kk => !val[kk])) : p; marques = false; dessiner(); }
@@ -2576,7 +2759,7 @@ function jeuCroises(a) {
   function gagne() { return Object.keys(sol).every(kk => val[kk] === sol[kk]); }
   function terminer() {
     fini = true; clearInterval(iv); const score = Math.max(20, 100 + Math.round(Math.max(0, 300 - sec) / 3) - 10 * aides - 5 * verifs);
-    mots.forEach(m => noter(m.l.mot, true)); son("etoile"); fete(100);
+    mots.forEach(m => noter(m.l.mot, true, m.cells.some(kk => aidees[kk]))); son("etoile"); fete(100);
     g.apres(1100, () => finArcade(a, score, mots.map(m => ligneMot(m.l.mot, true)), "Les mots de la grille"));
   }
   function touche(t) {
@@ -2585,16 +2768,21 @@ function jeuCroises(a) {
     else if (t !== "⏎") { val[kk] = t; son("clic"); if (cp < m.cells.length - 1) cp++; }
     dessiner(); if (gagne()) terminer();
   }
-  $("x-ind").onclick = () => { if (fini) return; const kk = mots[cw].cells[cp]; if (val[kk] === sol[kk]) { toast("Cette lettre est déjà juste : choisis une autre case."); return; } val[kk] = sol[kk]; aides++; son("pop"); if (cp < mots[cw].cells.length - 1) cp++; dessiner(); if (gagne()) terminer(); };
+  $("x-ind").onclick = () => { if (fini) return; const kk = mots[cw].cells[cp]; if (val[kk] === sol[kk]) { toast("Cette lettre est déjà juste : choisis une autre case."); return; } val[kk] = sol[kk]; aidees[kk] = 1; aides++; son("pop"); if (cp < mots[cw].cells.length - 1) cp++; dessiner(); if (gagne()) terminer(); };
   $("x-ver").onclick = () => { if (fini) return; verifs++; marques = true; $("gc").querySelectorAll("b").forEach(b => { const kk = b.dataset.k; b.classList.remove("juste", "err"); if (val[kk]) b.classList.add(val[kk] === sol[kk] ? "juste" : "err"); }); son("pop"); };
+  $("x-fin").onclick = () => { if (fini) return; fini = true; clearInterval(iv); mots.forEach(m => { if (!m.cells.every(kk => val[kk] === sol[kk])) noter(m.l.mot, false); });
+    finArcade(a, 0, mots.map(m => ligneMot(m.l.mot, m.cells.every(kk => val[kk] === sol[kk]))), "Les mots de la grille"); };
+  const retaille = () => { const g2 = $("gc"); g2.style.setProperty("--k", taille() + "px"); g2.style.gridTemplateColumns = `repeat(${W},${taille()}px)`; };
+  window.addEventListener("resize", retaille); menage.push(() => window.removeEventListener("resize", retaille));
   choisir(0, 0);
 }
-ARCADE.push({ id: "croises", nom: "Mots croisés", seuil: 35, g: ["#334155", "#b45309"], unite: "points", med: [60, 100, 140], jouer: jeuCroises,
+ARCADE.push({ id: "croises", nom: "Mots croisés", seuil: 20, g: ["#334155", "#b45309"], unite: "points", med: [60, 100, 140], jouer: jeuCroises,
   txt: "Une grille différente à chaque partie, construite avec les mots de tes séries.",
   regles: ["✍️ Touche une case ou une définition, puis écris le mot avec le clavier. Les lettres s'écrivent sans accent.", "🔁 Toucher deux fois une case où deux mots se croisent change de sens.", "⏱️ Finis vite pour le bonus de temps. Une lettre d'aide coûte 10 points, une vérification 5."],
   art: `<svg ${AV}>${[[0, 1, "M"], [1, 1, "O"], [2, 1, "T"], [3, 1, "S"], [1, 0, "N"], [1, 2, "M"], [3, 2, "A"], [3, 3, "V"]].map(p => tuileS(52 + p[0] * 25, 8 + p[1] * 25, 23, p[2], p[1] === 1 ? "#fff" : "#ffffffcc", "#334155")).join("")}</svg>` });
 
 // ---------- Démarrage ----------
+ARCADE.sort((x, y) => x.seuil - y.seuil);
 accueil();
 
 </script>
